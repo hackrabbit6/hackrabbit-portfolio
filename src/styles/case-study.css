@@ -1,126 +1,456 @@
-/* 子页面（NIGHT-MAP.md）：镜头停在本页地标上。宽屏时正文收进左侧一栏，
-   地标在右侧露出来；窄屏仍是居中单栏。 */
+/* 内页：暮色工作室的「夜班档案」。
+   全屏页眉是同一幅暮色插画的不同取景；往下是摊开的纸面、暖光卡片与章节脊。 */
+
 .case-shell {
   margin: 0 auto;
-  max-width: 1120px;
-  padding: var(--s6) var(--s5) var(--s8);
+  padding: 0 0 24px;
+  width: min(91%, 1160px);
 }
 
-@media (min-width: 1100px) {
-  .case-shell {
-    margin-left: max(var(--s5), calc((100vw - var(--container)) / 2));
-    max-width: 820px;
-  }
-}
-
-.case-nav {
-  align-items: center;
-  display: flex;
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  justify-content: space-between;
-  margin-bottom: var(--s8);
-}
-
-.case-nav a {
-  color: var(--ink-dim);
-}
-
-.case-nav a:hover {
-  color: var(--accent);
-}
-
-/* 触摸设备上案例导航只有 18px 高，撑高点击区 */
-@media (pointer: coarse) {
-  .case-nav a {
-    display: inline-block;
-    padding-block: var(--s3);
-  }
-}
+/* ── 全宽页眉：从首页插画走进每一页 ─────────────────────────── */
 
 .case-hero {
-  border-bottom: 1px solid var(--line);
-  padding-bottom: var(--s7);
+  --hero-pad: max(4.6vw, calc((100vw - 1160px) / 2));
+  align-items: flex-start;
+  background-color: #101a30;
+  background-image:
+    linear-gradient(180deg, rgba(5, 9, 22, 0.64) 0%, rgba(5, 9, 22, 0) 24%),
+    linear-gradient(
+      90deg,
+      rgba(7, 12, 27, 0.96) 0%,
+      rgba(8, 14, 30, 0.9) 28%,
+      rgba(9, 15, 32, 0.52) 56%,
+      rgba(9, 15, 32, 0.1) 86%
+    ),
+    linear-gradient(0deg, #090f20 0%, rgba(9, 15, 32, 0.86) 9%, rgba(9, 15, 32, 0.22) 30%, transparent 52%),
+    url('/dusk.png');
+  background-position:
+    0 0,
+    0 0,
+    0 0,
+    var(--pos, center 42%);
+  background-repeat: no-repeat;
+  background-size:
+    auto,
+    auto,
+    auto,
+    var(--size, cover);
+  border-radius: 0 0 34px 34px;
+  box-shadow: 0 34px 80px rgba(2, 5, 18, 0.55);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin-inline: calc(50% - 50vw);
+  min-height: clamp(520px, 76svh, 720px);
+  overflow: hidden;
+  padding: 126px var(--hero-pad) clamp(44px, 5vw, 66px);
+  position: relative;
+  width: 100vw;
 }
 
-.case-hero h1 {
-  font-family: var(--font-display);
-  font-size: var(--fs-h1);
-  letter-spacing: -0.045em;
-  line-height: 0.95;
-  margin: var(--s4) 0 var(--s5);
+/* 一层很轻的胶片颗粒，压掉矢量渐变的塑料感。 */
+.case-hero::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  content: '';
+  inset: 0;
+  mix-blend-mode: soft-light;
+  opacity: 0.16;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.case-hero > * {
   max-width: 980px;
+  position: relative;
+  z-index: 2;
+}
+
+.case-hero > .case-hero-mark {
+  color: transparent;
+  font-family: Georgia, 'Times New Roman', 'Songti SC', serif;
+  font-size: clamp(110px, 18vw, 300px);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.08em;
+  line-height: 0.8;
+  max-width: none;
+  pointer-events: none;
+  position: absolute;
+  right: var(--hero-pad);
+  top: 48%;
+  transform: translateY(-50%);
+  -webkit-text-stroke: 1px rgba(255, 246, 234, 0.18);
+  user-select: none;
+  white-space: nowrap;
+  z-index: 1;
 }
 
 .case-kicker,
 .case-label {
-  color: var(--accent);
+  color: #ffad77;
   font-family: var(--font-mono);
-  font-size: var(--fs-meta);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  margin: 0 0 12px;
   text-transform: uppercase;
 }
 
-.case-lead {
-  color: var(--ink-dim);
-  font-size: var(--fs-lead);
-  line-height: 1.65;
-  max-width: 820px;
+.case-hero .case-kicker {
+  align-items: center;
+  display: inline-flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.68);
 }
 
+.case-hero .case-kicker::before {
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(255, 176, 118, 0.18);
+  content: '';
+  flex: none;
+  height: 7px;
+  width: 7px;
+}
+
+/* 大号衬线数字：章节标签里的「01」不再是等宽小字，而是编辑版式的书眉。 */
+.case-label .label-no {
+  color: var(--accent);
+  font-family: Georgia, 'Times New Roman', 'Songti SC', serif;
+  font-size: 2.3em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.8;
+  margin-right: 2px;
+  text-transform: none;
+  vertical-align: -0.08em;
+}
+
+.case-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5.9vw, 88px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  margin: 0;
+  max-width: min(940px, 86%);
+  text-shadow: 0 3px 28px rgba(0, 0, 0, 0.55);
+  text-wrap: balance;
+}
+
+.case-lead {
+  color: #f2e9db;
+  font-size: clamp(16px, 1.4vw, 19.5px);
+  line-height: 1.72;
+  margin: 20px 0 0;
+  max-width: 640px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.72);
+}
+
+.case-hero .case-kicker,
+.case-hero h1,
+.case-hero .case-lead,
+.case-hero .case-meta {
+  animation: hero-rise 0.95s var(--ease-cine) backwards;
+}
+
+.case-hero h1 {
+  animation-delay: 0.07s;
+}
+
+.case-hero .case-lead {
+  animation-delay: 0.14s;
+}
+
+.case-hero .case-meta {
+  animation-delay: 0.22s;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* 玻璃信息牌：页眉底部的一排「档案标签」。 */
 .case-meta {
   display: grid;
-  gap: var(--s4);
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: var(--s6);
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 32px;
+  max-width: 980px;
+  width: 100%;
 }
 
-/* 面板外观走 tokens.css 的共享规则（去矩形化：只留上边细描边 + 台灯色直角 + 渐隐底色）。 */
 .case-meta div,
-.case-card {
-  padding: var(--s5);
-}
-
-/* 卡片纵向 flex：内容长短不一时，按钮吸底对齐。 */
-.case-card {
-  display: flex;
-  flex-direction: column;
+.case-meta div:first-child {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  background: rgba(9, 15, 32, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 12px 18px;
   position: relative;
 }
 
-.case-meta strong,
-.case-meta span {
+.case-meta div::before {
+  background: linear-gradient(var(--accent), rgba(255, 176, 118, 0));
+  bottom: 0;
+  content: '';
+  left: 0;
+  opacity: 0.78;
+  position: absolute;
+  top: 0;
+  width: 2px;
+}
+
+.case-meta strong {
+  color: #ffb37e;
   display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 3px;
+  text-transform: uppercase;
 }
 
 .case-meta span {
-  color: var(--ink-dim);
-  margin-top: var(--s2);
+  color: var(--ink);
+  display: block;
+  font-size: 14.5px;
+  line-height: 1.55;
 }
 
-/* 单栏：标签与标题在上，正文在下。 */
+.case-meta a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── 每页的插画取景 ─────────────────────────────────────────── */
+
+body[data-page='h5-game-sdk'] .case-hero {
+  --pos: 20% 50%;
+  --size: 340%;
+}
+body[data-page='game-hub'] .case-hero {
+  --pos: 15% 69%;
+  --size: 390%;
+}
+body[data-page='ad-buying'] .case-hero {
+  --pos: 72% 30%;
+  --size: 320%;
+}
+body[data-page='supply-chain'] .case-hero {
+  --pos: 0% 66%;
+  --size: 290%;
+}
+body[data-page='neon-composer'] .case-hero {
+  --pos: 88% 60%;
+  --size: 300%;
+}
+body[data-page='digital-loved-one'] .case-hero {
+  --pos: 99% 62%;
+  --size: 430%;
+}
+body[data-page='shiguang'] .case-hero {
+  --pos: 9% 70%;
+  --size: 450%;
+}
+body[data-page='work'] .case-hero {
+  --pos: 53% 39%;
+  --size: 280%;
+}
+body[data-page='services'] .case-hero {
+  --pos: 94% 31%;
+  --size: 350%;
+}
+body[data-page='today-todo'] .case-hero {
+  --pos: 46% 66%;
+  --size: 300%;
+}
+body[data-page='now'] .case-hero {
+  --pos: 3% 23%;
+  --size: 300%;
+}
+body[data-page='writing'] .case-hero {
+  --pos: 54% 14%;
+  --size: 230%;
+}
+
+/* ── 章节脊：贴在玻璃导航下方的吸顶目录，带阅读进度与当前章节 ── */
+
+.case-bar {
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  align-items: center;
+  background: linear-gradient(180deg, #101a30, #0b1224);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 16px;
+  box-shadow: 0 12px 34px rgba(2, 6, 20, 0.4);
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  margin: 22px 0 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overflow-anchor: none;
+  padding: 8px 10px 10px;
+  position: sticky;
+  scrollbar-width: none;
+  top: calc(58px + 2px);
+  transition:
+    opacity 0.3s var(--ease-cine),
+    translate 0.3s var(--ease-cine);
+  z-index: 24;
+}
+
+/* 读到最后一段之后，章节脊退场，把页面还给 CTA 和页脚。 */
+.case-bar.is-done {
+  opacity: 0;
+  pointer-events: none;
+  translate: 0 -10px;
+}
+
+.case-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.case-bar::after {
+  background: linear-gradient(90deg, var(--accent-hot), var(--accent));
+  border-radius: 2px;
+  bottom: 0;
+  content: '';
+  height: 2px;
+  left: 14px;
+  opacity: 0.95;
+  pointer-events: none;
+  position: absolute;
+  right: 14px;
+  transform: scaleX(var(--bar-progress, 0));
+  transform-origin: left center;
+}
+
+.case-bar a {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  color: var(--ink-dim);
+  display: inline-flex;
+  flex: none;
+  font-size: 13.5px;
+  gap: 8px;
+  line-height: 1.4;
+  max-width: 280px;
+  padding: 8px 12px;
+  transition:
+    background-color 0.2s var(--ease-cine),
+    border-color 0.2s var(--ease-cine),
+    color 0.2s var(--ease-cine);
+  white-space: nowrap;
+}
+
+.case-bar a:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+}
+
+.case-bar .case-bar-back {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-right: 6px;
+  padding-left: 10px;
+}
+
+.case-bar .case-bar-back:hover {
+  color: #ffd0aa;
+}
+
+.case-bar-link.is-active {
+  background: rgba(255, 176, 118, 0.12);
+  border-color: rgba(255, 176, 118, 0.5);
+  color: var(--ink);
+}
+
+.bar-no {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.bar-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── 章节：左侧吸顶标题 + 右侧正文 ─────────────────────────── */
+
 .case-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
   display: grid;
-  gap: var(--s5);
-  grid-template-columns: minmax(0, 1fr);
-  padding: var(--s8) 0 0;
+  gap: 5%;
+  grid-template-columns: minmax(190px, 25%) minmax(0, 1fr);
+  margin: 40px 0;
+  padding-top: 34px;
+  position: relative;
+}
+
+.case-section > div:first-child {
+  align-self: start;
+  position: sticky;
+  top: 140px;
+}
+
+.case-section > div:first-child > .case-label {
+  margin-bottom: 10px;
 }
 
 .case-section h2 {
   font-family: var(--font-display);
-  font-size: var(--fs-h2);
-  line-height: 1.05;
-  margin: var(--s3) 0 0;
+  font-size: clamp(24px, 2.5vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.24;
+  margin: 0;
   text-wrap: balance;
 }
 
 .case-copy {
   color: var(--ink-dim);
-  font-size: var(--fs-body);
-  line-height: 1.8;
+  font-size: 17px;
+  line-height: 1.96;
 }
 
 .case-copy > :first-child {
   margin-top: 0;
+}
+
+.case-copy p {
+  margin: 0;
+}
+
+.case-copy > p:first-child {
+  color: #eae2d5;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+.case-copy p + p {
+  margin-top: 18px;
 }
 
 .case-copy strong,
@@ -128,125 +458,900 @@
   color: var(--ink);
 }
 
+.case-copy strong {
+  background: linear-gradient(transparent 64%, rgba(255, 176, 118, 0.22) 64%);
+  font-weight: 700;
+  padding: 0 2px;
+}
+
+.case-copy a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 计价说明 / 备注型正文：一张横线便签纸。 */
+.case-copy--note {
+  background:
+    repeating-linear-gradient(transparent 0 37px, rgba(255, 255, 255, 0.045) 37px 38px),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0) 46%),
+    var(--panel);
+  border: 1px solid var(--panel-line);
+  border-left: 3px solid var(--accent-hot);
+  border-radius: 4px 16px 16px 4px;
+  padding: 24px 28px;
+}
+
+.case-copy--note > p:first-child {
+  font-size: 17px;
+}
+
+/* ── 卡片：带指针暖光与衬线编号的档案卡 ─────────────────────── */
+
 .case-grid {
+  counter-reset: card;
   display: grid;
-  gap: var(--s4);
-  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.case-card {
+  background:
+    radial-gradient(460px circle at var(--mx, 30%) var(--my, 0%), rgba(255, 176, 118, 0.13), transparent 62%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0) 42%),
+    var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 18px 40px rgba(2, 6, 20, 0.18);
+  counter-increment: card;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  padding: 24px 24px 22px;
+  position: relative;
+  transition:
+    border-color 0.28s var(--ease-cine),
+    box-shadow 0.28s var(--ease-cine),
+    transform 0.28s var(--ease-cine);
+}
+
+.case-card::before {
+  color: rgba(255, 176, 118, 0.38);
+  content: counter(card, decimal-leading-zero);
+  font-family: Georgia, 'Times New Roman', 'Songti SC', serif;
+  font-size: 36px;
+  font-style: italic;
+  line-height: 1;
+  pointer-events: none;
+  position: absolute;
+  right: 20px;
+  top: 16px;
+}
+
+.case-card > .case-label,
+.case-card-body .case-label {
+  padding-right: 44px;
+}
+
+@media (hover: hover) {
+  .case-card:hover {
+    border-color: rgba(255, 176, 118, 0.5);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 24px 54px rgba(2, 6, 20, 0.4);
+    transform: translateY(-4px);
+  }
+}
+
+.case-card .case-label {
+  color: var(--ink-faint);
+  font-size: 11px;
+  margin: 0;
 }
 
 .case-card h3 {
   font-family: var(--font-display);
-  font-size: var(--fs-h4);
-  margin: 0 0 var(--s3);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.34;
+  margin: 0;
+  padding-right: 38px;
 }
 
 .case-card p {
   color: var(--ink-dim);
-  line-height: 1.7;
-  margin: 0 0 var(--s4);
+  font-size: 15.5px;
+  line-height: 1.78;
+  margin: 0;
 }
 
-/* 只在卡片里吸底；.case-cta 里的按钮仍走它自己的行内定位。 */
-.case-card .case-button {
-  align-self: flex-start;
+.case-card .case-actions,
+.case-card > .case-button {
   margin-top: auto;
 }
 
+.case-card > .case-button {
+  align-self: flex-start;
+}
+
+.case-card .case-button:hover {
+  color: var(--on-accent);
+}
+
+.case-card .case-price {
+  border-top: 1px solid var(--line);
+  color: var(--ink-faint);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin-bottom: 0;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.case-price strong {
+  color: #ffb37e;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.case-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+/* ── 流程：一条竖向时间线 ───────────────────────────────────── */
+
 .case-flow {
   counter-reset: flow;
-  display: grid;
-  gap: var(--s3);
   list-style: none;
+  margin: 0;
   padding: 0;
 }
 
 .case-flow li {
-  align-items: start;
-  border-bottom: 1px solid var(--line);
   counter-increment: flow;
   display: grid;
-  gap: var(--s4);
-  grid-template-columns: 48px 1fr;
-  padding: var(--s4) 0;
+  gap: 14px;
+  grid-template-columns: 36px minmax(0, 1fr);
+  padding: 0 0 24px;
+  position: relative;
+}
+
+.case-flow li:last-child {
+  padding-bottom: 0;
 }
 
 .case-flow li::before {
+  align-items: center;
+  background: #101a30;
+  border: 1px solid rgba(255, 176, 118, 0.55);
+  border-radius: 50%;
   color: var(--accent);
-  content: '0' counter(flow);
+  content: counter(flow, decimal-leading-zero);
+  display: flex;
   font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  height: 34px;
+  justify-content: center;
+  position: relative;
+  width: 34px;
+  z-index: 1;
 }
+
+.case-flow li:not(:last-child)::after {
+  background: linear-gradient(rgba(255, 176, 118, 0.45), rgba(255, 176, 118, 0.06));
+  bottom: 0;
+  content: '';
+  left: 16.5px;
+  position: absolute;
+  top: 34px;
+  width: 1px;
+}
+
+.case-flow li span {
+  color: var(--ink-dim);
+  display: block;
+  font-size: 16px;
+  line-height: 1.85;
+  padding-top: 3px;
+}
+
+/* ── 按钮 ───────────────────────────────────────────────────── */
+
+.case-button {
+  align-items: center;
+  background: #0f192d;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 28px;
+  color: var(--accent);
+  display: inline-flex;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 700;
+  gap: 6px;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 18px;
+  transition:
+    background-color 0.2s var(--ease-cine),
+    border-color 0.2s var(--ease-cine),
+    color 0.2s var(--ease-cine);
+  width: fit-content;
+}
+
+.case-button:hover {
+  background: var(--accent-hot);
+  border-color: var(--accent-hot);
+  color: var(--on-accent);
+}
+
+.case-button-muted {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--ink-dim);
+}
+
+.case-button-muted:hover {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── 页尾 CTA：台灯照着的一张收尾卡 ─────────────────────────── */
 
 .case-cta {
   align-items: center;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  background: linear-gradient(180deg, var(--panel-strong), rgba(12, 13, 17, 0.5));
-  border: 0;
-  border-radius: 0;
-  border-top: 1px solid rgba(242, 178, 102, 0.45);
-  box-shadow: var(--glow);
+  background:
+    radial-gradient(520px circle at 88% 20%, rgba(255, 138, 73, 0.27), transparent 68%),
+    radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.09), transparent 70%),
+    linear-gradient(120deg, #223556 0%, #17233f 46%, #141a30 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(2, 6, 20, 0.32);
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s5);
-  justify-content: space-between;
-  margin-top: var(--s8);
-  padding: var(--s6);
+  gap: 14px 14px;
+  margin-top: 48px;
+  overflow: hidden;
+  padding: 34px 36px;
   position: relative;
+}
+
+.case-cta::before {
+  background: url('/rabbit.svg') center / contain no-repeat;
+  content: '';
+  height: 230px;
+  opacity: 0.07;
+  pointer-events: none;
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-8deg);
+  width: 230px;
+}
+
+.case-cta > * {
+  position: relative;
+  z-index: 1;
 }
 
 .case-cta h2 {
   font-family: var(--font-display);
-  font-size: var(--fs-h3);
-  margin: 0;
+  font-size: clamp(23px, 2.6vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  margin: 0 auto 0 0;
+  max-width: 620px;
+  text-wrap: balance;
 }
 
-.case-button {
-  align-items: center;
-  border: 1px solid var(--accent);
-  border-radius: 2px;
-  color: var(--accent);
-  display: inline-flex;
-  flex: 0 0 auto;
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
-  min-height: 44px;
-  padding: 0 var(--s5);
-  transition:
-    background-color 0.2s var(--ease-cine),
-    color 0.2s var(--ease-cine);
+.case-cta .case-button {
+  background: rgba(9, 15, 32, 0.55);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: var(--ink);
 }
 
-.case-button:hover {
+.case-cta .case-button:first-of-type {
   background: var(--accent);
+  border-color: var(--accent);
   color: var(--on-accent);
 }
 
-@media (max-width: 767px) {
-  .case-shell {
-    padding: var(--s5) var(--s5) var(--s7);
+.case-cta .case-button:hover {
+  background: var(--accent-hot);
+  border-color: var(--accent-hot);
+  color: var(--on-accent);
+}
+
+/* ── 项目档案页：吸顶工具条 + 精选大头卡 + 三列封面墙 ──────── */
+
+.case-section--work {
+  border-top: 0;
+  display: block;
+  margin: 24px 0 0;
+  padding-top: 0;
+}
+
+.work-console {
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  align-items: center;
+  background: linear-gradient(180deg, #101a30, #0b1224);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 18px;
+  box-shadow: 0 12px 34px rgba(2, 6, 20, 0.4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 22px;
+  padding: 10px 14px;
+  position: sticky;
+  top: calc(58px + 2px);
+  z-index: 22;
+}
+
+.work-toolbar {
+  align-items: center;
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  margin: 0;
+  min-width: 0;
+}
+
+.work-filters {
+  background: rgba(255, 255, 255, 0.045);
+  border-radius: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+}
+
+.work-filters button {
+  background: transparent;
+  border: 0;
+  border-radius: 22px;
+  color: var(--ink-dim);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 7px 16px;
+  transition:
+    background-color 0.2s var(--ease-cine),
+    color 0.2s var(--ease-cine);
+  white-space: nowrap;
+}
+
+.work-filters button:hover {
+  color: var(--ink);
+}
+
+.work-filters button[aria-pressed='true'] {
+  background: var(--accent);
+  box-shadow: 0 4px 14px rgba(255, 138, 73, 0.25);
+  color: var(--on-accent);
+}
+
+.work-search {
+  background: rgba(15, 25, 45, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  min-height: 38px;
+  padding: 7px 16px;
+  transition: border-color 0.2s var(--ease-cine);
+  width: min(220px, 100%);
+}
+
+.work-search::placeholder {
+  color: var(--ink-faint);
+}
+
+.work-search:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.work-count {
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.case-grid--work {
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.case-card--cover {
+  gap: 0;
+  padding: 0;
+}
+
+.case-card--cover::before {
+  display: none;
+}
+
+.case-cover {
+  aspect-ratio: 2.05;
+  background: #0f192d;
+  border-bottom: 1px solid var(--panel-line);
+  flex: none;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.case-cover::before {
+  background: url('/dusk.png') var(--pos, center) / var(--size, cover) no-repeat;
+  content: '';
+  inset: 0;
+  position: absolute;
+  transition:
+    filter 0.5s var(--ease-cine),
+    transform 0.7s var(--ease-cine);
+}
+
+.case-cover::after {
+  background: linear-gradient(transparent 62%, rgba(9, 15, 32, 0.55));
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+@media (hover: hover) {
+  .case-card--cover:hover .case-cover::before {
+    filter: saturate(1.08);
+    transform: scale(1.06);
+  }
+}
+
+.case-no {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  background: rgba(7, 12, 27, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  left: 12px;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  position: absolute;
+  top: 12px;
+  z-index: 1;
+}
+
+.case-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+  padding: 22px 24px 24px;
+}
+
+.case-kind {
+  align-self: flex-start;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  padding: 5px 9px;
+}
+
+.case-kind[data-kind='work'] {
+  background: rgba(255, 176, 118, 0.13);
+  border: 1px solid rgba(255, 176, 118, 0.4);
+  color: #ffc392;
+}
+
+.case-kind[data-kind='personal'] {
+  background: rgba(95, 191, 174, 0.12);
+  border: 1px solid rgba(95, 191, 174, 0.4);
+  color: #8ad7ca;
+}
+
+.case-card-body .case-label {
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  margin: 3px 0 0;
+  padding: 0;
+}
+
+.case-card-body h3 {
+  font-size: 21px;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  padding: 0;
+}
+
+.case-card-body p:not(.case-label) {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.case-card-body .case-actions {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+@media (min-width: 981px) {
+  .case-grid--work[data-mode='all'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .case-nav {
-    margin-bottom: var(--s7);
+  /* 「全部」时把第一个工作项目展开成一张横版大头卡，打破三列等大的呆板。 */
+  .case-grid--work[data-mode='all'] > .case-card--cover:first-child {
+    display: grid;
+    grid-column: span 2;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
   }
 
-  /* 同上：窄屏单独定，不等比缩小 */
-  .case-hero h1 {
-    font-size: clamp(40px, 11.5vw, 54px);
-    line-height: 1.02;
+  .case-grid--work[data-mode='all'] > .case-card--cover:first-child .case-cover {
+    aspect-ratio: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--panel-line);
+    height: 100%;
+    min-height: 330px;
   }
 
-  .case-meta,
-  .case-grid {
+  .case-grid--work[data-mode='all'] > .case-card--cover:first-child .case-card-body {
+    justify-content: flex-end;
+    padding: 30px 30px 28px;
+  }
+
+  .case-grid--work[data-mode='all'] > .case-card--cover:first-child h3 {
+    font-size: clamp(26px, 2.3vw, 34px);
+    letter-spacing: -0.035em;
+    line-height: 1.22;
+  }
+
+  .case-grid--work[data-mode='all'] > .case-card--cover:first-child .case-card-body > p:not(.case-label) {
+    font-size: 16px;
+  }
+
+  .case-grid--work[data-mode='all'] > .case-card--cover:first-child .case-no {
+    font-size: 12.5px;
+    left: 16px;
+    padding: 5px 10px;
+    top: 16px;
+  }
+
+  .case-grid--work[data-mode='work'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-grid--work[data-mode='work'] .case-cover {
+    aspect-ratio: 2.35;
+  }
+
+  .case-grid--work[data-mode='personal'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.work-empty,
+.writing-empty {
+  align-items: center;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  color: var(--ink-dim);
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  gap: 6px;
+  justify-content: center;
+  margin: 8px 0 0;
+  padding: 54px 24px;
+  text-align: center;
+}
+
+.work-empty::before,
+.writing-empty::before {
+  color: var(--accent);
+  content: '∅';
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 40px;
+  font-style: italic;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+/* ── 服务页：2 × 2 菜单卡 ───────────────────────────────────── */
+
+.case-grid--services .case-card {
+  padding: 26px 26px 22px;
+}
+
+.case-grid--services .case-card h3 {
+  font-size: 22px;
+}
+
+/* ── 响应式 ─────────────────────────────────────────────────── */
+
+@media (max-width: 980px) {
+  .case-grid--work {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .case-grid:not(.case-grid--work) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .case-section {
+    gap: 18px;
     grid-template-columns: 1fr;
   }
 
+  .case-section > div:first-child {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .case-bar,
+  .work-console {
+    top: calc(54px + 2px);
+  }
+}
+
+@media (max-width: 700px) {
+  .case-hero {
+    --hero-pad: 6vw;
+    border-radius: 0 0 26px 26px;
+    min-height: min(92svh, 760px);
+    padding: 108px var(--hero-pad) 34px;
+  }
+
+  .case-hero {
+    background-image:
+      linear-gradient(180deg, rgba(5, 9, 22, 0.58) 0%, rgba(5, 9, 22, 0) 20%),
+      linear-gradient(
+        0deg,
+        #090f20 3%,
+        rgba(9, 15, 32, 0.92) 24%,
+        rgba(9, 15, 32, 0.6) 46%,
+        rgba(9, 15, 32, 0.16) 72%,
+        transparent 88%
+      ),
+      url('/dusk.png');
+    background-position:
+      0 0,
+      0 0,
+      var(--pos, center 42%);
+    background-size:
+      auto,
+      auto,
+      cover;
+  }
+
+  .case-hero > .case-hero-mark {
+    font-size: clamp(88px, 30vw, 160px);
+    opacity: 0.78;
+    right: 4vw;
+    top: 21%;
+    transform: none;
+  }
+
+  .case-hero h1 {
+    font-size: clamp(34px, 9.6vw, 54px);
+    line-height: 1.1;
+    max-width: none;
+  }
+
+  .case-hero .case-lead {
+    font-size: 16px;
+    line-height: 1.68;
+    margin-top: 14px;
+  }
+
+  .case-meta {
+    gap: 8px;
+    grid-template-columns: 1fr;
+    margin-top: 24px;
+  }
+
+  .case-meta div,
+  .case-meta div:first-child {
+    align-items: baseline;
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 72px minmax(0, 1fr);
+    padding: 10px 14px;
+  }
+
+  .case-meta strong {
+    margin: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .case-shell {
+    padding-bottom: 8px;
+  }
+
+  .case-bar {
+    border-radius: 14px;
+    margin-top: 16px;
+    padding: 7px 8px 9px;
+  }
+
+  .case-bar a {
+    font-size: 12.5px;
+    max-width: 210px;
+    padding: 7px 10px;
+  }
+
+  /* 手机上的章节脊太窄：返回链接只留箭头，把位置让给当前章节。 */
+  .case-bar .case-bar-back {
+    font-size: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .case-bar .case-bar-back::before {
+    content: '←';
+    font-size: 13px;
+  }
+
   .case-section {
-    padding-top: var(--s7);
+    margin: 32px 0;
+    padding-top: 24px;
+  }
+
+  .case-section h2,
+  .case-cta h2 {
+    font-size: 23px;
+  }
+
+  .case-copy {
+    font-size: 16px;
+    line-height: 1.86;
+  }
+
+  .case-copy > p:first-child {
+    font-size: 17px;
+    line-height: 1.82;
+  }
+
+  .case-copy--note {
+    padding: 20px 18px;
+  }
+
+  .case-grid,
+  .case-grid--work,
+  .case-grid--services {
+    gap: 14px;
+    grid-template-columns: 1fr;
+  }
+
+  .case-card {
+    padding: 22px 20px 20px;
+  }
+
+  .case-grid--services .case-card {
+    padding: 22px 20px 20px;
+  }
+
+  .case-card h3 {
+    font-size: 19px;
+  }
+
+  .case-flow li {
+    gap: 12px;
+  }
+
+  .case-flow li span {
+    font-size: 15.5px;
   }
 
   .case-cta {
     align-items: flex-start;
+    border-radius: 18px;
     flex-direction: column;
+    gap: 12px;
+    margin-top: 38px;
+    padding: 26px 22px;
+  }
+
+  .case-cta h2 {
+    margin-right: 0;
+  }
+
+  .case-cta .case-button {
+    min-height: 42px;
+  }
+
+  .work-console {
+    border-radius: 16px;
+    gap: 10px;
+    margin: 20px 0 18px;
+    padding: 12px;
+    position: static;
+  }
+
+  .work-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .work-filters {
+    align-self: flex-start;
+  }
+
+  .work-filters button {
+    font-size: 13px;
+    padding: 7px 13px;
+  }
+
+  .work-search {
+    min-height: 40px;
+    width: 100%;
+  }
+
+  .work-count {
+    font-size: 11.5px;
+  }
+
+  .case-card-body {
+    padding: 20px;
+  }
+
+  .case-card-body h3 {
+    font-size: 20px;
+  }
+
+  .work-empty,
+  .writing-empty {
+    padding: 40px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-hero .case-kicker,
+  .case-hero h1,
+  .case-hero .case-lead,
+  .case-hero .case-meta {
+    animation: none !important;
+  }
+
+  .case-card:hover,
+  .case-pager-link:hover {
+    transform: none;
   }
 }

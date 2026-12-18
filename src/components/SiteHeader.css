@@ -1,0 +1,172 @@
+/* 全站导航：一开始透明地浮在暮色插画上；滚过 48px 收成深色玻璃条。
+   首页和内页因此共享同一个「站在场景前面」的视角。 */
+
+.site-head {
+  left: 0;
+  position: fixed;
+  right: 0;
+  top: 0;
+  transition:
+    background-color 0.35s var(--ease-cine),
+    box-shadow 0.35s var(--ease-cine);
+  z-index: 40;
+}
+
+.site-head-inner {
+  align-items: center;
+  display: flex;
+  gap: 24px;
+  height: 72px;
+  justify-content: space-between;
+  margin: 0 auto;
+  transition: height 0.35s var(--ease-cine);
+  width: min(91%, 1160px);
+}
+
+.site-head.is-stuck {
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+  background: rgba(9, 15, 32, 0.84);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.site-head.is-stuck .site-head-inner {
+  height: 58px;
+}
+
+.brand {
+  align-items: center;
+  color: #fffaf2;
+  display: flex;
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 900;
+  gap: 9px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+  transition:
+    color 0.3s var(--ease-cine),
+    text-shadow 0.3s var(--ease-cine);
+}
+
+.brand img {
+  display: block;
+  height: 36px;
+  width: 36px;
+}
+
+.site-nav {
+  align-items: center;
+  display: flex;
+  font-size: 15px;
+  font-weight: 700;
+  gap: 28px;
+}
+
+.site-nav a,
+.site-nav button {
+  background: none;
+  border: 0;
+  color: #fffaf2;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
+  transition:
+    color 0.2s var(--ease-cine),
+    text-shadow 0.3s var(--ease-cine);
+  white-space: nowrap;
+}
+
+.site-nav a:hover,
+.site-nav button:hover {
+  color: var(--accent);
+}
+
+.site-head.is-stuck .brand {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.site-head.is-stuck .site-nav a,
+.site-head.is-stuck .site-nav button {
+  color: #d4d9eb;
+  text-shadow: none;
+}
+
+.site-head.is-stuck .site-nav a:hover,
+.site-head.is-stuck .site-nav button:hover,
+.site-head.is-stuck .site-nav a[aria-current='page'] {
+  color: var(--accent-hot);
+}
+
+/* 首页导航更宽一点，让品牌与导航贴着大画面的边缘。 */
+.site-head[data-home] .site-head-inner {
+  height: 84px;
+  width: min(92%, 1320px);
+}
+
+.site-head[data-home].is-stuck .site-head-inner {
+  height: 66px;
+}
+
+@media (max-width: 767px) {
+  .site-head-inner {
+    height: 62px;
+  }
+
+  .site-head.is-stuck .site-head-inner {
+    height: 54px;
+  }
+
+  .brand {
+    font-size: 19px;
+    gap: 6px;
+  }
+
+  .brand img {
+    height: 27px;
+    width: 27px;
+  }
+
+  .site-nav {
+    font-size: 13.5px;
+    gap: 13px;
+  }
+
+  .site-head[data-home] .site-head-inner {
+    height: 68px;
+    width: 92%;
+  }
+
+  .site-head[data-home].is-stuck .site-head-inner {
+    height: 58px;
+  }
+}
+
+/* 320–380 的小屏：品牌与导航一起收窄，五个入口保持一行。 */
+@media (max-width: 380px) {
+  .site-head-inner,
+  .site-head[data-home] .site-head-inner {
+    gap: 8px;
+    width: 94%;
+  }
+
+  .brand {
+    font-size: 16px;
+    gap: 4px;
+  }
+
+  .brand img {
+    height: 24px;
+    width: 24px;
+  }
+
+  .site-nav {
+    font-size: 12.5px;
+    gap: 8px;
+  }
+}

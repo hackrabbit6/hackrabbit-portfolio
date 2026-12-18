@@ -1,20 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro'
 import '../../styles/case-study.css'
+import CasePager from '../../components/CasePager.astro'
 ---
 
 <Base
-  mapStop="tower"
   title="数字亲人：会说「我不知道」的记忆 AI | hackrabbit"
   description="个人项目案例：Go + RAG + React 的记忆对话系统，把「不编造」写进代码层——证据不足或来源冲突时拒绝生成。"
 >
-  <main class="case-shell">
-    <nav class="case-nav" aria-label="案例导航">
-      <a href="/work/">← 全部案例</a>
-      <a href="/">返回首页</a>
-    </nav>
+  <main class="case-shell" id="main">
 
     <header class="case-hero">
+      <span class="case-hero-mark" aria-hidden="true">06</span>
       <p class="case-kicker">open source case study · grounded rag</p>
       <h1>数字亲人：会说「我不知道」的记忆 AI</h1>
       <p class="case-lead">
@@ -29,7 +26,7 @@ import '../../styles/case-study.css'
 
     <section class="case-section">
       <div>
-        <p class="case-label">01 / problem</p>
+        <p class="case-label"><span class="label-no">01</span> / problem</p>
         <h2>AI 问答系统最怕的不是答不出，是编。</h2>
       </div>
       <div class="case-copy">
@@ -40,7 +37,7 @@ import '../../styles/case-study.css'
 
     <section class="case-section">
       <div>
-        <p class="case-label">02 / decisions</p>
+        <p class="case-label"><span class="label-no">02</span> / decisions</p>
         <h2>关键判断</h2>
       </div>
       <div class="case-grid">
@@ -65,7 +62,7 @@ import '../../styles/case-study.css'
 
     <section class="case-section">
       <div>
-        <p class="case-label">03 / evidence</p>
+        <p class="case-label"><span class="label-no">03</span> / evidence</p>
         <h2>你能核查什么</h2>
       </div>
       <div class="case-copy">
@@ -76,7 +73,7 @@ import '../../styles/case-study.css'
 
     <section class="case-section">
       <div>
-        <p class="case-label">04 / fit</p>
+        <p class="case-label"><span class="label-no">04</span> / fit</p>
         <h2>怎么用到你的项目里</h2>
       </div>
       <div class="case-copy">
@@ -89,5 +86,7 @@ import '../../styles/case-study.css'
       <a class="case-button" href="https://github.com/hackrabbit6/digital-loved-one" target="_blank" rel="noreferrer">查看代码 →</a>
       <a class="case-button" href="mailto:hackrabbit6@gmail.com">聊一聊 →</a>
     </section>
+
+    <CasePager slug="digital-loved-one" />
   </main>
 </Base>

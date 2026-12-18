@@ -11,7 +11,7 @@ const next = [
 
 export function Contact() {
   return (
-    <section className="contact" id="contact" data-map-stop="portal">
+    <section className="contact" id="contact">
       <div className="contact-main">
         <MapMark stop="portal" />
         {/* 合作在前、全职在后 —— 与首屏的「独立优先」口径一致，见 CONTEXT.md。

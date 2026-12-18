@@ -56,19 +56,19 @@ export function Experience() {
   }, [])
 
   return (
-    <section className="experience paper" id="experience" data-map-stop="stairs">
+    <section className="experience paper" id="experience">
       <div className="section-kicker">
         <MapMark stop="stairs" />
         <h2>工作经历</h2>
       </div>
       <div className="timeline">
+        {/* 这里只留可核对的公司、职位与时间；项目细节在案例页里讲，不重复铺在履历上。 */}
         {experience.map((item) => (
           <article className="timeline-item" key={`${item.company}-${item.time}`}>
             <time>{item.time}</time>
-            <div>
+            <div className="timeline-body">
               <h3>{item.company}</h3>
-              <p>{item.role}</p>
-              <p>{item.detail}</p>
+              <p className="timeline-role">{item.role}</p>
             </div>
           </article>
         ))}

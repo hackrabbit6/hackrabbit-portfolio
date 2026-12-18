@@ -145,7 +145,7 @@ export function Work() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     gsap.registerPlugin(ScrollTrigger)
 
-    // 夜间地图版改为单栏（NIGHT-MAP.md），不再 pin 标题。
+    // 暮色版：作品卡滚入视口时轻轻上移淡入，不 pin 标题。
     gsap.utils.toArray<HTMLElement>('.work-card, .work-featured').forEach((card) => {
       gsap.from(card, {
         y: 48,
@@ -158,7 +158,7 @@ export function Work() {
   }, [])
 
   return (
-    <section className="work" id="work" data-map-stop="tower">
+    <section className="work" id="work">
       <div className="work-heading">
         <MapMark stop="tower" />
         <h2>做过的项目</h2>

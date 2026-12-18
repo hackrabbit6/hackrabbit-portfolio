@@ -1,0 +1,53 @@
+---
+import './SiteHeader.css'
+
+// 全站共用的页眉。首页是压在插画上的透明导航（滚动后变成深色玻璃条），
+// 内页则是纸面顶部的一行普通导航 —— 与暮色工作室的两种场景对应。
+type Props = {
+  home?: boolean
+  about?: boolean
+  current?: string
+}
+
+const { home = false, about = false, current = '' } = Astro.props
+const items = [
+  { key: 'work', label: '作品', href: '/work/' },
+  { key: 'writing', label: '写作', href: '/writing/' },
+  { key: 'now', label: '近况', href: '/now/' },
+  { key: 'services', label: '合作', href: '/services/' },
+]
+---
+
+<header class="site-head" data-site-head data-home={home ? '' : undefined}>
+  <div class="site-head-inner">
+    <a class="brand" href="/" aria-label="hackrabbit 首页">
+      <img src="/rabbit.svg" alt="" width="36" height="36" aria-hidden="true" />
+      <span>hackrabbit</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      {
+        items.map((item) => (
+          <a
+            href={item.href}
+            aria-current={current === item.key ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      {home && about ? <button type="button" data-dusk-about>关于</button> : null}
+    </nav>
+  </div>
+</header>
+
+<script>
+  // 首页导航一开始透明压在插画上；滚过首屏后变深色玻璃条，保证在纸面区块上也读得清。
+  const head = document.querySelector<HTMLElement>('[data-site-head]')
+  if (head?.hasAttribute('data-home')) {
+    const sync = () => {
+      head.classList.toggle('is-stuck', window.scrollY > 48)
+    }
+    sync()
+    window.addEventListener('scroll', sync, { passive: true })
+  }
+</script>

@@ -27,7 +27,7 @@
 }
 
 .skill-card:hover {
-  border-top-color: rgba(242, 178, 102, 0.55);
+  border-color: rgba(255, 172, 121, 0.62);
   box-shadow: var(--glow);
 }
 

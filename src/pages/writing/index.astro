@@ -7,43 +7,80 @@ import { ordered, writingCount, latestMonth } from '../../lib/writing'
 // 文章数据在 src/lib/writing.ts（首页的「最近更新」也读同一份，数字只有一处）。
 // 小红书那 10 条没有逐条列出：它的卡片标题取的是正文首行，会被截断，
 // 照抄会改写作者的原文。所以小红书给主页入口，让读者自己去看。
+const [lead, ...rest] = ordered
+const searchText = (a: (typeof ordered)[number]) =>
+  `${a.title} ${a.summary ?? ''} ${a.date ?? ''}`.toLowerCase()
 ---
 
 <Base
-  mapStop="lab"
+  pageKey="writing"
   title="写作 | 黑兔实验室"
   description="黑兔实验室的文章：用数据和实测讲清 AI 时代里和普通人有关的变化。"
 >
-  <main class="case-shell">
-    <nav class="case-nav" aria-label="页面导航">
-      <a href="/">← 返回首页</a>
-      <a href="/now/">近况</a>
-      <a href="/#follow">关注</a>
-    </nav>
-
+  <main class="case-shell" id="main">
     <header class="case-hero">
-      <p class="case-kicker">写作</p>
+      <span class="case-hero-mark" aria-hidden="true">Notes</span>
+      <p class="case-kicker">黑兔实验室 · notes</p>
       <h1>用数据和实测，讲清和你有关的那部分变化。</h1>
       <p class="case-lead">
         每篇只解决一个问题，给可核验的数字和一手实测，不转述二手观点。
       </p>
+      <div class="case-meta">
+        <div><strong>栏目</strong><span>公众号长文</span></div>
+        <div><strong>篇数</strong><span>{writingCount} 篇</span></div>
+        {latestMonth ? <div><strong>最近更新</strong><span>{latestMonth}</span></div> : null}
+      </div>
     </header>
 
     <section class="writing-section" aria-labelledby="writing-list-title">
-      <div>
-        {/* 数量与最近更新挂在列表标签上，不进首屏：首屏那块在窄屏正好压在化身上，
-            而且这两个数属于「列表里有什么」，放在列表头上更好找。
-            数量取数组长度、日期取最新一篇 —— 以后加文章不用手改。 */}
-        <p class="case-label">
-          公众号 · 长文 · {writingCount} 篇{latestMonth ? ` · 最近更新 ${latestMonth}` : ''}
-        </p>
-        <h2 id="writing-list-title">文章</h2>
+      <div class="writing-head">
+        <div>
+          <p class="case-label">
+            <span class="label-no" aria-hidden="true">01</span> / archive · {writingCount} 篇
+          </p>
+          <h2 id="writing-list-title">文章</h2>
+        </div>
+        <div class="writing-tools">
+          <input
+            class="writing-search"
+            type="search"
+            placeholder="搜索文章"
+            aria-label="搜索文章"
+            data-writing-search
+          />
+        </div>
       </div>
-      <ol class="writing-list">
+
+      {
+        lead ? (
+          <article class="writing-feature" data-writing-item data-search={searchText(lead)}>
+            <a href={lead.href} target="_blank" rel="noreferrer">
+              <div class="writing-feature-copy">
+                <p class="case-label">
+                  最新一篇{lead.date ? ` · ${lead.date}` : ''}
+                </p>
+                <h3>{lead.title}</h3>
+                {lead.summary ? <p class="writing-feature-summary">{lead.summary}</p> : null}
+                <span class="writing-feature-more">
+                  阅读原文 <span aria-hidden="true">↗</span>
+                </span>
+              </div>
+              <div class="writing-feature-art" aria-hidden="true">
+                <span class="writing-feature-issue">No. 01</span>
+              </div>
+            </a>
+          </article>
+        ) : null
+      }
+
+      <ol class="writing-list" data-writing-list>
         {
-          ordered.map((a) => (
-            <li>
+          rest.map((a, index) => (
+            <li data-writing-item data-search={searchText(a)}>
               <a href={a.href} target="_blank" rel="noreferrer">
+                <span class="writing-no" aria-hidden="true">
+                  {String(index + 2).padStart(2, '0')}
+                </span>
                 <span class="writing-item">
                   <span class="writing-title">{a.title}</span>
                   <span class="writing-meta">
@@ -51,11 +88,15 @@ import { ordered, writingCount, latestMonth } from '../../lib/writing'
                     {a.summary ? <small class="writing-summary">{a.summary}</small> : null}
                   </span>
                 </span>
+                <span class="writing-arrow" aria-hidden="true">↗</span>
               </a>
             </li>
           ))
         }
       </ol>
+      <p class="writing-empty" role="status" data-writing-empty hidden>
+        没有匹配的文章，换个关键词试试。
+      </p>
     </section>
 
     <section class="case-cta">
@@ -64,8 +105,25 @@ import { ordered, writingCount, latestMonth } from '../../lib/writing'
         class="case-button"
         href="https://www.xiaohongshu.com/user/profile/5cd9477800000000160116e4"
         target="_blank"
-        rel="noreferrer">看小红书 →</a
+        rel="noreferrer">看小红书 ↗</a
       >
     </section>
   </main>
 </Base>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-writing-search]')
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-writing-item]'))
+  const empty = document.querySelector<HTMLElement>('[data-writing-empty]')
+
+  input?.addEventListener('input', () => {
+    const query = input.value.trim().toLowerCase()
+    let shown = 0
+    items.forEach((item) => {
+      const visible = !query || (item.dataset.search ?? '').includes(query)
+      item.hidden = !visible
+      if (visible) shown++
+    })
+    if (empty) empty.hidden = shown > 0
+  })
+</script>

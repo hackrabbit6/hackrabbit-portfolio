@@ -1,108 +1,365 @@
-/* 写作列表。沿用 case-study 的排版刻度，只加列表本身需要的部分。 */
+/* 写作页：一张头条长文封面 + 一份像目录一样排下来的文章索引。 */
+
 .writing-section {
-  display: grid;
-  gap: var(--s5);
-  grid-template-columns: minmax(0, 1fr);
-  padding: var(--space-section) 0 0;
+  padding: 44px 0 0;
 }
 
-.writing-section h2 {
+.writing-head {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.writing-head .case-label {
+  margin-bottom: 8px;
+}
+
+.writing-head h2 {
   font-family: var(--font-display);
-  font-size: var(--fs-h2);
-  line-height: 1.05;
-  margin: var(--s3) 0 0;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.writing-tools {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.writing-search {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  background: rgba(15, 25, 45, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 28px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+  min-height: 42px;
+  padding: 8px 20px;
+  transition: border-color 0.2s var(--ease-cine);
+  width: min(260px, 100%);
+}
+
+.writing-search::placeholder {
+  color: var(--ink-faint);
+}
+
+.writing-search:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── 头条长文：左侧文字，右侧是一块从暮色插画裁下的「封面」 ── */
+
+.writing-feature {
+  border-radius: 22px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.writing-feature > a {
+  background:
+    radial-gradient(520px circle at var(--mx, 20%) var(--my, 20%), rgba(255, 176, 118, 0.12), transparent 64%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 44%),
+    var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 22px;
+  box-shadow: 0 24px 54px rgba(2, 6, 20, 0.24);
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+  min-height: 320px;
+  overflow: hidden;
+  transition:
+    border-color 0.28s var(--ease-cine),
+    box-shadow 0.28s var(--ease-cine),
+    transform 0.28s var(--ease-cine);
+}
+
+.writing-feature-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: center;
+  padding: clamp(26px, 3.6vw, 46px);
+}
+
+.writing-feature-copy .case-label {
+  color: var(--accent);
+  margin: 0;
+}
+
+.writing-feature-copy h3 {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.22;
+  margin: 0;
   text-wrap: balance;
 }
 
+.writing-feature-summary {
+  color: var(--ink-dim);
+  font-size: 16.5px;
+  line-height: 1.8;
+  margin: 0;
+  max-width: 560px;
+}
+
+.writing-feature-more {
+  align-items: center;
+  color: var(--accent);
+  display: inline-flex;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  gap: 8px;
+  letter-spacing: 0.06em;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.writing-feature-art {
+  align-items: flex-end;
+  background:
+    linear-gradient(0deg, rgba(9, 15, 32, 0.88) 0%, rgba(9, 15, 32, 0.12) 55%, rgba(9, 15, 32, 0.25) 100%),
+    linear-gradient(90deg, rgba(21, 31, 53, 0.9) 0%, rgba(21, 31, 53, 0) 34%),
+    url('/dusk.png') 54% 14% / 230% no-repeat;
+  border-left: 1px solid var(--panel-line);
+  display: flex;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 22px 26px;
+  position: relative;
+}
+
+.writing-feature-issue {
+  color: #fff6ea;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(32px, 3.4vw, 48px);
+  font-style: italic;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .writing-feature > a:hover {
+    border-color: rgba(255, 176, 118, 0.55);
+    box-shadow: 0 30px 66px rgba(2, 6, 20, 0.42);
+    transform: translateY(-4px);
+  }
+
+  .writing-feature > a:hover .writing-feature-copy h3 {
+    color: #ffd0aa;
+  }
+}
+
+/* ── 目录：编号 + 标题 + 日期，像一本刊物的目录页 ─────────── */
+
 .writing-list {
-  counter-reset: post;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .writing-list li {
-  border-bottom: 1px solid var(--line);
-  counter-increment: post;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
 }
 
-/* 三列：序号 / 标题 / 外链箭头。箭头必须独占一列 ——
-   放进标题列会被挤成新的一行。 */
 .writing-list a {
-  align-items: baseline;
+  align-items: start;
+  border-radius: 12px;
   display: grid;
-  gap: var(--s4);
-  grid-template-columns: 40px 1fr auto;
-  padding: var(--s5) 0;
+  gap: 18px;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  padding: 24px 12px 24px 4px;
+  transition:
+    background-color 0.25s var(--ease-cine),
+    padding 0.25s var(--ease-cine);
+}
+
+.writing-no {
+  color: rgba(255, 176, 118, 0.55);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 30px;
+  font-style: italic;
+  line-height: 1.15;
+  transition: color 0.25s var(--ease-cine);
+}
+
+.writing-item {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.writing-title {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(19px, 1.9vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.36;
+  text-wrap: balance;
   transition: color 0.2s var(--ease-cine);
 }
 
-.writing-list a::before {
+.writing-meta {
+  align-items: baseline;
+  color: var(--ink-dim);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 15.5px;
+  gap: 4px 18px;
+  line-height: 1.7;
+}
+
+.writing-meta time {
   color: var(--accent);
-  content: '0' counter(post);
+  flex: none;
   font-family: var(--font-mono);
-  font-size: var(--fs-meta);
+  font-size: 12px;
+  letter-spacing: 0.03em;
 }
 
-.writing-list a span {
-  font-size: var(--fs-h4);
-  line-height: 1.4;
+.writing-summary {
+  font-size: 15.5px;
 }
 
-/* 标题单元：标题 + 一行摘要。摘要给内容读者「这篇讲什么」的判断依据 ——
-   只靠标题无法判断值不值得点开。 */
-.writing-list a .writing-item {
-  display: grid;
-  font-size: inherit;
-  gap: var(--s2);
-  line-height: inherit;
-}
-
-.writing-list a .writing-title {
-  font-size: var(--fs-h4);
-  line-height: 1.4;
-}
-
-.writing-list a .writing-summary {
-  color: var(--ink-dim);
-  font-size: var(--fs-small);
-  line-height: 1.6;
-}
-
-.writing-list a::after {
-  color: var(--ink-dim);
-  content: '↗';
-  font-size: var(--fs-small);
+.writing-arrow {
+  color: var(--ink-faint);
+  font-size: 16px;
+  padding-top: 4px;
+  transition:
+    color 0.2s var(--ease-cine),
+    transform 0.25s var(--ease-cine);
 }
 
 .writing-list a:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.writing-list a:hover .writing-title {
   color: var(--accent);
 }
 
-@media (max-width: 767px) {
+.writing-list a:hover .writing-no {
+  color: var(--accent);
+}
+
+.writing-list a:hover .writing-arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.writing-empty {
+  margin-top: 16px;
+}
+
+@media (max-width: 820px) {
+  .writing-feature > a {
+    grid-template-columns: 1fr;
+  }
+
+  .writing-feature-art {
+    border-left: 0;
+    border-top: 1px solid var(--panel-line);
+    min-height: 160px;
+    order: -1;
+    padding: 18px 20px;
+  }
+
+  .writing-feature-issue {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 640px) {
   .writing-section {
-    padding-top: var(--s7);
+    padding-top: 30px;
+  }
+
+  .writing-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .writing-tools {
+    justify-content: stretch;
+    width: 100%;
+  }
+
+  .writing-search {
+    width: 100%;
+  }
+
+  .writing-feature {
+    border-radius: 18px;
+  }
+
+  .writing-feature > a {
+    border-radius: 18px;
+    min-height: 0;
+  }
+
+  .writing-feature-copy {
+    gap: 11px;
+    padding: 22px 20px 24px;
+  }
+
+  .writing-feature-copy h3 {
+    font-size: 24px;
+  }
+
+  .writing-feature-summary {
+    font-size: 15.5px;
+    line-height: 1.76;
   }
 
   .writing-list a {
-    gap: var(--s3);
-    /* 仍要保留第三列，否则外链箭头会被挤到下一行、跑到左边。 */
-    grid-template-columns: 28px 1fr auto;
+    gap: 10px;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    padding: 20px 2px;
+  }
+
+  .writing-no {
+    font-size: 22px;
+  }
+
+  .writing-title {
+    font-size: 19px;
+  }
+
+  .writing-meta {
+    display: block;
+    font-size: 15px;
+  }
+
+  .writing-meta time {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .writing-list a:hover {
+    background: transparent;
   }
 }
 
-/* 日期 + 摘要同一行：日期是元信息（等宽、更淡），摘要说这篇解决什么问题。
-   日期来自文章页的 create_time，不是估算值。 */
-.writing-list a .writing-meta {
-  align-items: baseline;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px var(--s3);
-}
-
-.writing-list a .writing-meta time {
-  color: var(--ink-faint);
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  letter-spacing: 0.04em;
+@media (prefers-reduced-motion: reduce) {
+  .writing-feature > a:hover {
+    transform: none;
+  }
 }

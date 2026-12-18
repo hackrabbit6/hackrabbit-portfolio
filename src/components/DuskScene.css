@@ -1,0 +1,492 @@
+/* 暮色工作室首屏：一幅可以横向探索的插画。
+   插画本身 1586 × 992；画布与插画同坐标系，人物视差和环境粒子都画在 canvas 上。 */
+
+.dusk {
+  background: #080b19;
+  height: 100svh;
+  min-height: 560px;
+  overflow: clip;
+  position: relative;
+}
+
+.dusk-stage {
+  inset: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  position: absolute;
+  scrollbar-width: none;
+}
+
+.dusk-stage::-webkit-scrollbar {
+  display: none;
+}
+
+.dusk-scene {
+  background: url('/dusk.png') center / 100% 100% no-repeat;
+  height: max(100svh, 62.55vw);
+  left: 0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: max(100vw, 159.88dvh);
+  will-change: transform;
+}
+
+.dusk-air {
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+}
+
+.dusk-light {
+  animation: dusk-glow 6s ease-in-out infinite;
+  background: radial-gradient(rgba(255, 160, 44, 0.27), transparent 64%);
+  height: 34%;
+  left: 77%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  position: absolute;
+  top: 15%;
+  width: 24%;
+}
+
+@keyframes dusk-glow {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.dusk-vignette {
+  background: linear-gradient(#040513c9, transparent 17%, transparent 76%, #030514d9);
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+/* ── 光点 ─────────────────────────────────────────────── */
+
+.dusk-pin {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: grid;
+  height: 54px;
+  left: var(--x);
+  padding: 0;
+  place-items: center;
+  position: absolute;
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  width: 54px;
+  z-index: 4;
+}
+
+.dusk-pin::before,
+.dusk-pin::after {
+  border-radius: 50%;
+  content: '';
+  grid-area: 1 / 1;
+  pointer-events: none;
+}
+
+.dusk-pin::before {
+  background: rgba(18, 16, 36, 0.33);
+  border: 1.6px solid #fff;
+  box-shadow: 0 1px 8px rgba(22, 19, 40, 0.66);
+  height: 24px;
+  width: 24px;
+}
+
+.dusk-pin::after {
+  animation: dusk-pulse 2.8s infinite;
+  background: #fff;
+  height: 9px;
+  width: 9px;
+}
+
+@keyframes dusk-pulse {
+  50% {
+    box-shadow: 0 0 0 11px rgba(255, 252, 244, 0.35);
+  }
+}
+
+.dusk-pin span {
+  background: rgba(14, 14, 25, 0.94);
+  border-radius: 8px;
+  bottom: 100%;
+  color: #fff;
+  font-size: 14px;
+  opacity: 0;
+  padding: 9px 14px;
+  pointer-events: none;
+  position: absolute;
+  transform: translateY(6px);
+  transition:
+    opacity 0.25s var(--ease-cine),
+    transform 0.25s var(--ease-cine);
+  white-space: nowrap;
+}
+
+.dusk-pin:hover span,
+.dusk-pin:focus-visible span {
+  opacity: 1;
+  transform: none;
+}
+
+.dusk-pin:hover::after {
+  background: var(--accent-hot);
+}
+
+.dusk-pin:focus-visible {
+  outline: 3px solid #ffcc70;
+  outline-offset: 2px;
+}
+
+/* ── 摸猫 ─────────────────────────────────────────────── */
+
+.dusk-cat {
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 700;
+  height: 10%;
+  left: 82%;
+  padding: 0;
+  position: absolute;
+  text-shadow: 0 2px 6px #000;
+  top: 73%;
+  width: 15%;
+  z-index: 4;
+}
+
+.dusk-cat:focus-visible {
+  outline: 2px solid #ffcc70;
+  outline-offset: 2px;
+}
+
+/* ── 底部：声音 + 快捷入口 ─────────────────────────────── */
+
+.dusk-dock {
+  align-items: center;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  left: 4vw;
+  pointer-events: none;
+  position: absolute;
+  right: 4vw;
+  z-index: 6;
+}
+
+.dusk-dock > * {
+  pointer-events: auto;
+}
+
+.dusk-sound {
+  align-items: center;
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  gap: 4px;
+  height: 44px;
+  padding: 0 8px;
+  position: relative;
+}
+
+.dusk-sound i {
+  background: currentColor;
+  border-radius: 3px;
+  height: 10px;
+  width: 3px;
+}
+
+.dusk-sound i:nth-child(even) {
+  height: 22px;
+}
+
+.dusk-sound[aria-pressed='true'] i {
+  animation: dusk-eq 0.7s ease-in-out infinite alternate;
+}
+
+.dusk-sound i:nth-child(2n) {
+  animation-delay: -0.5s;
+}
+
+.dusk-sound i:nth-child(3n) {
+  animation-delay: -0.2s;
+}
+
+@keyframes dusk-eq {
+  to {
+    background: #ff8d46;
+    transform: scaleY(0.32);
+  }
+}
+
+.dusk-sound:focus-visible {
+  outline: 3px solid #ffcc70;
+  outline-offset: 2px;
+}
+
+.dusk-tip {
+  background: rgba(14, 14, 25, 0.94);
+  border-radius: 8px;
+  bottom: 135%;
+  font-size: 13px;
+  left: 0;
+  opacity: 0;
+  padding: 8px 12px;
+  pointer-events: none;
+  position: absolute;
+  transform: translateY(6px);
+  transition:
+    opacity 0.25s var(--ease-cine),
+    transform 0.25s var(--ease-cine);
+  white-space: nowrap;
+}
+
+.dusk-tip.is-show {
+  opacity: 1;
+  transform: none;
+}
+
+.dusk-dock-icons {
+  display: flex;
+  gap: 8px;
+}
+
+.dusk-dock-icons button {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  background: rgba(16, 14, 27, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  height: 46px;
+  place-items: center;
+  transition:
+    background-color 0.2s var(--ease-cine),
+    border-color 0.2s var(--ease-cine),
+    color 0.2s var(--ease-cine);
+  width: 46px;
+}
+
+.dusk-dock-icons button:hover {
+  background: rgba(255, 138, 73, 0.9);
+  border-color: #ffcf9e;
+  color: #131321;
+}
+
+.dusk-dock-icons button:focus-visible {
+  outline: 3px solid #ffcc70;
+  outline-offset: 2px;
+}
+
+.dusk-dock-icons svg {
+  fill: none;
+  height: 23px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+  width: 23px;
+}
+
+/* ── 向下 ─────────────────────────────────────────────── */
+
+.dusk-cue {
+  align-items: center;
+  bottom: 30px;
+  color: var(--accent);
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  gap: 8px;
+  left: 50%;
+  letter-spacing: 0.14em;
+  position: absolute;
+  text-shadow: 0 1px 6px #000;
+  transform: translateX(-50%);
+  z-index: 6;
+}
+
+.dusk-cue i {
+  animation: dusk-bob 1.9s ease-in-out infinite;
+  font-style: normal;
+}
+
+@keyframes dusk-bob {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.dusk-cue:hover {
+  color: #fff;
+}
+
+/* ── 卡片 ─────────────────────────────────────────────── */
+
+.dusk-dialog {
+  background: rgba(13, 16, 32, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 18px;
+  box-shadow: 0 25px 90px rgba(2, 2, 10, 0.53);
+  color: #fff9ef;
+  max-height: min(86svh, 720px);
+  overflow: auto;
+  padding: 0;
+  width: min(440px, 92vw);
+}
+
+.dusk-dialog::backdrop {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  background: rgba(5, 6, 20, 0.45);
+}
+
+.dusk-dialog[open] {
+  animation: dusk-dialog-in 0.24s var(--ease-cine);
+}
+
+@keyframes dusk-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+
+.dusk-dialog-body {
+  padding: 26px;
+}
+
+.dusk-dialog-art {
+  background: #0d1020 url('/dusk.png') var(--focus, center) / var(--zoom, cover) no-repeat;
+  border-radius: 12px;
+  height: 166px;
+  margin-bottom: 22px;
+}
+
+.dusk-dialog h2 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.25;
+  margin: 0 40px 10px 0;
+}
+
+.dusk-dialog p {
+  color: #e6e4ef;
+  font-size: 15px;
+  line-height: 1.85;
+  margin: 0 0 18px;
+}
+
+.dusk-dialog-links a {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--accent);
+  display: block;
+  font-size: 15px;
+  padding: 13px 0;
+  transition: color 0.2s var(--ease-cine);
+}
+
+.dusk-dialog-links a:last-child {
+  padding-bottom: 0;
+}
+
+.dusk-dialog-links a:hover {
+  color: #fff;
+}
+
+.dusk-dialog-close {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  background: rgba(13, 16, 32, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  font-size: 22px;
+  height: 34px;
+  line-height: 1;
+  place-items: center;
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  width: 34px;
+  z-index: 3;
+}
+
+.dusk-dialog-close:focus-visible {
+  outline: 3px solid #ffcc70;
+  outline-offset: 2px;
+}
+
+body:has(.dusk-dialog[open]) {
+  overflow: hidden;
+}
+
+/* ── 窄屏：画面更高、可横向滑动；底部让出安全区 ─────────── */
+
+/* 窄屏与竖屏平板：画面更高、可横向滑动；底部让出安全区。
+   竖屏平板（如 768×1024）若沿用桌面比例会被裁成一张脸部特写，所以一并走这套取景。 */
+@media (max-width: 650px), (max-aspect-ratio: 4 / 5) {
+  .dusk-scene {
+    height: max(80svh, 62.55vw);
+    mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+    width: max(100vw, 127.9dvh);
+  }
+
+  .dusk-cue {
+    bottom: 92px;
+    font-size: 11px;
+  }
+
+  .dusk-dock {
+    bottom: max(20px, env(safe-area-inset-bottom));
+  }
+
+  .dusk-dialog {
+    max-height: 88svh;
+  }
+
+  .dusk-dialog-body {
+    padding: 20px;
+  }
+
+  .dusk-dialog-art {
+    height: 140px;
+    margin-bottom: 18px;
+  }
+}
+
+@media (max-height: 560px) {
+  .dusk-cue {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dusk-light,
+  .dusk-pin::after,
+  .dusk-sound[aria-pressed='true'] i,
+  .dusk-cue i {
+    animation: none;
+  }
+
+  .dusk-dialog[open] {
+    animation: none;
+  }
+}

@@ -1,19 +1,20 @@
-/* CREW —— 一条薄带，不是章节。桌面端高度受 25vh 约束。
+/* CREW —— 一条薄带，不是章节。暮色版把它收成一张横向的圆角工作台卡片。
    NOW 那一行已拆掉（决定 3），状态并入首页的「在做什么」主角区块。 */
 .band {
-  border-block: 1px solid var(--line);
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius);
   display: grid;
   gap: var(--s5);
-  margin: 0 auto;
-  max-width: var(--container);
-  padding: var(--space-band) var(--s5);
+  margin: 0 var(--gutter);
+  padding: var(--s5) var(--s6);
 }
 
 .band-row {
   align-items: baseline;
   display: grid;
   gap: var(--s3) var(--s6);
-  /* 左边不再是 64px 的文字标签，而是地图标注体（06 · 台灯工作台 · N）。 */
+  /* 左边是区块引题（06 / 台灯工作台），右边是三位班底。 */
   grid-template-columns: max-content minmax(0, 1fr);
 }
 
@@ -51,7 +52,8 @@
 @media (max-width: 767px) {
   .band {
     gap: var(--s5);
-    padding: var(--s6) var(--s5);
+    margin: 0 var(--s5);
+    padding: var(--s5);
   }
 
   .band-row {

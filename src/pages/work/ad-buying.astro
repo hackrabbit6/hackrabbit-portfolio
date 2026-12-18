@@ -1,20 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro'
 import '../../styles/case-study.css'
+import CasePager from '../../components/CasePager.astro'
 ---
 
 <Base
-  mapStop="tower"
   title="广告买量系统 | hackrabbit"
   description="脱敏案例：自动化广告投放系统的复杂表单、状态回显、多平台配置与国际化交付。"
 >
-  <main class="case-shell">
-    <nav class="case-nav" aria-label="案例导航">
-      <a href="/work/">← 全部案例</a>
-      <a href="/">返回首页</a>
-    </nav>
+  <main class="case-shell" id="main">
 
     <header class="case-hero">
+      <span class="case-hero-mark" aria-hidden="true">03</span>
       <p class="case-kicker">sanitized case study · ad delivery system</p>
       <h1>广告买量系统</h1>
       <p class="case-lead">
@@ -29,7 +26,7 @@ import '../../styles/case-study.css'
 
     <section class="case-section">
       <div>
-        <p class="case-label">01 / problem</p>
+        <p class="case-label"><span class="label-no">01</span> / problem</p>
         <h2>先解决误操作和状态不一致。</h2>
       </div>
       <div class="case-copy">
@@ -40,7 +37,7 @@ import '../../styles/case-study.css'
 
     <section class="case-section">
       <div>
-        <p class="case-label">02 / decisions</p>
+        <p class="case-label"><span class="label-no">02</span> / decisions</p>
         <h2>我负责的关键判断</h2>
       </div>
       <div class="case-grid">
@@ -65,7 +62,7 @@ import '../../styles/case-study.css'
 
     <section class="case-section">
       <div>
-        <p class="case-label">03 / delivery</p>
+        <p class="case-label"><span class="label-no">03</span> / delivery</p>
         <h2>从需求到上线</h2>
       </div>
       <div class="case-copy">
@@ -81,7 +78,7 @@ import '../../styles/case-study.css'
 
     <section class="case-section">
       <div>
-        <p class="case-label">04 / result</p>
+        <p class="case-label"><span class="label-no">04</span> / result</p>
         <h2>可确认的结果</h2>
       </div>
       <div class="case-copy">
@@ -94,5 +91,7 @@ import '../../styles/case-study.css'
       <h2>需要聊实现细节？</h2>
       <a class="case-button" href="mailto:hackrabbit6@gmail.com">hackrabbit6@gmail.com →</a>
     </section>
+
+    <CasePager slug="ad-buying" />
   </main>
 </Base>

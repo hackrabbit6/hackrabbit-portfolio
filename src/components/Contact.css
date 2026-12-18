@@ -44,7 +44,7 @@
 .contact-links a {
   background: var(--panel-strong);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 28px;
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: var(--fs-small);
@@ -70,7 +70,7 @@
 }
 
 .next-card:hover {
-  border-top-color: rgba(242, 178, 102, 0.55);
+  border-color: rgba(255, 172, 121, 0.62);
 }
 
 .contact-links a:hover {

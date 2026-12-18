@@ -1,0 +1,136 @@
+/* 案例页尾的档案分页：两张带取景封面的邻居卡 + 中间的回档案入口。 */
+
+.case-pager {
+  align-items: stretch;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  margin-top: 56px;
+  padding-top: 28px;
+}
+
+.case-pager-link {
+  align-items: center;
+  background:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 20%), rgba(255, 176, 118, 0.1), transparent 62%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0) 46%),
+    var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius);
+  display: flex;
+  gap: 16px;
+  min-width: 0;
+  padding: 12px;
+  transition:
+    border-color 0.25s var(--ease-cine),
+    transform 0.25s var(--ease-cine),
+    box-shadow 0.25s var(--ease-cine);
+}
+
+.case-pager-next {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.case-pager-link:hover {
+  border-color: rgba(255, 176, 118, 0.6);
+  box-shadow: 0 16px 38px rgba(2, 6, 20, 0.36);
+  transform: translateY(-3px);
+}
+
+.case-pager-cover {
+  background: #0f192d url('/dusk.png') var(--pos, center) / var(--size, cover) no-repeat;
+  border-radius: 10px;
+  flex: none;
+  height: 76px;
+  width: 104px;
+}
+
+.case-pager-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.case-pager-copy small {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.case-pager-copy strong {
+  color: var(--ink);
+  display: -webkit-box;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.case-pager-link:hover .case-pager-copy strong {
+  color: var(--accent);
+}
+
+.case-pager-all {
+  align-self: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 28px;
+  color: var(--ink-dim);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  padding: 9px 16px;
+  transition:
+    border-color 0.2s var(--ease-cine),
+    color 0.2s var(--ease-cine);
+  white-space: nowrap;
+}
+
+.case-pager-all:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .case-pager {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+    padding-top: 22px;
+  }
+
+  .case-pager-spacer {
+    display: none;
+  }
+
+  .case-pager-all {
+    grid-row: 3;
+    justify-self: start;
+  }
+
+  .case-pager-cover {
+    height: 62px;
+    width: 84px;
+  }
+
+  .case-pager-copy strong {
+    font-size: 14.5px;
+  }
+
+  .case-pager-link:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-pager-link:hover {
+    transform: none;
+  }
+}

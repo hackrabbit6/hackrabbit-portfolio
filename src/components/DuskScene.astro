@@ -1,0 +1,299 @@
+---
+import './DuskScene.css'
+
+// 首屏：暮色工作室 —— 一幅可探索的插画。
+// 图上的光点（pin）是真实的项目与去处；点开是一张深色卡片；
+// 右下角的唱片 / 游戏机 / 相框是快捷入口，左下角可以试听环境音，沙发上的猫可以摸。
+type DuskLink = { label: string; href: string; external?: boolean }
+
+type DuskItem = {
+  id: string
+  name: string
+  desc: string
+  links: DuskLink[]
+  icon?: string
+  x?: number
+  y?: number
+  focus: string
+  zoom: string
+}
+
+const items: DuskItem[] = [
+  {
+    id: 'sdk',
+    name: 'H5 游戏发行 SDK',
+    desc: '给多款游戏接入登录、支付和角色上报。把重复的对接收敛成一条链路。',
+    links: [{ label: '阅读案例', href: '/work/h5-game-sdk/' }],
+    icon: 'M5 7Q1 8 1 18Q2 22 8 16H16Q22 22 23 18Q23 8 19 7H5ZM5 12H9M7 10V14M16 13H16.5M19 10H19.5',
+    x: 27,
+    y: 48,
+    focus: '20% 50%',
+    zoom: '350%',
+  },
+  {
+    id: 'music',
+    name: 'AI 音乐',
+    desc: '从一句想法到歌词、音乐和封面，作品落库、可回放。',
+    links: [
+      { label: '阅读案例', href: '/work/neon-composer/' },
+      { label: 'GitHub ↗', href: 'https://github.com/hackrabbit6/music', external: true },
+    ],
+    icon: 'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12M5 12Q5 7 10 5',
+    x: 76,
+    y: 56,
+    focus: '88% 60%',
+    zoom: '280%',
+  },
+  {
+    id: 'loved',
+    name: '数字亲人',
+    desc: '用家庭记忆回答问题。没有依据的时候，它坦白说不知道。',
+    links: [
+      { label: '阅读案例', href: '/work/digital-loved-one/' },
+      { label: 'GitHub ↗', href: 'https://github.com/hackrabbit6/digital-loved-one', external: true },
+    ],
+    icon: 'M3 3H21V21H3ZM3 16L9 10L15 16L18 13L21 16M16 7H17',
+    x: 88.5,
+    y: 59,
+    focus: '99% 61%',
+    zoom: '390%',
+  },
+  {
+    id: 'about',
+    name: 'hackrabbit',
+    desc: '前端工程师，独立开发者。白天拆需求，晚上拆排位。',
+    links: [
+      { label: 'hackrabbit6@gmail.com', href: 'mailto:hackrabbit6@gmail.com' },
+      { label: '近况', href: '/now/' },
+      { label: '简历 PDF', href: '/resume.pdf' },
+      { label: 'GitHub ↗', href: 'https://github.com/hackrabbit6', external: true },
+      { label: '合作与报价', href: '/services/' },
+    ],
+    x: 46,
+    y: 57,
+    focus: '52% 38%',
+    zoom: '210%',
+  },
+  {
+    id: 'work',
+    name: '作品',
+    desc: '',
+    links: [
+      { label: 'H5 游戏发行 SDK', href: '/work/h5-game-sdk/' },
+      { label: 'AI 音乐', href: '/work/neon-composer/' },
+      { label: '数字亲人', href: '/work/digital-loved-one/' },
+      { label: '全部作品与仓库', href: '/work/' },
+    ],
+    focus: 'center',
+    zoom: 'cover',
+  },
+  {
+    id: 'lab',
+    name: '黑兔实验室',
+    desc: '用数据和实测，讲清 AI 时代里和你有关的变化。',
+    links: [
+      { label: '全部文章', href: '/writing/' },
+      { label: '近况', href: '/now/' },
+      { label: '公众号：黑兔实验室', href: '/#follow' },
+    ],
+    x: 9,
+    y: 25,
+    focus: 'left',
+    zoom: 'cover',
+  },
+]
+
+const pins = items
+  .map((item, index) => ({ ...item, index }))
+  .filter((item) => item.x !== undefined)
+const dock = items
+  .map((item, index) => ({ ...item, index }))
+  .filter((item) => item.icon)
+---
+
+<section class="dusk" id="top" aria-label="暮色工作室：hackrabbit 的插画首页">
+  <div class="dusk-stage" data-dusk-stage>
+    <div class="dusk-scene" data-dusk-scene>
+      <canvas class="dusk-air" data-dusk-air width="1586" height="992" aria-hidden="true"></canvas>
+      <div class="dusk-light" aria-hidden="true"></div>
+
+      {
+        pins.map((pin) => (
+          <button
+            class="dusk-pin"
+            type="button"
+            style={`--x:${pin.x}%;--y:${pin.y}%`}
+            data-dusk-open={pin.index}
+            aria-haspopup="dialog"
+            aria-label={`打开：${pin.name}`}
+          >
+            <span>{pin.name}</span>
+          </button>
+        ))
+      }
+
+      <button
+        class="dusk-cat"
+        type="button"
+        data-dusk-cat
+        aria-label="摸摸沙发上的猫"
+      ></button>
+    </div>
+  </div>
+
+  <div class="dusk-vignette" aria-hidden="true"></div>
+
+  <div class="dusk-dock">
+    <button
+      class="dusk-sound"
+      type="button"
+      data-dusk-sound
+      aria-label="播放或暂停环境音乐"
+      aria-pressed="false"
+    >
+      <i></i><i></i><i></i><i></i><i></i>
+      <span class="dusk-tip" data-dusk-tip>暮色 · 试听</span>
+    </button>
+    <div class="dusk-dock-icons">
+      {
+        dock.map((item) => (
+          <button
+            type="button"
+            data-dusk-open={item.index}
+            aria-haspopup="dialog"
+            aria-label={`打开：${item.name}`}
+            title={item.name}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={item.icon} />
+            </svg>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <a class="dusk-cue" href="#building">
+    <span>向下 · 在做什么</span>
+    <i aria-hidden="true">↓</i>
+  </a>
+
+  <dialog class="dusk-dialog" data-dusk-dialog aria-labelledby="dusk-dialog-title">
+    <button class="dusk-dialog-close" type="button" data-dusk-dialog-close aria-label="关闭">×</button>
+    <article class="dusk-dialog-body" data-dusk-dialog-body></article>
+  </dialog>
+</section>
+
+<script is:inline define:vars={{ items }}>
+  window.__duskItems = items
+</script>
+
+<script>
+  import { studioActor } from '../scripts/dusk-actor'
+  import { startDuskAir } from '../scripts/dusk-air'
+  import { initDuskSound } from '../scripts/dusk-sound'
+
+  type DuskLink = { label: string; href: string; external?: boolean }
+  type DuskItem = {
+    id: string
+    name: string
+    desc: string
+    links: DuskLink[]
+    x?: number
+    y?: number
+    focus: string
+    zoom: string
+  }
+
+  const items = ((window as unknown as { __duskItems?: DuskItem[] }).__duskItems ?? []) as DuskItem[]
+  const stage = document.querySelector<HTMLElement>('[data-dusk-stage]')
+  const scene = document.querySelector<HTMLElement>('[data-dusk-scene]')
+  const air = document.querySelector<HTMLCanvasElement>('[data-dusk-air]')
+  const dialog = document.querySelector<HTMLDialogElement>('[data-dusk-dialog]')
+  const dialogBody = document.querySelector<HTMLElement>('[data-dusk-dialog-body]')
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+  // ── 横向取景：窄屏时画面比视口宽，先让焦点落在插画中心，点开卡片时滑到对应位置。
+  let focusX = 52
+  function pan(x: number, smooth = false) {
+    if (!stage || !scene) return
+    focusX = x
+    const left = (scene.offsetWidth * x) / 100 - stage.clientWidth / 2
+    stage.scrollTo({
+      left,
+      behavior: smooth && !reduce.matches ? 'smooth' : 'instant',
+    })
+  }
+  pan(focusX)
+  window.addEventListener('resize', () => pan(focusX), { passive: true })
+
+  // ── 卡片
+  let lastTrigger: HTMLElement | null = null
+  const esc = (value: string) =>
+    value.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch] ?? ch)
+
+  function openItem(index: number, trigger?: HTMLElement | null) {
+    const item = items[index]
+    if (!item || !dialog || !dialogBody) return
+    lastTrigger = trigger ?? null
+    const links = item.links
+      .map(
+        (link) =>
+          `<a href="${esc(link.href)}"${link.external ? ' target="_blank" rel="noreferrer"' : ''}>${esc(link.label)}${link.label.endsWith('↗') ? '' : ' →'}</a>`,
+      )
+      .join('')
+    dialogBody.innerHTML =
+      `<div class="dusk-dialog-art" style="--focus:${esc(item.focus)};--zoom:${esc(item.zoom)}" aria-hidden="true"></div>` +
+      `<h2 id="dusk-dialog-title">${esc(item.name)}</h2>` +
+      (item.desc ? `<p>${esc(item.desc)}</p>` : '') +
+      `<div class="dusk-dialog-links">${links}</div>`
+    dialogBody.scrollTop = 0
+    if (item.x !== undefined) pan(item.x, true)
+    if (!dialog.open) dialog.showModal()
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null
+    const opener = target?.closest<HTMLElement>('[data-dusk-open]')
+    if (opener) {
+      openItem(Number(opener.dataset.duskOpen), opener)
+      return
+    }
+    if (target?.closest('[data-dusk-about]')) {
+      openItem(3, target.closest<HTMLElement>('[data-dusk-about]'))
+    }
+  })
+
+  if (dialog) {
+    dialog.querySelector('[data-dusk-dialog-close]')?.addEventListener('click', () => dialog.close())
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close()
+    })
+    dialog.addEventListener('close', () => {
+      lastTrigger?.focus({ preventScroll: true })
+    })
+  }
+
+  // ── 摸猫彩蛋
+  const cat = document.querySelector<HTMLButtonElement>('[data-dusk-cat]')
+  let catTimer = 0
+  cat?.addEventListener('click', () => {
+    cat.textContent = 'Z z z'
+    window.clearTimeout(catTimer)
+    catTimer = window.setTimeout(() => {
+      cat.textContent = ''
+    }, 1500)
+  })
+
+  // ── 插画上的人物视差与环境粒子（减少动效时整层静止）
+  if (air && scene) {
+    const ctx = air.getContext('2d')
+    if (ctx) {
+      const actor = studioActor(air, ctx, reduce)
+      startDuskAir(air, actor)
+    }
+  }
+
+  // ── 环境音：默认关闭，点了才创建 AudioContext
+  initDuskSound()
+</script>

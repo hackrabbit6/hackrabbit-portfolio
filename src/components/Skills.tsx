@@ -45,7 +45,7 @@ export function Skills() {
   }, [])
 
   return (
-    <section className="skills" id="skills" data-map-stop="pillars">
+    <section className="skills" id="skills">
       <div className="section-kicker">
         <MapMark stop="pillars" />
         <h2>我能交付什么</h2>

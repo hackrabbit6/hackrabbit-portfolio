@@ -1,0 +1,59 @@
+---
+import './CasePager.css'
+
+// 案例页尾的「下一份档案」：让 8 个案例互相串起来，而不是每页走到 CTA 就断掉。
+type CaseLink = {
+  slug: string
+  title: string
+  frame: [number, number, number]
+}
+
+const cases: CaseLink[] = [
+  { slug: 'h5-game-sdk', title: 'H5 游戏发行 SDK 与充值体系', frame: [20, 50, 340] },
+  { slug: 'game-hub', title: 'H5 游戏中心容器', frame: [15, 69, 390] },
+  { slug: 'ad-buying', title: '广告买量系统', frame: [72, 30, 320] },
+  { slug: 'supply-chain', title: '供应链数据管理平台', frame: [0, 66, 290] },
+  { slug: 'neon-composer', title: 'Neon Composer：AI 生成流水线，提示词进、成品出', frame: [88, 60, 300] },
+  { slug: 'digital-loved-one', title: '数字亲人：会说「我不知道」的记忆 AI', frame: [99, 62, 430] },
+  { slug: 'shiguang', title: '食光：一套业务逻辑，小程序和网页同时跑', frame: [9, 70, 450] },
+  { slug: 'today-todo', title: '今日待办：一份代码，六个平台', frame: [3, 23, 300] },
+]
+
+type Props = { slug: string }
+const { slug } = Astro.props
+const index = cases.findIndex((item) => item.slug === slug)
+const prev = index > 0 ? cases[index - 1] : null
+const next = index >= 0 && index < cases.length - 1 ? cases[index + 1] : null
+const coverStyle = (item: CaseLink) =>
+  `--pos:${item.frame[0]}% ${item.frame[1]}%;--size:${item.frame[2]}%`
+---
+
+<nav class="case-pager" aria-label="继续浏览案例">
+  {
+    prev ? (
+      <a class="case-pager-link case-pager-prev" href={`/work/${prev.slug}/`}>
+        <span class="case-pager-cover" style={coverStyle(prev)} aria-hidden="true" />
+        <span class="case-pager-copy">
+          <small>← 上一份档案</small>
+          <strong>{prev.title}</strong>
+        </span>
+      </a>
+    ) : (
+      <span class="case-pager-spacer" aria-hidden="true" />
+    )
+  }
+  <a class="case-pager-all" href="/work/">全部案例 ↗</a>
+  {
+    next ? (
+      <a class="case-pager-link case-pager-next" href={`/work/${next.slug}/`}>
+        <span class="case-pager-copy">
+          <small>下一份档案 →</small>
+          <strong>{next.title}</strong>
+        </span>
+        <span class="case-pager-cover" style={coverStyle(next)} aria-hidden="true" />
+      </a>
+    ) : (
+      <span class="case-pager-spacer" aria-hidden="true" />
+    )
+  }
+</nav>

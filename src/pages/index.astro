@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
-import Hero from '../components/Hero.astro'
+import DuskScene from '../components/DuskScene.astro'
 import Building from '../components/Building.astro'
 import { Crew } from '../components/Crew'
 import Follow from '../components/Follow.astro'
@@ -10,11 +10,11 @@ import { Experience } from '../components/Experience'
 import { Contact } from '../components/Contact'
 ---
 
-<Base>
-  <main>
-    {/* 结构（2026-09-18 重构）：先「人现在在造什么」→ 关注入口（内容读者转化）→ 真东西
-        （作品 / 能力 / 经历）→ 低价值区（AI 工具小带）→ 联系。CREW 从原来的中段下移到尾部。 */}
-    <Hero />
+<Base home about>
+  <main id="main">
+    {/* 首屏是一幅可探索的暮色插画（光点打开真实项目/关于/公众号卡片）；
+        往下仍是完整的纸面档案：在做什么 → 关注入口 → 精选作品 → 能力 → 经历 → AI 班底 → 联系。 */}
+    <DuskScene />
     <Building />
     <Follow />
     <Work client:visible />

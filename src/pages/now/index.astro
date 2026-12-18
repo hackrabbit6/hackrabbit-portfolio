@@ -37,30 +37,31 @@ const thinking = [
 ---
 
 <Base
-  mapStop="lab"
   title="近况 | hackrabbit"
   description="hackrabbit 的近况：最近在想的方向，每条都能点回原文。只放在看的东西。"
 >
-  <main class="case-shell">
-    <nav class="case-nav" aria-label="页面导航">
-      <a href="/">← 返回首页</a>
-      <a href="/writing/">看过的东西</a>
-    </nav>
+  <main class="case-shell" id="main">
 
     <header class="case-hero">
-      <p class="case-kicker">近况 · now</p>
+      <span class="case-hero-mark" aria-hidden="true">Now</span>
+      <p class="case-kicker">近况 · reading log</p>
       <h1>最近在想什么。</h1>
       <p class="case-lead">
         这里只放「在看的东西」。现在记的是在想的方向，每条都能点回原文核对。
       </p>
-      <p class="now-updated">
-        最后更新 <time datetime={updated}>{updated}</time>
-      </p>
+      <div class="case-meta">
+        <div>
+          <strong>最后更新</strong>
+          <span><time datetime={updated}>{updated}</time></span>
+        </div>
+        <div><strong>条目</strong><span>{thinking.length} 个还在想的问题</span></div>
+        <div><strong>范围</strong><span>只放「在看的东西」，每条附原文</span></div>
+      </div>
     </header>
 
     <section class="case-section" aria-labelledby="now-thinking-title">
       <div>
-        <p class="case-label">在想的方向</p>
+        <p class="case-label"><span class="label-no">01</span> / questions</p>
         <h2 id="now-thinking-title">三个还没答完的问题</h2>
       </div>
       <ol class="now-list">

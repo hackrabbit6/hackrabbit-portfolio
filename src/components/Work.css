@@ -1,14 +1,16 @@
-/* 夜间地图版：标题在上、列表在下的单栏。宽屏下这一栏正好容纳 684px 的 Cover，
-   右侧留给作品塔（NIGHT-MAP.md）。 */
+/* 暮色纸面版：左边是吸顶的章节题，右边是精选与两个开源作品。
+   首屏的地图退场之后，右栏把版面填满，不再空出半屏。 */
 .work {
   display: grid;
-  gap: var(--s6);
-  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s7);
+  grid-template-columns: minmax(170px, 240px) minmax(0, 1fr);
   padding: var(--space-section) var(--gutter) var(--space-section-end);
 }
 
 .work-heading {
   align-self: start;
+  position: sticky;
+  top: 104px;
 }
 
 .work-heading h2 {
@@ -32,18 +34,23 @@
 .work-list {
   display: grid;
   gap: var(--space-project);
-  max-width: 684px;
+  min-width: 0;
 }
 
 /* ── 视觉位 ─────────────────────────────────────────── */
 
-/* 图像框本身是个矩形（里面是一张不透明的图），但还是拆掉封口边框：
-   只留上边一条细线，别的都交给图片自己。 */
+/* 图像框：暮色版给每张封面一圈细边与圆角，跟纸面卡片同一套语言。 */
 .work-visual {
   background: var(--panel);
-  border-top: 1px solid var(--panel-line);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius);
   overflow: hidden;
   position: relative;
+  transition: border-color 0.25s var(--ease-cine);
+}
+
+.work-visual:hover {
+  border-color: rgba(255, 172, 121, 0.62);
 }
 
 .work-visual picture {
@@ -65,8 +72,7 @@
 }
 
 /* 每张 Cover 都按它所在视觉位的尺寸出图，用 aspect-ratio 锁死比例，
-   这样任何宽度下都不会裁掉图里的概念链与说明行。
-   桌面容器满宽时分别是 684×520 / 322×360 / 684×480。 */
+   这样任何宽度下都不会裁掉图里的概念链与说明行。 */
 .work-featured .work-visual {
   aspect-ratio: 684 / 520;
 }
@@ -151,10 +157,11 @@
 }
 
 .work-tags span {
-  background: var(--panel-strong);
-  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  border-radius: 999px;
   color: var(--ink-dim);
-  padding: var(--s2) var(--s3);
+  padding: 4px 12px;
 }
 
 .work-link {
@@ -188,6 +195,17 @@
 
 .work-more:hover::after {
   transform: translateX(4px);
+}
+
+@media (max-width: 900px) {
+  .work {
+    gap: var(--s6);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work-heading {
+    position: static;
+  }
 }
 
 @media (max-width: 767px) {

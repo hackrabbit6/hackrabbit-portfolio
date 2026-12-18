@@ -1,0 +1,91 @@
+/* 全站补充：跳转链接、隐藏文本、锚点偏移。 */
+
+.skip-link {
+  background: var(--accent);
+  border-radius: 0 0 10px 0;
+  color: var(--on-accent);
+  font-weight: 700;
+  left: 0;
+  padding: 10px 16px;
+  position: fixed;
+  top: 0;
+  transform: translateY(-120%);
+  transition: transform 0.2s var(--ease-cine);
+  z-index: 100;
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+.sr-only {
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* 锚点目标要让开吸顶的东西：首页是 66px 的玻璃导航条，内页是 68px 的章节胶囊条。
+   只在这里留一次偏移 —— 再加 scroll-padding 就会叠成双倍空白。 */
+[id] {
+  scroll-margin-top: 84px;
+}
+
+/* 案例章节跳转时，要让开 58px 的玻璃导航 + 约 56px 的吸顶章节脊。 */
+.case-section[id] {
+  scroll-margin-top: 134px;
+}
+
+@media (max-width: 767px) {
+  .case-section[id] {
+    scroll-margin-top: 118px;
+  }
+}
+
+/* 首页的纸面区块与插画之间不要硬切：首屏底部的深蓝渐隐已经做了过渡。 */
+.is-home main {
+  overflow: clip;
+}
+
+/* 筛选与搜索用 hidden 属性收起卡片；组件的 display:flex 不能把它顶回来。 */
+[hidden] {
+  display: none !important;
+}
+
+/* ── 内页的夜色与入场 ────────────────────────────────────────── */
+
+/* 滚动入场由 Base 脚本给元素加 .reveal；用 animation + 独立的 translate 属性，
+   不占用元素自己的 transition / transform（卡片的 hover 仍然顺滑）。
+   无脚本或减少动效时没有 .reveal-ready，内容默认全部可见。 */
+.reveal-ready .reveal {
+  opacity: 0;
+}
+
+.reveal-ready .reveal.is-in {
+  animation: reveal-rise 0.8s var(--ease-cine) var(--rd, 0ms) backwards;
+  opacity: 1;
+}
+
+/* 只写 from、不保留 forwards：动画结束后元素回到普通文档流样式，
+   不留常驻的合成层（否则 headless 截图/低功耗设备会被卡住）。 */
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready .reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+}

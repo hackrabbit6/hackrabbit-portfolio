@@ -1,34 +1,26 @@
 :root {
-  /* 夜间地图色板（ADR 0004 / NIGHT-MAP.md）。
-     整个世界只有黑白灰的细线；暖色只给台灯光 --accent，冷色只给化身围巾上的徽章青 --accent-2。
-     四个文字色于 --bg 都 ≥ 4.5:1，可直接用于小字。 */
-  --bg: #08090C;
-  --bg-elev: #111318;
-  /* 内容面板压在 3D 地图上（NIGHT-MAP.md「排版与地图的耦合」）。
-     透明度上限 0.45：再高线框地图就整块被盖住，退化成普通深色卡片；再低正文下面的地形线会显形。
-     0.42 + 12px 模糊下，最亮的地形线是涣散的，不会穿过笔画：--ink 对比度 ≈ 10:1，--ink-dim ≈ 5.3:1，
-     均 ≥ AA（底边渐隐到 0.26 时 --ink 仍有 ≈ 9:1）。 */
-  --panel: rgba(12, 13, 17, 0.42);
-  /* 面板底边渐隐到的值：卡片不封口，下半部分让地图透出来一点。 */
-  --panel-fade: rgba(12, 13, 17, 0.26);
-  /* 阅读型卡片（正文三行以上）：保持底色不变（仍是 0.46，不破上面 0.45 的上限），
-     只把模糊从 12px 提到 18px —— 实测卡片内最亮背景像素从可见的细线降到
-     (15,15,16)（与底色 #08090C 几乎无差），笔画上不再有硬线，但地图的那层很淡的起伏还在。
-     只给技能卡与案例卡；其余面板继续用 0.42 + 12px 的「透」。 */
-  --panel-read: rgba(12, 13, 17, 0.46);
-  --panel-read-fade: rgba(12, 13, 17, 0.34);
-  /* 小面积文字块用的更强遮罩（图例、标签、页尾 CTA）。大面积面板不得用它 —— 会把地图盖掉。 */
-  --panel-strong: rgba(12, 13, 17, 0.72);
-  --panel-line: rgba(236, 234, 228, 0.22);
-  --ink: #ECEAE4;
-  --ink-dim: #A3A6AE;
-  --ink-faint: #858A94;
-  --accent: #F2B266;
-  --on-accent: #1A1208;
-  --accent-2: #5FBFAE;
-  --gold: #F2B266;
-  --line: rgba(236, 234, 228, 0.13);
-  --glow: 0 0 40px rgba(242, 178, 102, 0.16);
+  /* 暮色工作室色板（Hackrabbit Studio · dusk）。
+     深蓝夜色纸面 + 奶油白正文 + 琥珀强调；暖橙 #ffb076 是台灯与琥珀，青绿只留给徽章。 */
+  --bg: #090f20;
+  --bg-elev: #151f35;
+  --panel: #151f35;
+  --panel-fade: #121a2c;
+  --panel-read: #151f35;
+  --panel-read-fade: #151f35;
+  --panel-strong: #0f192d;
+  --panel-line: rgba(255, 255, 255, 0.12);
+  --ink: #fff6ea;
+  --ink-dim: #c0c8db;
+  --ink-faint: #8f9ab0;
+  --accent: #ffb076;
+  --accent-hot: #ff8a49;
+  --on-accent: #131321;
+  --accent-2: #5fbfae;
+  --gold: #ffb076;
+  --line: rgba(255, 255, 255, 0.12);
+  --glow: 0 18px 50px rgba(2, 6, 20, 0.45);
+  --radius: 16px;
+  --radius-sm: 12px;
   --blur-depth: 24px;
   --s1: 4px;
   --s2: 8px;
@@ -42,10 +34,8 @@
   --s10: 200px;
 
   /* 容器与左右留白。章节一律用 --gutter，不要再各自写一遍这个 calc。 */
-  --container: 1180px;
-  /* 宽屏下内容只占左侧这一栏，右侧留给 3D 地图上的当前地标（NIGHT-MAP.md）。 */
-  --map-col: 720px;
-  --gutter: max(var(--s5), calc((100vw - var(--container)) / 2 + var(--s5)));
+  --container: 1160px;
+  --gutter: max(var(--s5), calc((100vw - var(--container)) / 2));
 
   /* 节奏：间距本身是层级信号，刻意不等距。
      进入「在做什么」与「关注入口」用 section 级间距，项目与项目之间最大（200）。
@@ -69,10 +59,10 @@
   --fs-small: 15px;
   --fs-meta: 13px;
 
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-  /* 拉丁字形走 Georgia，中文字形落到宋体系 —— 逐字回退，无需字体包。 */
-  --font-display: Georgia, 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', serif;
-  --font-body: system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* 暮色版改用粗体无衬线：标题是海报字，不抢插画的戏。全部走系统字体，无外部依赖。 */
+  --font-display: Arial, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-body: Arial, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --ease-cine: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: dark;
 }
@@ -81,10 +71,18 @@
   box-sizing: border-box;
 }
 
-/* 底色只给 html：body 再涂一层不透明背景会把 z-index: -1 的层级（首屏标题上半截）盖掉。
-   html 的背景本来就是页面背景，body 保持透明即可。 */
 html {
   background: var(--bg);
+}
+
+/* 深夜纸面上的一团远处天光，铺在内容之后。 */
+body::before {
+  background: radial-gradient(ellipse at 74% 10%, rgba(33, 59, 103, 0.33), transparent 65%);
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: fixed;
+  z-index: -1;
 }
 
 html,
@@ -94,7 +92,8 @@ body {
   font-size: var(--fs-body);
   margin: 0;
   min-width: 320px;
-  overflow-x: hidden;
+  /* clip 而不是 hidden：hidden 会把 body 变成滚动容器，章节胶囊条的 sticky 就失效了。 */
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
@@ -102,7 +101,7 @@ body {
   line-height: 1.7;
 }
 
-/* 内容浮在固定的夜间地图（.night-map, z-index 0）之上。 */
+/* 内容浮在页面底色之上。 */
 body > main,
 body > header,
 body > footer {
@@ -110,61 +109,17 @@ body > footer {
   z-index: 1;
 }
 
-/* 宽屏：首页各区块的内容收进左侧一栏，地标在右侧露出来。 */
-@media (min-width: 1100px) {
-  /* React 岛屿外面会包一层 astro-island，所以不用子选择器。 */
-  main [data-map-stop]:not(#top) {
-    padding-right: max(var(--gutter), calc(100% - var(--gutter) - var(--map-col)));
-  }
-}
-
-/* 地图注记式的角标：卡片左上角一个台灯色直角，替代原来的朱砂顶线。
-   各卡片自己的 CSS 负责 position: relative。 */
-.building-card::before,
-.skill-card::before,
-.follow-card::before,
-.next-card::before,
-.case-card::before,
-.case-cta::before {
-  border-left: 1px solid var(--accent);
-  border-top: 1px solid var(--accent);
-  content: '';
-  height: 14px;
-  left: -1px;
-  pointer-events: none;
-  position: absolute;
-  top: -1px;
-  width: 14px;
-}
-
-/* 压在 3D 地图上的内容面板：去矩形化 —— 四边不封口，只留上边一条细描边、
-   左下角那个台灯色直角（见下方 ::before）与自上而下的渐隐底色。
-   读起来像是从地图上拉出来的一张标注，而不是一个盒子。
-   地图透得出来，但地形线被 12px 模糊涣散了，不会穿过任何笔画。 */
+/* 暮色版的内容面板：深蓝实底 + 1px 细边 + 16px 圆角，像工作室里贴出来的一张张卡片。 */
 .building-card,
 .skill-card,
 .follow-card,
 .next-card,
 .case-card,
 .case-meta div {
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  background: linear-gradient(180deg, var(--panel), var(--panel-fade));
-  border: 0;
-  border-radius: 0;
-  border-top: 1px solid var(--panel-line);
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius);
   position: relative;
-}
-
-/* 阅读型卡片：技能卡与案例卡的正文是三行以上，等高线从字后面游过去会让长段读不稳。
-   解法不是把面板压得更实（那会破 0.45 的上限、变成普通深色卡片），而是把模糊从 12px
-   提到 18px：细线被摊成一层很淡的起伏，桌面宽屏实测卡片内最亮背景像素 ≈ (15,15,16)，
-   与底色几乎无差，但地图的存在感还在。 */
-.skill-card,
-.case-card {
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  background: linear-gradient(180deg, var(--panel-read), var(--panel-read-fade));
 }
 
 a {
@@ -176,78 +131,46 @@ img {
   max-width: 100%;
 }
 
-/* ── 地图标注体 ────────────────────────────────────────────────────
-   每个区块标题前是一枚标注：编号 · 地标名 · 方位，等宽字体、1px 细边。
-   它取代了原来的圆角标题块 —— 区块读起来像地图上贴的一张注记，而不是一页 PPT。 */
+/* ── 区块引题（原地图标注体）─────────────────────────────────────
+   暮色版里它退成一行等宽小字：编号 · 名字 · 方位，像手账页眉。
+   正文卡片才是主角，引题不再抢戏。 */
 .map-mark {
-  align-items: center;
-  border: 1px solid var(--panel-line);
-  border-left-color: var(--accent);
+  align-items: baseline;
   color: var(--ink-dim);
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   font-family: var(--font-mono);
   font-size: var(--fs-meta);
+  font-weight: 700;
   gap: 6px;
-  letter-spacing: 0.06em;
-  margin: 0 0 var(--s4);
-  padding: 3px var(--s3) 3px 10px;
+  justify-self: start;
+  letter-spacing: 0.08em;
+  margin: 0 0 10px;
   position: relative;
+  text-transform: uppercase;
 }
 
 .map-mark-code {
   color: var(--accent);
 }
 
-.map-mark-bearing,
 .map-mark-sep {
-  color: var(--ink-faint);
+  color: rgba(255, 246, 234, 0.32);
 }
 
 .map-mark-bearing {
+  color: rgba(255, 246, 234, 0.38);
+  font-weight: 400;
   letter-spacing: 0.14em;
 }
 
-/* 引线：从标注右端水平拉到正文栏右边界，再从那里斜拉到地标的屏幕投影，
-   终点由 .map-pin 画成一个小环。两段是有意的：单段斜线会横穿区块标题与正文。
-   --leader-* 由 NightMap.astro 在渲染循环里写入（只写可见的那几条）。
-   纯装饰：不拦点击、不遮选字；没有 WebGL 或窄屏不渲染 —— 地标不在，引线就指向空气。 */
 .map-leader,
-.map-leader-arm {
-  background: rgba(242, 178, 102, 0.32);
-  height: 1px;
-  opacity: var(--leader-opacity, 0);
-  pointer-events: none;
-  position: absolute;
-  top: 50%;
-  transition: opacity 0.35s var(--ease-cine);
+.map-leader-arm,
+.map-pin {
+  display: none;
 }
 
-.map-leader {
-  left: 100%;
-  margin-left: 10px;
-  width: var(--leader-run, 0px);
-}
-
-.map-leader-arm {
-  left: calc(100% + 10px + var(--leader-run, 0px));
-  transform: rotate(var(--leader-angle, 0rad));
-  transform-origin: 0 50%;
-  width: var(--leader-length, 0px);
-}
-
-@media (max-width: 1099px) {
-  .map-leader,
-  .map-leader-arm,
-  .map-pin {
-    display: none;
-  }
-}
-
-/* 首屏的身份行。区块标题已经换成地图标注体 .map-mark（见上），
-   `.eyebrow` 现在只在首屏用 —— 它讲的是「我是谁」，不是「这一段在地图哪处」。 */
-/* 首页段落标签已全部改成中文（ADR 0002）。等宽字体 + uppercase + 0.08em 字距
-   是给英文小标签设计的，套在中文上只会让字距发虚、uppercase 完全不起作用。
-   前面的绿宝石取自站主头像围巾上的宝石，作为全站的落款符号。 */
+/* 首屏的身份行。 */
 .eyebrow {
   align-items: center;
   color: var(--accent);
@@ -309,8 +232,6 @@ a {
   }
 }
 
-/* .paper 曾是水墨版的宣纸反色区块。夜间地图版不再反色（会把背后的地标整块挡住），
-   保留类名只为不改组件结构。 */
 .paper {
   background: transparent;
 }

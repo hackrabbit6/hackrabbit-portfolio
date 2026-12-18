@@ -65,7 +65,7 @@
 /* 二维码必须留白底 —— 深色背景上直接贴会让扫码识别率下降 */
 .follow-qr {
   background: #fff;
-  border-radius: 2px;
+  border-radius: 20px;
   display: block;
   height: 128px;
   padding: var(--s2);

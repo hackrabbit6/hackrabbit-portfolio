@@ -1,20 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro'
 import '../../styles/case-study.css'
+import CasePager from '../../components/CasePager.astro'
 ---
 
 <Base
-  mapStop="tower"
   title="H5 游戏中心容器 | hackrabbit"
   description="脱敏案例：H5 游戏中心容器、postMessage 协议、悬浮球安全中心与 Vue 3 重写。"
 >
-  <main class="case-shell">
-    <nav class="case-nav" aria-label="案例导航">
-      <a href="/work/">← 全部案例</a>
-      <a href="/">返回首页</a>
-    </nav>
+  <main class="case-shell" id="main">
 
     <header class="case-hero">
+      <span class="case-hero-mark" aria-hidden="true">02</span>
       <p class="case-kicker">sanitized case study · h5 game hub</p>
       <h1>H5 游戏中心容器</h1>
       <p class="case-lead">
@@ -29,7 +26,7 @@ import '../../styles/case-study.css'
 
     <section class="case-section">
       <div>
-        <p class="case-label">01 / problem</p>
+        <p class="case-label"><span class="label-no">01</span> / problem</p>
         <h2>协议必须比页面稳定。</h2>
       </div>
       <div class="case-copy">
@@ -40,7 +37,7 @@ import '../../styles/case-study.css'
 
     <section class="case-section">
       <div>
-        <p class="case-label">02 / decisions</p>
+        <p class="case-label"><span class="label-no">02</span> / decisions</p>
         <h2>我负责的关键判断</h2>
       </div>
       <div class="case-grid">
@@ -65,7 +62,7 @@ import '../../styles/case-study.css'
 
     <section class="case-section">
       <div>
-        <p class="case-label">03 / delivery</p>
+        <p class="case-label"><span class="label-no">03</span> / delivery</p>
         <h2>从维护到重写</h2>
       </div>
       <div class="case-copy">
@@ -81,7 +78,7 @@ import '../../styles/case-study.css'
 
     <section class="case-section">
       <div>
-        <p class="case-label">04 / result</p>
+        <p class="case-label"><span class="label-no">04</span> / result</p>
         <h2>可确认的结果</h2>
       </div>
       <div class="case-copy">
@@ -94,5 +91,7 @@ import '../../styles/case-study.css'
       <h2>需要聊实现细节？</h2>
       <a class="case-button" href="mailto:hackrabbit6@gmail.com">hackrabbit6@gmail.com →</a>
     </section>
+
+    <CasePager slug="game-hub" />
   </main>
 </Base>

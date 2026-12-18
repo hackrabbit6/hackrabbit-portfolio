@@ -1,177 +1,264 @@
 ---
 import Base from '../../layouts/Base.astro'
 import '../../styles/case-study.css'
+
+// 完整项目档案：4 个工作项目（脱敏案例）+ 9 个个人项目（开源仓库 / 案例）。
+// 封面统一从暮色插画里取景，不额外加载图片。
+type Item = {
+  label: string
+  title: string
+  text: string
+  cat: 'work' | 'personal'
+  frame: [number, number, number]
+  caseUrl?: string
+  repo?: string
+}
+
+const items: Item[] = [
+  {
+    label: 'SDK · PAYMENT · HYBRID',
+    title: 'H5 游戏发行 SDK 与充值体系',
+    text: '把多款游戏重复的账号、支付、实名、防沉迷收敛成一条接入链路。',
+    cat: 'work',
+    frame: [20, 50, 340],
+    caseUrl: '/work/h5-game-sdk/',
+  },
+  {
+    label: 'HUB · POSTMESSAGE',
+    title: 'H5 游戏中心容器',
+    text: '用一套 postMessage 协议挂载多款游戏，账号、实名、防沉迷、礼包与客服由容器统一提供。',
+    cat: 'work',
+    frame: [15, 69, 390],
+    caseUrl: '/work/game-hub/',
+  },
+  {
+    label: 'ADMIN · WORKFLOW',
+    title: '广告买量系统',
+    text: '投放系统最怕误操作和状态不一致。把复杂流程拆成可确认、可回显、可追踪的界面。',
+    cat: 'work',
+    frame: [72, 30, 320],
+    caseUrl: '/work/ad-buying/',
+  },
+  {
+    label: 'DATA GRID · PERFORMANCE',
+    title: '供应链数据管理平台',
+    text: '网页版电子表格：动态表格、公式计算、报表与渲染性能优化。',
+    cat: 'work',
+    frame: [0, 66, 290],
+    caseUrl: '/work/supply-chain/',
+  },
+  {
+    label: 'AI · AUDIO',
+    title: 'AI 音乐生成工具',
+    text: '提示词 → 歌词 → 音乐 → 封面，作品可保存回放。',
+    cat: 'personal',
+    frame: [88, 60, 300],
+    caseUrl: '/work/neon-composer/',
+    repo: 'https://github.com/hackrabbit6/music',
+  },
+  {
+    label: 'AI · RAG',
+    title: '数字亲人 / 家庭记忆 AI',
+    text: 'Go + React 记忆对话原型，证据不足时会说「不知道」。',
+    cat: 'personal',
+    frame: [99, 62, 430],
+    caseUrl: '/work/digital-loved-one/',
+    repo: 'https://github.com/hackrabbit6/digital-loved-one',
+  },
+  {
+    label: 'MINI-APP · MONOREPO',
+    title: '食光',
+    text: '排一周吃什么的小程序 + 网页双端工具，业务逻辑只写一份。',
+    cat: 'personal',
+    frame: [9, 70, 450],
+    caseUrl: '/work/shiguang/',
+    repo: 'https://github.com/hackrabbit6/shiguang',
+  },
+  {
+    label: 'AI · FULLSTACK',
+    title: 'AI Workbench',
+    text: 'Bun + Elysia + React 的 RAG 工作台：导入链接或文章、向量检索、引用笔记对话。',
+    cat: 'personal',
+    frame: [53, 39, 280],
+    repo: 'https://github.com/hackrabbit6/ai-workbench',
+  },
+  {
+    label: 'AI · AGENT',
+    title: 'Hermes Agent Lab',
+    text: '把 prompt 链、路由、工具调用、记忆、规划、RAG 拆成可运行的小例子。',
+    cat: 'personal',
+    frame: [94, 31, 350],
+    repo: 'https://github.com/hackrabbit6/hermes',
+  },
+  {
+    label: 'ADMIN · API',
+    title: 'Lumen Admin + API',
+    text: 'Next.js 中后台模板搭配 Go / Gin / Postgres 接口，面向 CRM 与运营后台。',
+    cat: 'personal',
+    frame: [46, 66, 300],
+    repo: 'https://github.com/hackrabbit6/lumen',
+  },
+  {
+    label: 'DESKTOP · MULTI',
+    title: '今日待办',
+    text: 'Tauri 多端 Todo，一套代码跑到 Web / macOS / Windows / Linux / Android / iOS。',
+    cat: 'personal',
+    frame: [3, 23, 300],
+    caseUrl: '/work/today-todo/',
+    repo: 'https://github.com/hackrabbit6/today-todo',
+  },
+  {
+    label: 'MINI-APP · STORE',
+    title: '电商小程序',
+    text: 'uni-app + Vue3 多端商城（H5 / 微信小程序 / App），含独立运营后台。',
+    cat: 'personal',
+    frame: [54, 14, 230],
+    repo: 'https://github.com/hackrabbit6/dianshang-demo',
+  },
+  {
+    label: 'LOCAL TOOL · CLI',
+    title: 'onchain-research',
+    text: '本地优先的 EVM/BSC 研究 CLI：持有人聚类、集中度与钱包追踪。',
+    cat: 'personal',
+    frame: [96, 90, 330],
+    repo: 'https://github.com/hackrabbit6/onchain-research',
+  },
+]
 ---
 
 <Base
-  mapStop="tower"
-  title="项目案例 | hackrabbit"
-  description="hackrabbit 的前端项目案例：业务背景、职责边界、技术判断、交付过程与结果。"
+  pageKey="work"
+  title="项目档案 | hackrabbit"
+  description="hackrabbit 的项目档案：4 个工作项目与 9 个个人项目。业务案例讲清职责、判断与交付边界；个人项目开源，可直接看代码。"
 >
-  <main class="case-shell">
-    <nav class="case-nav" aria-label="案例导航">
-      <a href="/">← 返回首页</a>
-      <a href="/#contact">联系我</a>
-    </nav>
-
+  <main class="case-shell" id="main">
     <header class="case-hero">
-      <p class="case-kicker">selected case studies</p>
-      <h1>不只结果，还有过程和判断。</h1>
+      <span class="case-hero-mark" aria-hidden="true">Work</span>
+      <p class="case-kicker">selected work · archive</p>
+      <h1>项目档案</h1>
       <p class="case-lead">
-        工作项目脱敏，不公开代码与业务数据；个人项目开源，可直接看仓库。
+        工作项目脱敏，只讲公开可确认的判断与交付；个人项目开源，可直接看仓库。共 {items.length}
+        个项目，其中 {items.filter((item) => item.cat === 'work').length} 个工作项目有站内案例。
       </p>
+      <div class="case-meta">
+        <div><strong>收录</strong><span>{items.length} 个项目</span></div>
+        <div><strong>站内案例</strong><span>{items.filter((item) => item.caseUrl).length} 篇</span></div>
+        <div><strong>开源仓库</strong><span>{items.filter((item) => item.repo).length} 个 GitHub 仓库</span></div>
+      </div>
     </header>
 
-    <section class="case-section" aria-labelledby="case-list-title">
-      <div>
-        <p class="case-label">01 / delivery</p>
-        <h2 id="case-list-title">业务前端案例</h2>
+    <section class="case-section case-section--work" aria-labelledby="work-list-title">
+      <h2 class="sr-only" id="work-list-title">全部项目</h2>
+      <div class="work-console">
+        <div class="work-toolbar">
+          <div class="work-filters" role="group" aria-label="按来源筛选">
+            <button type="button" data-work-filter="all" aria-pressed="true">全部</button>
+            <button type="button" data-work-filter="work" aria-pressed="false">工作项目</button>
+            <button type="button" data-work-filter="personal" aria-pressed="false">个人项目</button>
+          </div>
+          <input
+            class="work-search"
+            type="search"
+            placeholder="搜索项目"
+            aria-label="搜索项目"
+            data-work-search
+          />
+        </div>
+        <p class="work-count" role="status" data-work-count>共 {items.length} 个项目</p>
       </div>
-      <div class="case-grid">
-        <article class="case-card">
-          <p class="case-label">SDK · PAYMENT · HYBRID</p>
-          <h3>H5 游戏发行 SDK 与充值体系</h3>
-          <p>把多款游戏重复的账号、支付、实名、防沉迷收敛成一条接入链路。</p>
-          <a class="case-button" href="/work/h5-game-sdk/">阅读案例 →</a>
-        </article>
-        <article class="case-card">
-          <p class="case-label">HUB · POSTMESSAGE</p>
-          <h3>H5 游戏中心容器</h3>
-          <p>用一套 postMessage 协议挂载多款游戏，账号、实名、防沉迷、礼包与客服由容器统一提供。</p>
-          <a class="case-button" href="/work/game-hub/">阅读案例 →</a>
-        </article>
-        <article class="case-card">
-          <p class="case-label">ADMIN · WORKFLOW</p>
-          <h3>广告买量系统</h3>
-          <p>
-            投放系统最怕误操作和状态不一致。把复杂流程拆成可确认、可回显、可追踪的界面。
-          </p>
-          <a class="case-button" href="/work/ad-buying/">阅读案例 →</a>
-        </article>
-        <article class="case-card">
-          <p class="case-label">DATA GRID · PERFORMANCE</p>
-          <h3>供应链数据管理平台</h3>
-          <p>网页版电子表格：动态表格、公式计算、报表与渲染性能优化。</p>
-          <a class="case-button" href="/work/supply-chain/">阅读案例 →</a>
-        </article>
-      </div>
-    </section>
 
-    <section class="case-section" aria-labelledby="case-os-title">
-      <div>
-        <p class="case-label">02 / open source</p>
-        <h2 id="case-os-title">个人项目（公开代码）</h2>
+      <div class="case-grid case-grid--work" data-work-grid data-mode="all">
+        {
+          items.map((item, index) => (
+            <article
+              class="case-card case-card--cover"
+              data-work-card
+              data-cat={item.cat}
+              data-search={`${item.title} ${item.label} ${item.text}`.toLowerCase()}
+              style={`--pos:${item.frame[0]}% ${item.frame[1]}%;--size:${item.frame[2]}%`}
+            >
+              <div class="case-cover" aria-hidden="true">
+                <span class="case-no">{String(index + 1).padStart(2, '0')}</span>
+              </div>
+              <div class="case-card-body">
+                <span class="case-kind" data-kind={item.cat}>
+                  {item.cat === 'work' ? '工作项目' : '个人项目'}
+                </span>
+                <p class="case-label">{item.label}</p>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <div class="case-actions">
+                  {item.caseUrl ? (
+                    <a class="case-button" href={item.caseUrl}>
+                      阅读案例 →
+                    </a>
+                  ) : null}
+                  {item.repo ? (
+                    <a
+                      class="case-button case-button-muted"
+                      href={item.repo}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      查看代码 ↗
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+            </article>
+          ))
+        }
       </div>
-      <div class="case-grid">
-        <article class="case-card">
-          <p class="case-label">AI · AUDIO</p>
-          <h3>AI 音乐生成工具</h3>
-          <p>提示词 → 歌词 → 音乐 → 封面，作品可保存回放。</p>
-          <a class="case-button" href="/work/neon-composer/">阅读案例 →</a>
-          <a
-            class="case-button"
-            href="https://github.com/hackrabbit6/music"
-            target="_blank"
-            rel="noreferrer">查看代码 →</a
-          >
-        </article>
-        <article class="case-card">
-          <p class="case-label">AI · RAG</p>
-          <h3>数字亲人 / 家庭记忆 AI</h3>
-          <p>Go + React 记忆对话原型，证据不足时会说「不知道」。</p>
-          <a class="case-button" href="/work/digital-loved-one/">阅读案例 →</a>
-          <a
-            class="case-button"
-            href="https://github.com/hackrabbit6/digital-loved-one"
-            target="_blank"
-            rel="noreferrer">查看代码 →</a
-          >
-        </article>
-        <article class="case-card">
-          <p class="case-label">MINI-APP · MONOREPO</p>
-          <h3>食光</h3>
-          <p>排一周吃什么的小程序 + 网页双端工具，业务逻辑只写一份。</p>
-          <a class="case-button" href="/work/shiguang/">阅读案例 →</a>
-          <a
-            class="case-button"
-            href="https://github.com/hackrabbit6/shiguang"
-            target="_blank"
-            rel="noreferrer">查看代码 →</a
-          >
-        </article>
-        <article class="case-card">
-          <p class="case-label">AI · FULLSTACK</p>
-          <h3>AI Workbench</h3>
-          <p>Bun + Elysia + React 的 RAG 工作台：导入链接或文章、向量检索、引用笔记对话。</p>
-          <a
-            class="case-button"
-            href="https://github.com/hackrabbit6/ai-workbench"
-            target="_blank"
-            rel="noreferrer">查看代码 →</a
-          >
-        </article>
-        <article class="case-card">
-          <p class="case-label">AI · AGENT</p>
-          <h3>Hermes Agent Lab</h3>
-          <p>把 prompt 链、路由、工具调用、记忆、规划、RAG 拆成可运行的小例子。</p>
-          <a
-            class="case-button"
-            href="https://github.com/hackrabbit6/hermes"
-            target="_blank"
-            rel="noreferrer">查看代码 →</a
-          >
-        </article>
-        <article class="case-card">
-          <p class="case-label">ADMIN · API</p>
-          <h3>Lumen Admin + API</h3>
-          <p>Next.js 中后台模板搭配 Go / Gin / Postgres 接口，面向 CRM 与运营后台。</p>
-          <a
-            class="case-button"
-            href="https://github.com/hackrabbit6/lumen"
-            target="_blank"
-            rel="noreferrer">查看代码 →</a
-          >
-        </article>
-        <article class="case-card">
-          <p class="case-label">DESKTOP · MULTI</p>
-          <h3>今日待办</h3>
-          <p>Tauri 多端 Todo，一套代码跑到 Web / macOS / Windows / Linux / Android / iOS。</p>
-          <a class="case-button" href="/work/today-todo/">阅读案例 →</a>
-          <a
-            class="case-button"
-            href="https://github.com/hackrabbit6/today-todo"
-            target="_blank"
-            rel="noreferrer">查看代码 →</a
-          >
-        </article>
-        <article class="case-card">
-          <p class="case-label">MINI-APP · STORE</p>
-          <h3>电商小程序</h3>
-          <p>uni-app + Vue3 多端商城（H5 / 微信小程序 / App），含独立运营后台。</p>
-          <a
-            class="case-button"
-            href="https://github.com/hackrabbit6/dianshang-demo"
-            target="_blank"
-            rel="noreferrer">查看代码 →</a
-          >
-        </article>
-        <article class="case-card">
-          <p class="case-label">LOCAL TOOL · CLI</p>
-          <h3>onchain-research</h3>
-          <p>本地优先的 EVM/BSC 研究 CLI：持有人聚类、集中度与钱包追踪。</p>
-          <a
-            class="case-button"
-            href="https://github.com/hackrabbit6/onchain-research"
-            target="_blank"
-            rel="noreferrer">查看代码 →</a
-          >
-        </article>
-      </div>
+      <p class="work-empty" role="status" data-work-empty hidden>
+        没有匹配的项目，换个关键词试试。
+      </p>
     </section>
 
     <section class="case-cta">
       <h2>公开代码项目在 GitHub。</h2>
-      <a class="case-button" href="https://github.com/hackrabbit6" target="_blank" rel="noreferrer">查看 GitHub →</a>
+      <a class="case-button" href="https://github.com/hackrabbit6" target="_blank" rel="noreferrer">
+        查看 GitHub ↗
+      </a>
     </section>
   </main>
 </Base>
+
+<script>
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-work-card]'))
+  const grid = document.querySelector<HTMLElement>('[data-work-grid]')
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-work-filter]'))
+  const input = document.querySelector<HTMLInputElement>('[data-work-search]')
+  const count = document.querySelector<HTMLElement>('[data-work-count]')
+  const empty = document.querySelector<HTMLElement>('[data-work-empty]')
+  let mode = 'all'
+
+  function apply() {
+    const query = input?.value.trim().toLowerCase() ?? ''
+    let shown = 0
+    cards.forEach((card) => {
+      const matchesMode = mode === 'all' || card.dataset.cat === mode
+      const matchesText = !query || (card.dataset.search ?? '').includes(query)
+      const visible = matchesMode && matchesText
+      card.hidden = !visible
+      if (visible) shown++
+    })
+    buttons.forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.workFilter === mode))
+    })
+    if (grid) grid.dataset.mode = mode
+    if (count) {
+      count.textContent =
+        shown === cards.length ? `共 ${cards.length} 个项目` : `显示 ${shown} / ${cards.length} 个项目`
+    }
+    if (empty) empty.hidden = shown > 0
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      mode = button.dataset.workFilter ?? 'all'
+      apply()
+    })
+  })
+  input?.addEventListener('input', apply)
+  apply()
+</script>
