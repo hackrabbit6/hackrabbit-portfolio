@@ -4,10 +4,10 @@ import HackRabbitMark from './HackRabbitMark.astro'
 import './Contact.css'
 
 const next = [
-  { label: '服务与报价', meta: '能做什么、怎么合作', href: '/services/' },
-  { label: '项目案例', meta: '过程与判断', href: '/work/' },
-  { label: 'GitHub', meta: '公开代码', href: 'https://github.com/hackrabbit6' },
-  { label: '下载简历', meta: 'PDF', href: '/resume.pdf' },
+  { label: '关于我', meta: '暖纸个人风格页', href: '/about/' },
+  { label: '全部项目', meta: '独立站、AI 玩具与开源仓库', href: '/work/' },
+  { label: '最近在看', meta: '近况、玩法与思考问题', href: '/now/' },
+  { label: 'GitHub', meta: '公开代码仓库', href: 'https://github.com/hackrabbit6' },
 ]
 ---
 
@@ -15,12 +15,11 @@ const next = [
   <div class="contact-main">
     <MapMark stop="portal" />
     <h2>
-      <span class="nowrap">接项目</span>，也<span class="nowrap">接合作</span>。
+      <span class="nowrap">交个朋友</span>，<span class="nowrap">聊聊想法</span>。
     </h2>
-    <p>我能交付稳定业务，也能把 AI 流程做成可运行产品。</p>
+    <p>如果你也在做独立站、出海工具站，或者同样喜欢折腾 AI 和好玩的产品，欢迎随时找我聊两句。</p>
     <p class="contact-secondary">
-      也看合适的<span class="nowrap">全职机会</span>，
-      <span class="nowrap">AI 应用</span>与<span class="nowrap">远程</span>优先。
+      不求职、不走套话，纯交流想法、互相看作品，或者聊聊最近在玩什么。
     </p>
     <HackRabbitMark compact />
     <div class="contact-links">
@@ -32,9 +31,9 @@ const next = [
         github.com/hackrabbit6
       </a>
     </div>
-    <p class="contact-expect">发邮件附一句你想做的事即可，通常 24 小时内回复。</p>
+    <p class="contact-expect">写封短邮件就行，看到就会回。</p>
   </div>
-  <div class="next-grid" aria-label="继续了解">
+  <div class="next-grid" aria-label="继续逛逛">
     {
       next.map((item) => (
         <a

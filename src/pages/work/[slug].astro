@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content'
 import Base from '../../layouts/Base.astro'
 import CasePager from '../../components/CasePager.astro'
-import { STATUS_LABEL } from '../../lib/projects'
+import { CATEGORY_LABEL, STATUS_LABEL } from '../../lib/projects'
 import '../../styles/case-study.css'
 
 export async function getStaticPaths() {
@@ -31,7 +31,7 @@ const demoExternal = Boolean(demoUrl?.startsWith('http'))
       <h1>{title}</h1>
       <p class="case-lead">{text}</p>
       <div class="case-meta">
-        <div><strong>来源</strong><span>{cat === 'work' ? '工作项目' : '个人项目'}</span></div>
+        <div><strong>分类</strong><span>{CATEGORY_LABEL[cat]}</span></div>
         <div><strong>状态</strong><span>{STATUS_LABEL[status]}</span></div>
         {date ? <div><strong>时间</strong><span>{date}</span></div> : null}
         {stack.length > 0 ? <div><strong>技术</strong><span>{stack.join(' / ')}</span></div> : null}

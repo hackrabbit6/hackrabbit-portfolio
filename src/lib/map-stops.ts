@@ -1,28 +1,23 @@
 export type StopKey =
   | 'start'
   | 'workshop'
-  | 'lab'
   | 'tower'
-  | 'pillars'
-  | 'stairs'
+  | 'taste'
+  | 'lab'
   | 'desk'
   | 'portal'
 
-// 首页区块引题的标注信息（供 MapMark 渲染纸面页眉编号与名称）。
 export type StopMeta = {
-  /** 标注编号：与首页区块顺序一致（00 是首屏全景） */
   code: string
   name: string
-  bearing: string
 }
 
 export const STOP_META: Record<StopKey, StopMeta> = {
-  start: { code: '00', name: '起点', bearing: 'S' },
-  workshop: { code: '01', name: '工坊', bearing: 'WSW' },
-  lab: { code: '02', name: '黑兔实验室', bearing: 'NE' },
-  tower: { code: '03', name: '作品塔', bearing: 'NNW' },
-  pillars: { code: '04', name: '四柱', bearing: 'NNE' },
-  stairs: { code: '05', name: '升级台阶', bearing: 'NNW' },
-  desk: { code: '06', name: '台灯工作台', bearing: 'N' },
-  portal: { code: '07', name: '传送门', bearing: 'N' },
+  start: { code: '00', name: '暮色工作室' },
+  workshop: { code: '01', name: '正在做什么' },
+  tower: { code: '02', name: '做过的项目' },
+  taste: { code: '03', name: '玩与看' },
+  lab: { code: '04', name: '自媒体 · 黑兔实验室' },
+  desk: { code: '05', name: '常用 AI 工具' },
+  portal: { code: '06', name: '交个朋友' },
 }

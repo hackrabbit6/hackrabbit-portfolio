@@ -1,0 +1,39 @@
+---
+import MapMark from './MapMark.astro'
+import { tasteGroups } from '../lib/profile'
+import './Interests.css'
+---
+
+<section class="interests" id="interests">
+  <div class="interests-head">
+    <MapMark stop="taste" />
+    <h2>平时玩什么，看什么</h2>
+    <p class="interests-lead">
+      除了做独立站和写代码，这些是下班后让我觉得有意思的东西。随时在更新。
+    </p>
+  </div>
+
+  <div class="interests-grid">
+    {
+      tasteGroups.map((group) => (
+        <article class="interest-card" data-tilt>
+          <p class="interest-kicker">{group.kicker}</p>
+          <h3>{group.title}</h3>
+          <ul class="interest-list">
+            {group.items.map((item) => (
+              <li>
+                <div class="interest-item-top">
+                  <strong>{item.name}</strong>
+                  {item.href ? <a href={item.href}>看看 →</a> : null}
+                </div>
+                <p>{item.note}</p>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+
+  <a class="interests-more" href="/now/">去近况页看更多 →</a>
+</section>

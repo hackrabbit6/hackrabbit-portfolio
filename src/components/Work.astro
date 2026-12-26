@@ -4,58 +4,53 @@ import './Work.css'
 
 type Project = {
   name: string
-  origin: '工作项目' | '个人项目'
-  evidence: '脱敏案例' | '开源代码' | '暂无公开材料'
+  tag: string
   type: string
   summary: string
   stack: string[]
-  cover: string
-  coverNarrow?: string
+  cover?: string
   coverAlt: string
   caseUrl?: string
   repo?: string
 }
 
-const featured = {
-  name: 'H5 游戏发行 SDK 与充值体系',
-  origin: '工作项目',
-  evidence: '脱敏案例',
-  type: 'SDK / 支付 / 多端适配',
-  cover: '/covers/h5-game-sdk.webp',
-  coverNarrow: '/covers/h5-game-sdk-narrow.webp',
-  coverAlt:
-    'H5 游戏发行 SDK 的脱敏结构图：登录、支付、角色上报、浮窗、实名、防沉迷六个能力模块汇入同一个 SDK，SDK 再分发给多款游戏，并向下连到 Reporting。',
+const featured: Project = {
+  name: '食光 · 家庭排菜与采购工具',
+  tag: '独立产品 · 开源',
+  type: 'MINI-APP / WEB MONOREPO',
+  coverAlt: '食光多端项目：一套核心业务逻辑同时跑在微信小程序与网页端。',
   summary:
-    '把重复的账号、支付收敛成一条 SDK 接入链路，交付登录、支付、角色上报、实名、防沉迷等能力。',
-  stack: ['Vue3', 'TypeScript', 'Vite', 'H5', 'postMessage', 'WeixinJSBridge'],
-  caseUrl: '/work/h5-game-sdk/',
-} as const
+    '帮一家人排好这一周吃什么、买什么。把排菜、缩放与采购逻辑抽成零依赖核心包，小程序与网页端一起跑。',
+  stack: ['TypeScript', 'Bun', 'Next.js', '微信小程序', 'Monorepo'],
+  caseUrl: '/work/shiguang/',
+  repo: 'https://github.com/hackrabbit6/shiguang',
+}
 
 const projects: Project[] = [
   {
-    name: 'AI 音乐生成工具',
-    origin: '个人项目',
-    evidence: '开源代码',
-    type: 'AI 应用 / Audio',
+    name: 'Neon Composer · AI 音乐',
+    tag: 'AI 实验 · 开源',
+    type: 'AI / AUDIO',
     summary:
-      '「提示词 → 歌词 → 音乐 → 封面」的可运行控制台，作品可保存回放。',
-    stack: ['React', 'TypeScript', 'Bun', 'Hono', 'SQLite', 'MiniMax API'],
+      '「提示词 → 歌词 → 音乐 → 封面」的可运行个人音乐控制台，作品写入本地库、可搜索回放。',
+    stack: ['React', 'TypeScript', 'Bun', 'Hono', 'SQLite'],
     cover: '/covers/ai-music.webp',
     coverAlt:
       'AI 音乐生成工具的链路图：Prompt 进入生成环节（音频波形），产出歌词、音乐、封面三项，最后进入作品库。',
+    caseUrl: '/work/neon-composer/',
     repo: 'https://github.com/hackrabbit6/music',
   },
   {
-    name: '数字亲人 / 家庭记忆 AI',
-    origin: '个人项目',
-    evidence: '开源代码',
-    type: 'AI 对话 / RAG',
+    name: '数字亲人 · 家庭记忆 AI',
+    tag: 'AI 实验 · 开源',
+    type: 'AI / RAG',
     summary:
-      'Go + React 记忆对话原型，证据不足时会说「不知道」。',
-    stack: ['Go', 'React', 'TypeScript', 'RAG', 'Grounding', 'AI Chat'],
+      'Go + React 记忆对话实验，在代码层加硬约束：没有足够依据时，直接回答「我不知道」。',
+    stack: ['Go', 'React', 'TypeScript', 'RAG', 'Grounding'],
     cover: '/covers/digital-loved-one.webp',
     coverAlt:
       '数字亲人的 grounding 结构图：Memory 到 Knowledge 到 Grounding，有依据时进入 Conversation，没有依据时走虚线分支，回答「不知道」。',
+    caseUrl: '/work/digital-loved-one/',
     repo: 'https://github.com/hackrabbit6/digital-loved-one',
   },
 ]
@@ -65,76 +60,55 @@ const projects: Project[] = [
   <div class="work-heading">
     <MapMark stop="tower" />
     <h2>做过的项目</h2>
-    <p class="work-lead">工作项目脱敏，个人项目开源。</p>
+    <p class="work-lead">自己动手做出来的独立产品、AI 玩具和小工具，代码大多开源可看。</p>
   </div>
 
   <div class="work-list">
     <article class="work-featured">
-      <a class="work-visual-link" href={featured.caseUrl}>
-        <div class="work-visual">
-          <picture>
-            <source media="(max-width: 767px)" srcset={featured.coverNarrow} />
-            <img src={featured.cover} alt={featured.coverAlt} loading="lazy" decoding="async" />
-          </picture>
-        </div>
-      </a>
       <p class="work-index">01 / featured — {featured.type}</p>
       <h3>{featured.name}</h3>
-      <p class="work-meta">
-        <span>{featured.origin}</span>
-        <span aria-hidden="true">·</span>
-        <span>{featured.evidence}</span>
-      </p>
+      <p class="work-meta"><span>{featured.tag}</span></p>
       <p class="work-summary">{featured.summary}</p>
       <div class="work-tags">
         {featured.stack.map((item) => <span>{item}</span>)}
       </div>
-      <a class="work-link" href={featured.caseUrl}>阅读案例</a>
+      <div class="work-links-row">
+        {featured.caseUrl ? <a class="work-link" href={featured.caseUrl}>看项目故事</a> : null}
+        {featured.repo ? (
+          <a class="work-link" href={featured.repo} target="_blank" rel="noreferrer">查看代码 ↗</a>
+        ) : null}
+      </div>
     </article>
 
     <div class="work-pair">
       {
-        projects.map((project, idx) => {
-          const href = project.caseUrl ?? project.repo ?? '#'
-          const external = href.startsWith('http')
-          return (
-            <article class="work-card">
-              <a
-                class="work-visual-link"
-                href={href}
-                target={external ? '_blank' : undefined}
-                rel={external ? 'noreferrer' : undefined}
-              >
+        projects.map((project, idx) => (
+          <article class="work-card">
+            {project.cover ? (
+              <a class="work-visual-link" href={project.caseUrl ?? project.repo ?? '#'}>
                 <div class="work-visual">
-                  <picture>
-                    {project.coverNarrow ? <source media="(max-width: 767px)" srcset={project.coverNarrow} /> : null}
-                    <img src={project.cover} alt={project.coverAlt} loading="lazy" decoding="async" />
-                  </picture>
+                  <img src={project.cover} alt={project.coverAlt} loading="lazy" decoding="async" />
                 </div>
               </a>
-              <p class="work-index">0{idx + 2} / {project.type}</p>
-              <h3>{project.name}</h3>
-              <p class="work-meta">
-                <span>{project.origin}</span>
-                <span aria-hidden="true">·</span>
-                <span>{project.evidence}</span>
-              </p>
-              <p class="work-summary">{project.summary}</p>
-              <div class="work-tags">
-                {project.stack.map((item) => <span>{item}</span>)}
-              </div>
-              {project.caseUrl ? (
-                <a class="work-link" href={project.caseUrl}>阅读案例</a>
-              ) : null}
+            ) : null}
+            <p class="work-index">0{idx + 2} / {project.type}</p>
+            <h3>{project.name}</h3>
+            <p class="work-meta"><span>{project.tag}</span></p>
+            <p class="work-summary">{project.summary}</p>
+            <div class="work-tags">
+              {project.stack.map((item) => <span>{item}</span>)}
+            </div>
+            <div class="work-links-row">
+              {project.caseUrl ? <a class="work-link" href={project.caseUrl}>看项目故事</a> : null}
               {project.repo ? (
-                <a class="work-link" href={project.repo} target="_blank" rel="noreferrer">查看代码</a>
+                <a class="work-link" href={project.repo} target="_blank" rel="noreferrer">查看代码 ↗</a>
               ) : null}
-            </article>
-          )
-        })
+            </div>
+          </article>
+        ))
       }
     </div>
 
-    <a class="work-more" href="/work/">看完整作品列表</a>
+    <a class="work-more" href="/work/">看全部独立项目</a>
   </div>
 </section>

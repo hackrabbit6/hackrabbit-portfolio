@@ -1,15 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro'
+import { buildingItems, profile, tasteGroups } from '../../lib/profile'
 import '../../styles/case-study.css'
 import '../../styles/now.css'
-
-// 近况页（CONTEXT.md「近况页」）：只放**在看的东西**，不放「在做什么」—— 那是首页的事。
-// 与 CREW 的分界：CREW 是班底（用什么做），这里是状态（在看什么）。
-//
-// 现阶段的限制：在读的书、在追的人这两块只有作者本人知道，别人不能代填，
-// 所以本页只渲染「在想的方向」，这三条全部来自已发布文章，可点回原文核对。
-// 没有内容的段不渲染 —— 不留「待补充」这类占位文案（AGENTS.md）。
-const updated = '2026-11-07'
 
 const thinking = [
   {
@@ -38,30 +31,66 @@ const thinking = [
 
 <Base
   title="近况 | hackrabbit"
-  description="hackrabbit 的近况：最近在想的方向，每条都能点回原文。只放在看的东西。"
+  description="hackrabbit 的近况：最近在推进独立站和出海工具站、平时在玩什么与看什么，以及几个还在想的问题。"
 >
   <main class="case-shell" id="main">
-
     <header class="case-hero">
       <span class="case-hero-mark" aria-hidden="true">Now</span>
-      <p class="case-kicker">近况 · reading log</p>
-      <h1>最近在想什么。</h1>
+      <p class="case-kicker">now · playing · watching</p>
+      <h1>最近在忙什么，玩什么。</h1>
       <p class="case-lead">
-        这里只放「在看的东西」。现在记的是在想的方向，每条都能点回原文核对。
+        记一份当下切片：手上在推什么事、平时在玩什么和看什么，以及几个还在想的问题。
       </p>
       <div class="case-meta">
-        <div>
-          <strong>最后更新</strong>
-          <span><time datetime={updated}>{updated}</time></span>
-        </div>
-        <div><strong>条目</strong><span>{thinking.length} 个还在想的问题</span></div>
-        <div><strong>范围</strong><span>只放「在看的东西」，每条附原文</span></div>
+        <div><strong>更新</strong><span>{profile.updated}</span></div>
+        <div><strong>主线</strong><span>独立站与出海工具站</span></div>
+        <div><strong>后续</strong><span>筹备自媒体内容</span></div>
       </div>
     </header>
 
+    <section class="case-section">
+      <div>
+        <p class="case-label"><span class="label-no">01</span> / building</p>
+        <h2>手上在推的事</h2>
+      </div>
+      <div class="case-grid">
+        {
+          buildingItems.map((item) => (
+            <article class="case-card">
+              <p class="case-label">{item.label} · {item.status}</p>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div>
+        <p class="case-label"><span class="label-no">02</span> / playing &amp; watching</p>
+        <h2>平时玩什么，看什么</h2>
+      </div>
+      <div class="case-grid">
+        {
+          tasteGroups.map((group) => (
+            <article class="case-card">
+              <p class="case-label">{group.kicker}</p>
+              <h3>{group.title}</h3>
+              {group.items.map((item) => (
+                <p>
+                  <strong>{item.name}</strong>：{item.note}
+                </p>
+              ))}
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
     <section class="case-section" aria-labelledby="now-thinking-title">
       <div>
-        <p class="case-label"><span class="label-no">01</span> / questions</p>
+        <p class="case-label"><span class="label-no">03</span> / questions</p>
         <h2 id="now-thinking-title">三个还没答完的问题</h2>
       </div>
       <ol class="now-list">
@@ -80,9 +109,9 @@ const thinking = [
     </section>
 
     <section class="case-cta">
-      <h2>造的在首页，写的在写作页。</h2>
-      <a class="case-button" href="/#building">看我在做什么 →</a>
-      <a class="case-button" href="/writing/">看写过的长文 →</a>
+      <h2>想看我做出来的东西？</h2>
+      <a class="case-button" href="/work/">看全部独立项目 →</a>
+      <a class="case-button case-button-muted" href="/about/">看暖纸个人页 →</a>
     </section>
   </main>
 </Base>

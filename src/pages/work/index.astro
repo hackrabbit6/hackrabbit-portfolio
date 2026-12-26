@@ -1,46 +1,52 @@
 ---
 import Base from '../../layouts/Base.astro'
-import { getAllProjects, STATUS_LABEL } from '../../lib/projects'
+import { CATEGORY_LABEL, getAllProjects, STATUS_LABEL, type ProjectCategory } from '../../lib/projects'
 import '../../styles/case-study.css'
 
 const items = await getAllProjects()
-const workCount = items.filter((item) => item.cat === 'work').length
-const caseCount = items.filter((item) => item.caseUrl).length
+const categories = (['site', 'product', 'ai', 'tool'] as ProjectCategory[]).filter((cat) =>
+  items.some((item) => item.cat === cat),
+)
 const liveCount = items.filter((item) => item.status === 'live').length
+const caseCount = items.filter((item) => item.caseUrl).length
 const repoCount = items.filter((item) => item.repo).length
 ---
 
 <Base
   pageKey="work"
-  title="项目档案 | hackrabbit"
-  description={`hackrabbit 的项目档案：共收录 ${items.length} 个工作与个人项目，含在线可用工具、站内脱敏案例与开源仓库。`}
+  title="项目 | hackrabbit"
+  description={`hackrabbit 做过的独立项目与实验：共收录 ${items.length} 个独立站、产品、AI 实验与工具项目。`}
 >
   <main class="case-shell" id="main">
     <header class="case-hero">
-      <span class="case-hero-mark" aria-hidden="true">Work</span>
-      <p class="case-kicker">selected work · archive</p>
-      <h1>项目档案</h1>
+      <span class="case-hero-mark" aria-hidden="true">Projects</span>
+      <p class="case-kicker">indie projects · experiments</p>
+      <h1>做过的项目</h1>
       <p class="case-lead">
-        工作项目脱敏，只讲公开可确认的判断与交付；个人项目开源，可直接看仓库。共 {items.length}
-        个项目，其中 {workCount} 个工作项目有站内案例。
+        这里只放我自己折腾和推进的独立站、工具、AI 玩具和开源实验。不放公司打工履历，想看什么直接点进去或看代码。
       </p>
       <div class="case-meta">
-        <div><strong>收录</strong><span>{items.length} 个项目</span></div>
-        <div><strong>站内案例</strong><span>{caseCount} 篇</span></div>
-        {liveCount > 0 ? <div><strong>在线可用</strong><span>{liveCount} 个</span></div> : null}
+        <div><strong>收录</strong><span>{items.length} 个独立项目</span></div>
+        {liveCount > 0 ? <div><strong>已上线</strong><span>{liveCount} 个</span></div> : null}
+        <div><strong>项目故事</strong><span>{caseCount} 篇</span></div>
         <div><strong>开源仓库</strong><span>{repoCount} 个 GitHub 仓库</span></div>
       </div>
     </header>
 
     <section class="case-section case-section--work" aria-labelledby="work-list-title">
-      <h2 class="sr-only" id="work-list-title">全部项目</h2>
+      <h2 class="sr-only" id="work-list-title">全部独立项目</h2>
       <div class="work-console">
         <div class="work-toolbar">
-          <div class="work-filters" role="group" aria-label="按类别筛选">
+          <div class="work-filters" role="group" aria-label="按方向筛选">
             <button type="button" data-work-filter="all" aria-pressed="true">全部</button>
-            {liveCount > 0 ? <button type="button" data-work-filter="live" aria-pressed="false">在线可用</button> : null}
-            <button type="button" data-work-filter="work" aria-pressed="false">工作项目</button>
-            <button type="button" data-work-filter="personal" aria-pressed="false">个人项目</button>
+            {liveCount > 0 ? <button type="button" data-work-filter="live" aria-pressed="false">已上线</button> : null}
+            {
+              categories.map((cat) => (
+                <button type="button" data-work-filter={cat} aria-pressed="false">
+                  {CATEGORY_LABEL[cat]}
+                </button>
+              ))
+            }
           </div>
           <input
             class="work-search"
@@ -61,7 +67,7 @@ const repoCount = items.filter((item) => item.repo).length
               data-work-card
               data-cat={item.cat}
               data-status={item.status}
-              data-search={`${item.title} ${item.label} ${item.text} ${STATUS_LABEL[item.status]}`.toLowerCase()}
+              data-search={`${item.title} ${item.label} ${item.text} ${CATEGORY_LABEL[item.cat]} ${STATUS_LABEL[item.status]}`.toLowerCase()}
               style={`--pos:${item.frame[0]}% ${item.frame[1]}%;--size:${item.frame[2]}%`}
             >
               <div class:list={['case-cover', item.cover && 'case-cover--img']} aria-hidden="true">
@@ -78,8 +84,8 @@ const repoCount = items.filter((item) => item.repo).length
               </div>
               <div class="case-card-body">
                 <div class="case-badges">
-                  <span class="case-kind" data-kind={item.cat}>
-                    {item.cat === 'work' ? '工作项目' : '个人项目'}
+                  <span class="case-kind" data-kind="personal">
+                    {CATEGORY_LABEL[item.cat]}
                   </span>
                   <span class="case-status" data-status={item.status}>
                     {STATUS_LABEL[item.status]}
@@ -96,12 +102,12 @@ const repoCount = items.filter((item) => item.repo).length
                       target={item.demoUrl.startsWith('http') ? '_blank' : undefined}
                       rel={item.demoUrl.startsWith('http') ? 'noreferrer' : undefined}
                     >
-                      在线试用 {item.demoUrl.startsWith('http') ? '↗' : '→'}
+                      访问项目 {item.demoUrl.startsWith('http') ? '↗' : '→'}
                     </a>
                   ) : null}
                   {item.caseUrl ? (
                     <a class={item.demoUrl ? 'case-button case-button-muted' : 'case-button'} href={item.caseUrl}>
-                      阅读案例 →
+                      看项目故事 →
                     </a>
                   ) : null}
                   {item.repo ? (
@@ -126,9 +132,9 @@ const repoCount = items.filter((item) => item.repo).length
     </section>
 
     <section class="case-cta">
-      <h2>公开代码项目在 GitHub。</h2>
+      <h2>更多折腾中的代码在 GitHub。</h2>
       <a class="case-button" href="https://github.com/hackrabbit6" target="_blank" rel="noreferrer">
-        查看 GitHub ↗
+        去 GitHub 逛逛 ↗
       </a>
     </section>
   </main>

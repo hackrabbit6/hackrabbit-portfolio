@@ -1405,7 +1405,7 @@ body[data-page='writing'] .case-hero {
   color: var(--accent);
 }
 
-.case-status[data-status='wip'] {
+.case-status[data-status='building'] {
   background: rgba(255, 214, 102, 0.12);
   border-color: rgba(255, 214, 102, 0.35);
   color: #ffd97d;

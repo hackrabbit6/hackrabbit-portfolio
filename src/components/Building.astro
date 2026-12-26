@@ -1,64 +1,31 @@
 ---
 import './Building.css'
 import MapMark from './MapMark.astro'
-
-// 「在做什么」是首页主角区块（见 CONTEXT.md）：只放**在造的东西**，
-// 不放「在看什么、在想什么」—— 那是 /now/ 的事（决定 5）。
-// 它取代了原来的 NOW · CREW 薄带，NOW 并入这里（决定 3）。
-// 措辞只能来自事实：没有公开链接的就不给链接，未上线就直说在起步。
-// 没有链接的项会自动落一行「暂无公开材料」—— 这是 CONTEXT.md 里 Evidence 的固定词汇，
-// 陈述的是事实（现在没有可看的材料），不是「整理中」那种进度承诺。
-const items = [
-  {
-    label: '内容',
-    title: '黑兔实验室',
-    text: '用数据和实测，讲清 AI 时代的变化。',
-    href: '/writing/',
-    action: '看我写过什么',
-  },
-  {
-    label: '工具',
-    title: '私人阅读站',
-    text: '书和文章丢进文件夹就有阅读页，本地运行。',
-  },
-  {
-    label: '产品',
-    title: '计费重量计算器',
-    text: '帮跨境卖家算清计费重量，独立站刚起步。',
-  },
-  {
-    label: '产品',
-    title: 'App Store 小工具',
-    text: '在准备一个自己上架的小工具 App。',
-  },
-]
+import { buildingItems } from '../lib/profile'
 ---
 
 <section class="building" id="building">
   <div class="building-head">
     <MapMark stop="workshop" />
-    <h2>我在造的东西</h2>
-    {/* 首屏那句自我介绍挪到这里 —— 它回答的是「现在在做什么」，不是「你是谁」。
-        语序本身编码优先级（见首页决定 6），不要改回首屏的五层堆叠。 */}
+    <h2>正在做什么</h2>
     <p class="building-lead">
-      现在，我在帮普通人看懂 <span class="nowrap">AI 时代</span>里和自己有关的变化。此前 4-5
-      年前端交付。
+      目前专注在<span class="nowrap">独立站</span>与<span class="nowrap">出海工具站</span>，后续也会陆续做一些自媒体内容，记录真实折腾过程。
     </p>
   </div>
 
   <ul class="building-list">
     {
-      items.map((item, i) => (
-        <li class="building-card" data-tilt data-index={['壹', '贰', '叁', '肆'][i]}>
-          <p class="building-label">{item.label}</p>
+      buildingItems.map((item, i) => (
+        <li class="building-card" data-tilt data-index={['壹', '贰', '叁', '肆'][i] ?? String(i + 1)}>
+          <p class="building-label">{item.label} · {item.status}</p>
           <h3>{item.title}</h3>
           <p class="building-text">{item.text}</p>
           {item.href ? (
             <a class="building-link" href={item.href}>
-              {item.action} →
+              {item.action ?? '了解更多'} →
             </a>
           ) : (
-            <p class="building-note">暂无公开材料</p>
+            <p class="building-note">持续推进中</p>
           )}
         </li>
       ))

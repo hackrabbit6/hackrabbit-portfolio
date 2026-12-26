@@ -20,10 +20,13 @@ type DuskItem = {
 
 const items: DuskItem[] = [
   {
-    id: 'sdk',
-    name: 'H5 游戏发行 SDK',
-    desc: '给多款游戏接入登录、支付和角色上报。把重复的对接收敛成一条链路。',
-    links: [{ label: '阅读案例', href: '/work/h5-game-sdk/' }],
+    id: 'shiguang',
+    name: '食光',
+    desc: '帮一家人排一周吃什么的小程序 + 网页双端独立工具，核心逻辑只写一份。',
+    links: [
+      { label: '看项目故事', href: '/work/shiguang/' },
+      { label: 'GitHub ↗', href: 'https://github.com/hackrabbit6/shiguang', external: true },
+    ],
     icon: 'M5 7Q1 8 1 18Q2 22 8 16H16Q22 22 23 18Q23 8 19 7H5ZM5 12H9M7 10V14M16 13H16.5M19 10H19.5',
     x: 27,
     y: 48,
@@ -35,7 +38,7 @@ const items: DuskItem[] = [
     name: 'AI 音乐',
     desc: '从一句想法到歌词、音乐和封面，作品落库、可回放。',
     links: [
-      { label: '阅读案例', href: '/work/neon-composer/' },
+      { label: '看项目故事', href: '/work/neon-composer/' },
       { label: 'GitHub ↗', href: 'https://github.com/hackrabbit6/music', external: true },
     ],
     icon: 'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12M5 12Q5 7 10 5',
@@ -49,7 +52,7 @@ const items: DuskItem[] = [
     name: '数字亲人',
     desc: '用家庭记忆回答问题。没有依据的时候，它坦白说不知道。',
     links: [
-      { label: '阅读案例', href: '/work/digital-loved-one/' },
+      { label: '看项目故事', href: '/work/digital-loved-one/' },
       { label: 'GitHub ↗', href: 'https://github.com/hackrabbit6/digital-loved-one', external: true },
     ],
     icon: 'M3 3H21V21H3ZM3 16L9 10L15 16L18 13L21 16M16 7H17',
@@ -61,14 +64,13 @@ const items: DuskItem[] = [
   {
     id: 'about',
     name: 'hackrabbit',
-    desc: '前端工程师，独立开发者。白天拆需求，晚上拆排位。',
+    desc: '目前在做独立站和出海工具站，后续也准备做自媒体。白天做站，晚上拆排位。',
     links: [
-      { label: '完整个人介绍页', href: '/about/' },
-      { label: 'hackrabbit6@gmail.com', href: 'mailto:hackrabbit6@gmail.com' },
-      { label: '近况', href: '/now/' },
-      { label: '简历 PDF', href: '/resume.pdf' },
+      { label: '打开个人风格页', href: '/about/' },
+      { label: '最近在玩与在看', href: '/now/' },
+      { label: '全部独立项目', href: '/work/' },
       { label: 'GitHub ↗', href: 'https://github.com/hackrabbit6', external: true },
-      { label: '合作与报价', href: '/services/' },
+      { label: 'hackrabbit6@gmail.com', href: 'mailto:hackrabbit6@gmail.com' },
     ],
     x: 46,
     y: 57,
@@ -77,13 +79,13 @@ const items: DuskItem[] = [
   },
   {
     id: 'work',
-    name: '作品',
+    name: '独立项目',
     desc: '',
     links: [
-      { label: 'H5 游戏发行 SDK', href: '/work/h5-game-sdk/' },
+      { label: '食光', href: '/work/shiguang/' },
       { label: 'AI 音乐', href: '/work/neon-composer/' },
       { label: '数字亲人', href: '/work/digital-loved-one/' },
-      { label: '全部作品与仓库', href: '/work/' },
+      { label: '全部独立项目', href: '/work/' },
     ],
     focus: 'center',
     zoom: 'cover',
@@ -145,9 +147,9 @@ const dock = items
   <div class="dusk-vignette" aria-hidden="true"></div>
 
   <div class="dusk-intro">
-    <p class="dusk-intro-role">前端工程师 · AI 独立开发 · 黑兔实验室</p>
-    <h1 class="dusk-intro-title">白天拆需求，晚上拆排位。</h1>
-    <p class="dusk-intro-hint">点画上光点探索工作室，或向下浏览项目与工具</p>
+    <p class="dusk-intro-role">独立开发者 · 出海工具站 · 黑兔实验室</p>
+    <h1 class="dusk-intro-title">白天做独立站，晚上拆排位。</h1>
+    <p class="dusk-intro-hint">点画上光点逛逛工作室，或向下看我在做什么、玩什么</p>
   </div>
 
   <div class="dusk-dock">
@@ -181,7 +183,7 @@ const dock = items
   </div>
 
   <a class="dusk-cue" href="#building">
-    <span>向下 · 在做什么</span>
+    <span>向下 · 正在做什么</span>
     <i aria-hidden="true">↓</i>
   </a>
 

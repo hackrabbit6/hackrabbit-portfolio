@@ -16,8 +16,8 @@ type Props = {
 }
 
 const {
-  title = 'hackrabbit · 前端工程师 / 独立开发',
-  description = 'hackrabbit 的个人主页：前端工程师、独立开发。做前端交付、H5 SDK、AI 应用与独立产品，也写 AI 时代里和普通人有关的变化。',
+  title = 'hackrabbit · 独立站与出海工具站',
+  description = 'hackrabbit 的个人主页：目前在做独立站与出海工具站，也记录做过的项目、喜欢的工具和日常在玩与在看的东西。',
   home = false,
   pageKey,
   footer = true,
@@ -162,7 +162,7 @@ const ogImage = new URL('/og.png', Astro.site)
       const caseHero = document.querySelector<HTMLElement>('.case-hero')
       if (!reduceMotion.matches) {
         const selector = document.body.classList.contains('is-home')
-          ? '.work-featured, .work-card, .skill-card, .timeline-item, .band-row'
+          ? '.work-featured, .work-card, .interest-card, .band-row'
           : '.case-section, .case-card, .case-flow li, .writing-list li, .writing-feature, .writing-tools, .now-list li, .case-cta, .case-pager, .work-console'
         const targets = Array.from(document.querySelectorAll<HTMLElement>(selector))
         if (targets.length > 0) {
