@@ -40,7 +40,7 @@
 }
 
 .case-pager-cover {
-  background: #0f192d url('/dusk.png') var(--pos, center) / var(--size, cover) no-repeat;
+  background: #0f192d url('/dusk.webp') var(--pos, center) / var(--size, cover) no-repeat;
   border-radius: 10px;
   flex: none;
   height: 76px;

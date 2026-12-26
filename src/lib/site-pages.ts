@@ -117,14 +117,21 @@ const lastmodOf = (files: string[]): string => {
   return FALLBACK_DATE
 }
 
+const STATIC_PAGES: PageEntry[] = [
+  {
+    route: '/about/',
+    files: ['public/about/index.html', 'public/about/styles.css', 'public/about/script.js'],
+  },
+]
+
 const build = (): PageEntry[] => {
   const pages = listAstro(PAGES)
-  return pages
-    .map((page) => ({
-      route: routeOf(page),
-      files: collectFiles(page).filter((f) => f.startsWith(SRC)),
-    }))
-    .sort((a, b) => a.route.localeCompare(b.route))
+  const astroEntries: PageEntry[] = pages.map((page) => ({
+    route: routeOf(page),
+    files: collectFiles(page).filter((f) => f.startsWith(SRC)),
+  }))
+  const staticEntries = STATIC_PAGES.filter((p) => p.files.some((f) => existsSync(f)))
+  return [...astroEntries, ...staticEntries].sort((a, b) => a.route.localeCompare(b.route))
 }
 
 export const sitePages = build()

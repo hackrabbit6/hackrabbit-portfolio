@@ -5,16 +5,16 @@ import './SiteHeader.css'
 // 内页则是纸面顶部的一行普通导航 —— 与暮色工作室的两种场景对应。
 type Props = {
   home?: boolean
-  about?: boolean
   current?: string
 }
 
-const { home = false, about = false, current = '' } = Astro.props
+const { home = false, current = '' } = Astro.props
 const items = [
   { key: 'work', label: '作品', href: '/work/' },
   { key: 'writing', label: '写作', href: '/writing/' },
   { key: 'now', label: '近况', href: '/now/' },
   { key: 'services', label: '合作', href: '/services/' },
+  { key: 'about', label: '关于', href: '/about/' },
 ]
 ---
 
@@ -35,7 +35,6 @@ const items = [
           </a>
         ))
       }
-      {home && about ? <button type="button" data-dusk-about>关于</button> : null}
     </nav>
   </div>
 </header>

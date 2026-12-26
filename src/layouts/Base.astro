@@ -9,8 +9,6 @@ type Props = {
   description?: string
   /** 首页：透明导航压在插画上 */
   home?: boolean
-  /** 首页导航里的「关于」按钮（打开插画上的关于卡片） */
-  about?: boolean
   /** 页面标识，用于 data-page 与导航高亮；默认从路径推导 */
   pageKey?: string
   /** 内页默认带页脚；首页也保留一行收尾 */
@@ -21,7 +19,6 @@ const {
   title = 'hackrabbit · 前端工程师 / 独立开发',
   description = 'hackrabbit 的个人主页：前端工程师、独立开发。做前端交付、H5 SDK、AI 应用与独立产品，也写 AI 时代里和普通人有关的变化。',
   home = false,
-  about = false,
   pageKey,
   footer = true,
 } = Astro.props
@@ -62,7 +59,7 @@ const ogImage = new URL('/og.png', Astro.site)
   </head>
   <body data-page={key} class={home ? 'is-home' : undefined}>
     <a class="skip-link" href="#main">跳到主要内容</a>
-    <SiteHeader home={home} about={about} current={key} />
+    <SiteHeader home={home} current={key} />
     <slot />
     {footer ? <SiteFooter /> : null}
 

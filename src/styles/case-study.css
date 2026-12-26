@@ -23,7 +23,7 @@
       rgba(9, 15, 32, 0.1) 86%
     ),
     linear-gradient(0deg, #090f20 0%, rgba(9, 15, 32, 0.86) 9%, rgba(9, 15, 32, 0.22) 30%, transparent 52%),
-    url('/dusk.png');
+    url('/dusk.webp');
   background-position:
     0 0,
     0 0,
@@ -908,7 +908,7 @@ body[data-page='writing'] .case-hero {
 }
 
 .case-cover::before {
-  background: url('/dusk.png') var(--pos, center) / var(--size, cover) no-repeat;
+  background: url('/dusk.webp') var(--pos, center) / var(--size, cover) no-repeat;
   content: '';
   inset: 0;
   position: absolute;
@@ -1148,7 +1148,7 @@ body[data-page='writing'] .case-hero {
         rgba(9, 15, 32, 0.16) 72%,
         transparent 88%
       ),
-      url('/dusk.png');
+      url('/dusk.webp');
     background-position:
       0 0,
       0 0,

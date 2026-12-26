@@ -132,7 +132,7 @@
   background:
     linear-gradient(0deg, rgba(9, 15, 32, 0.88) 0%, rgba(9, 15, 32, 0.12) 55%, rgba(9, 15, 32, 0.25) 100%),
     linear-gradient(90deg, rgba(21, 31, 53, 0.9) 0%, rgba(21, 31, 53, 0) 34%),
-    url('/dusk.png') 54% 14% / 230% no-repeat;
+    url('/dusk.webp') 54% 14% / 230% no-repeat;
   border-left: 1px solid var(--panel-line);
   display: flex;
   justify-content: flex-end;

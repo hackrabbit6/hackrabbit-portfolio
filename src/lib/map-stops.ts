@@ -1,14 +1,18 @@
-import type { StopKey } from './night-map'
+export type StopKey =
+  | 'start'
+  | 'workshop'
+  | 'lab'
+  | 'tower'
+  | 'pillars'
+  | 'stairs'
+  | 'desk'
+  | 'portal'
 
-// 地标的标注信息（NIGHT-MAP.md「排版与地图的耦合」）。
-// 单独一个文件是为了让 .astro / .tsx 的 SSR 端能读到它 —— night-map.ts 里有 three，
-// 组件只 import type，不会被它拖进客户端包。
+// 首页区块引题的标注信息（供 MapMark 渲染纸面页眉编号与名称）。
 export type StopMeta = {
   /** 标注编号：与首页区块顺序一致（00 是首屏全景） */
   code: string
   name: string
-  /** 方位：按 night-map.ts 里地标坐标算出的 16 向，北 = 地图深处（-z）。
-   *  改地标坐标要一起改这里，否则标注会指错方向。 */
   bearing: string
 }
 

@@ -6,7 +6,7 @@
 export function studioActor(canvas, ctx, reduce) {
   const scene = canvas.parentElement
   const img = new Image()
-  img.src = '/dusk.png'
+  img.src = '/dusk.webp'
   let x = 0
   let y = 0
   let tx = 0

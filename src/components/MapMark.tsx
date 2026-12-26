@@ -1,5 +1,4 @@
-import type { StopKey } from '../lib/night-map'
-import { STOP_META } from '../lib/map-stops'
+import { STOP_META, type StopKey } from '../lib/map-stops'
 
 /**
  * 区块引题：暮色工作室的纸面页眉。

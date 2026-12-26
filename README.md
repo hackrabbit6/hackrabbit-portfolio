@@ -14,21 +14,21 @@
 
 - Astro 7 负责静态页面、路由和 SEO
 - React 19 islands 承载需要交互的首页区块
-- GSAP ScrollTrigger 负责进场动画
-- Three.js「夜间地图」：全站共用的 3D 背景，每个内容区块对应地图上的一个地标（见 `docs/NIGHT-MAP.md`）；无 WebGL、触摸设备和 `prefers-reduced-motion` 自动降级
+- GSAP ScrollTrigger 负责首页卡片与时间线入场动画
+- 暮色工作室插画首屏（`DuskScene` + 原生 Canvas 2D 环境/角色微动效 + WebAudio 按需环境音，`prefers-reduced-motion` 与离屏自动降级）
+- 暖纸独立介绍页与可打印 A4 简历（`/about/`，纯 HTML/CSS/JS 零依赖）
 - Netlify 静态部署
 
 ## 页面
 
-- `/`：首页，按阅读位置在夜间地图的地标间导览
-- `/work/`：项目案例索引
-- `/work/h5-game-sdk/`：H5 游戏发行 SDK 与充值体系脱敏案例
+- `/`：暮色工作室插画首屏 + 纸面档案首页
+- `/about/`：暖纸风格个人介绍页（含可打印 A4 简历 `/about/resume.html`）
+- `/work/`：项目案例索引（含 8 篇项目案例页）
 - `/writing/`：公众号长文列表
 - `/now/`：近况，最近在想的方向（只放在看的东西）
-- `/sitemap.xml`、`/robots.txt`：构建时生成。sitemap 的 URL 列表从 `src/pages` 扫出来，
-  每页的 `lastmod` 是「该页用到的所有本地源文件里最晚的那次提交」—— 首页正文在
-  `src/components/Hero.astro` 里，只看 `index.astro` 会给出一个过期的日期
-- `/resume.pdf`：简历
+- `/services/`：合作服务与报价
+- `/sitemap.xml`、`/robots.txt`：构建时生成。sitemap 自动汇总 `src/pages` 路由与 `/about/`，每页 `lastmod` 取关联本地源文件最晚提交日期
+- `/resume.pdf`：简历 PDF
 
 ## 本地开发
 

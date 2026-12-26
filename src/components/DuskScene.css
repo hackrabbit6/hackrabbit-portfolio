@@ -23,7 +23,7 @@
 }
 
 .dusk-scene {
-  background: url('/dusk.png') center / 100% 100% no-repeat;
+  background: url('/dusk.webp') center / 100% 100% no-repeat;
   height: max(100svh, 62.55vw);
   left: 0;
   position: absolute;
@@ -372,7 +372,7 @@
 }
 
 .dusk-dialog-art {
-  background: #0d1020 url('/dusk.png') var(--focus, center) / var(--zoom, cover) no-repeat;
+  background: #0d1020 url('/dusk.webp') var(--focus, center) / var(--zoom, cover) no-repeat;
   border-radius: 12px;
   height: 166px;
   margin-bottom: 22px;
