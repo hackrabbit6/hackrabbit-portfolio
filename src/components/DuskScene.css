@@ -13,6 +13,7 @@
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
+  perspective: 1400px;
   position: absolute;
   scrollbar-width: none;
 }
@@ -27,7 +28,8 @@
   left: 0;
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
+  transform: translateY(-50%) scale(1.04);
+  transform-style: preserve-3d;
   width: max(100vw, 159.88dvh);
   will-change: transform;
 }
@@ -79,7 +81,7 @@
   place-items: center;
   position: absolute;
   top: var(--y);
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) translate3d(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 9px), 34px);
   width: 56px;
   z-index: 4;
 }
@@ -193,6 +195,8 @@
   pointer-events: none;
   position: absolute;
   text-shadow: 0 2px 14px rgba(4, 8, 20, 0.92);
+  transform: translate3d(calc(var(--px, 0) * 9px), calc(var(--py, 0) * 6px), 0);
+  will-change: transform;
   z-index: 5;
 }
 
@@ -384,7 +388,7 @@
 @keyframes dusk-dialog-in {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.985);
+    transform: perspective(1100px) rotateX(8deg) translateY(22px) scale(0.95);
   }
 }
 
@@ -467,11 +471,36 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transition: border-color 0.25s var(--ease-cine);
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition:
+    border-color 0.25s var(--ease-cine),
+    box-shadow 0.25s var(--ease-cine),
+    transform 0.18s ease-out;
+}
+
+.panel-card::after {
+  background: radial-gradient(
+    280px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 205, 150, 0.16),
+    transparent 62%
+  );
+  content: '';
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 0.25s var(--ease-cine);
 }
 
 .panel-card:hover {
-  border-color: rgba(255, 176, 118, 0.5);
+  border-color: rgba(255, 176, 118, 0.56);
+  box-shadow: 0 18px 42px rgba(2, 6, 20, 0.55);
+}
+
+.panel-card:hover::after {
+  opacity: 1;
 }
 
 .panel-art {

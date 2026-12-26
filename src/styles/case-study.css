@@ -1479,3 +1479,12 @@ body[data-page='writing'] .case-hero {
   font-size: 0.9em;
   padding: 2px 6px;
 }
+
+/* 内页卡片统一 3D 倾斜与高光质感 */
+.case-card {
+  transform: perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    border-color 0.3s var(--ease-cine),
+    box-shadow 0.3s var(--ease-cine),
+    transform 0.18s ease-out;
+}

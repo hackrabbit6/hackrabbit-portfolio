@@ -141,19 +141,27 @@ export function studioActor(canvas, ctx, reduce) {
     last = t
     x += (tx - x) * k
     y += (ty - y) * k
-    if (Math.abs(x) + Math.abs(y) < 0.001 && tx === 0 && ty === 0) {
+    const root = scene.closest('.dusk')
+    if (Math.abs(x) + Math.abs(y) < 0.0008 && tx === 0 && ty === 0) {
       scene.style.transform = ''
+      if (root) {
+        root.style.setProperty('--px', '0')
+        root.style.setProperty('--py', '0')
+      }
       return
     }
+    const rx = (-y * 2.8).toFixed(3)
+    const ry = (x * 3.4).toFixed(3)
+    const dx = (-x * 16).toFixed(2)
+    const dy = (-y * 10).toFixed(2)
+    const sc = (1.045 + 0.015 * Math.max(Math.abs(x), Math.abs(y))).toFixed(4)
     scene.style.transform =
-      'translateY(-50%) translate(' +
-      -x * 5 +
-      'px,' +
-      -y * 3 +
-      'px) scale(' +
-      (1 + 0.018 * Math.max(Math.abs(x), Math.abs(y))) +
-      ')'
-    ctx.drawImage(distant, 545 + x * 5, 60 + y * 3)
+      `translateY(-50%) perspective(1400px) rotateX(${rx}deg) rotateY(${ry}deg) translate3d(${dx}px,${dy}px,0) scale(${sc})`
+    if (root) {
+      root.style.setProperty('--px', x.toFixed(4))
+      root.style.setProperty('--py', y.toFixed(4))
+    }
+    ctx.drawImage(distant, 545 + x * 14, 60 + y * 8)
   }
 
   // 敲键盘的节奏：不规则、带停顿，看起来像真的在写东西。
