@@ -1,35 +1,50 @@
 ---
 import MapMark from './MapMark.astro'
 import StudioOrb3D from './StudioOrb3D.astro'
-import { tasteCards } from '../lib/profile'
+import { playingItems, watchingItems } from '../lib/profile'
 import './Interests.css'
 ---
 
 <section class="interests" id="interests">
   <div class="interests-head">
     <MapMark stop="taste" />
-    <h2>玩什么 · 看什么</h2>
+    <h2>最近在玩 · 最近在看</h2>
   </div>
 
-  <div class="interests-bento">
+  <p class="interests-sub">PLAYING · 在玩的游戏</p>
+  <div class="interests-grid">
     {
-      tasteCards.map((card) => (
-        <article class="interest-card" data-tilt>
-          <div class="interest-art">
-            <img src={card.image} alt={card.alt} width="960" height="540" loading="lazy" decoding="async" />
+      playingItems.map((item) => (
+        <article class="media-card" data-tilt>
+          <div class="media-art">
+            <img src={item.image} alt={item.alt} width="800" height="450" loading="lazy" decoding="async" />
+            <span class="media-badge">{item.badge}</span>
           </div>
-          <div class="interest-body">
-            <p class="interest-kicker">{card.kicker}</p>
-            <h3>{card.title}</h3>
-            <div class="interest-tags">
-              {card.tags.map((tag) => <span>{tag}</span>)}
-            </div>
-            {card.href ? <a class="interest-link" href={card.href}>更多近况 →</a> : null}
+          <div class="media-body">
+            <h3>{item.title}</h3>
+            <p>{item.synopsis}</p>
           </div>
         </article>
       ))
     }
+  </div>
 
+  <p class="interests-sub interests-sub--gap">WATCHING · 在看的剧</p>
+  <div class="interests-grid">
+    {
+      watchingItems.map((item) => (
+        <article class="media-card" data-tilt>
+          <div class="media-art">
+            <img src={item.image} alt={item.alt} width="800" height="450" loading="lazy" decoding="async" />
+            <span class="media-badge">{item.badge}</span>
+          </div>
+          <div class="media-body">
+            <h3>{item.title}</h3>
+            <p>{item.synopsis}</p>
+          </div>
+        </article>
+      ))
+    }
     <div class="interest-orb">
       <StudioOrb3D />
     </div>

@@ -162,7 +162,7 @@ const ogImage = new URL('/og.png', Astro.site)
       const caseHero = document.querySelector<HTMLElement>('.case-hero')
       if (!reduceMotion.matches) {
         const selector = document.body.classList.contains('is-home')
-          ? '.work-featured, .work-card, .interest-card, .band-row'
+          ? '.work-featured, .work-card, .media-card, .band-row'
           : '.case-section, .case-card, .case-flow li, .writing-list li, .writing-feature, .writing-tools, .now-list li, .case-cta, .case-pager, .work-console'
         const targets = Array.from(document.querySelectorAll<HTMLElement>(selector))
         if (targets.length > 0) {

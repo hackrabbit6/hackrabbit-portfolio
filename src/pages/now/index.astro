@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'
 import StudioOrb3D from '../../components/StudioOrb3D.astro'
-import { buildingItems, profile, tasteCards } from '../../lib/profile'
+import { buildingItems, playingItems, profile, watchingItems } from '../../lib/profile'
 import '../../styles/case-study.css'
 import '../../styles/now.css'
 ---
@@ -15,7 +15,6 @@ import '../../styles/now.css'
       <span class="case-hero-mark" aria-hidden="true">Now</span>
       <p class="case-kicker">now · {profile.updated}</p>
       <h1>最近在忙，在玩，在看。</h1>
-      <p class="case-lead">少废话，直接看图和标签。</p>
     </header>
 
     <section class="case-section">
@@ -43,22 +42,43 @@ import '../../styles/now.css'
 
     <section class="case-section">
       <div>
-        <p class="case-label"><span class="label-no">02</span> / life</p>
-        <h2>玩与看</h2>
+        <p class="case-label"><span class="label-no">02</span> / playing</p>
+        <h2>最近在玩</h2>
       </div>
       <div class="case-grid">
         {
-          tasteCards.map((card) => (
+          playingItems.map((item) => (
             <article class="case-card case-card--cover">
               <div class="case-cover case-cover--img" aria-hidden="true">
-                <img class="case-cover-img" src={card.image} alt="" loading="lazy" decoding="async" />
+                <img class="case-cover-img" src={item.image} alt="" loading="lazy" decoding="async" />
               </div>
               <div class="case-card-body">
-                <p class="case-label">{card.kicker}</p>
-                <h3>{card.title}</h3>
-                <div class="case-badges">
-                  {card.tags.map((tag) => <span class="case-status" data-status="oss">{tag}</span>)}
-                </div>
+                <p class="case-label">{item.badge}</p>
+                <h3>{item.title}</h3>
+                <p>{item.synopsis}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div>
+        <p class="case-label"><span class="label-no">03</span> / watching</p>
+        <h2>最近在看</h2>
+      </div>
+      <div class="case-grid">
+        {
+          watchingItems.map((item) => (
+            <article class="case-card case-card--cover">
+              <div class="case-cover case-cover--img" aria-hidden="true">
+                <img class="case-cover-img" src={item.image} alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="case-card-body">
+                <p class="case-label">{item.badge}</p>
+                <h3>{item.title}</h3>
+                <p>{item.synopsis}</p>
               </div>
             </article>
           ))

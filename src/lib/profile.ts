@@ -1,4 +1,4 @@
-// 个人风格与近况的单一数据源（视觉优先 + 极简文案）。
+// 个人风格与近况的单一数据源。
 
 export type BuildingItem = {
   label: string
@@ -11,13 +11,13 @@ export type BuildingItem = {
   action?: string
 }
 
-export type TasteCard = {
-  kicker: string
+export type MediaItem = {
+  kind: 'playing' | 'watching'
+  badge: string
   title: string
+  synopsis: string
   image: string
   alt: string
-  tags: string[]
-  href?: string
 }
 
 export const profile = {
@@ -28,7 +28,7 @@ export const profile = {
   updated: '2026-12',
 }
 
-/** 正在做什么（图文卡片，文案保持一句话） */
+/** 正在做什么（抽象方向用 3D 概念图，文案保持一句话） */
 export const buildingItems: BuildingItem[] = [
   {
     label: '独立站',
@@ -60,21 +60,50 @@ export const buildingItems: BuildingItem[] = [
   },
 ]
 
-/** 平时玩什么 / 看什么（大图 + 标签，告别大段说明） */
-export const tasteCards: TasteCard[] = [
+/** 最近在玩（官方游戏图 + 真实简介） */
+export const playingItems: MediaItem[] = [
   {
-    kicker: 'PLAYING',
-    title: '最近在玩',
-    image: '/visuals/gaming.webp',
-    alt: '3D 发光游戏手柄、金色棋子与青金星辰晶体',
-    tags: ['英雄联盟', '云顶之弈', '原神'],
+    kind: 'playing',
+    badge: 'MOBA · 5v5 竞技',
+    title: '英雄联盟',
+    synopsis: '经典 5v5 峡谷推塔竞技，拼对线细节、地图节奏与团战配合。',
+    image: '/media/lol.webp',
+    alt: '英雄联盟官方徽标宣传图',
   },
   {
-    kicker: 'WATCHING',
-    title: '最近在看',
-    image: '/visuals/watching.webp',
-    alt: '3D 复古电视与金色胶片放映机模型',
-    tags: ['《士兵突击》', '《火蓝刀锋》'],
-    href: '/now/',
+    kind: 'playing',
+    badge: '策略自走棋',
+    title: '云顶之弈',
+    synopsis: '八人回合制策略对战，围绕羁绊、装备与经济运营组建最终阵容。',
+    image: '/media/tft.webp',
+    alt: '云顶之弈官方宣传图',
+  },
+  {
+    kind: 'playing',
+    badge: '开放世界 RPG',
+    title: '原神',
+    synopsis: '踏入七国交织的提瓦特大陆，自由探索大世界与元素反应战斗。',
+    image: '/media/genshin.webp',
+    alt: '原神官方角色宣传图',
+  },
+]
+
+/** 最近在看（真实剧照 + 剧情简介） */
+export const watchingItems: MediaItem[] = [
+  {
+    kind: 'watching',
+    badge: '2006 · 军旅经典',
+    title: '《士兵突击》',
+    synopsis: '农村兵许三多怀着「好好活，做有意义的事」，从五班、钢七连一路淬炼进老 A，诠释「不抛弃、不放弃」。',
+    image: '/media/shibing.webp',
+    alt: '电视剧《士兵突击》剧照',
+  },
+  {
+    kind: 'watching',
+    badge: '2012 · 海军陆战队',
+    title: '《火蓝刀锋》',
+    synopsis: '草根新兵蒋小鱼误入魔鬼「兽营」，与鲁炎、张冲历经极限淬炼，成长为守卫深蓝的龙鲨蛙人。',
+    image: '/media/huolan.webp',
+    alt: '电视剧《火蓝刀锋》剧照',
   },
 ]
