@@ -1,0 +1,49 @@
+---
+import MapMark from './MapMark.astro'
+import HackRabbitMark from './HackRabbitMark.astro'
+import './Contact.css'
+
+const next = [
+  { label: '服务与报价', meta: '能做什么、怎么合作', href: '/services/' },
+  { label: '项目案例', meta: '过程与判断', href: '/work/' },
+  { label: 'GitHub', meta: '公开代码', href: 'https://github.com/hackrabbit6' },
+  { label: '下载简历', meta: 'PDF', href: '/resume.pdf' },
+]
+---
+
+<section class="contact" id="contact">
+  <div class="contact-main">
+    <MapMark stop="portal" />
+    <h2>
+      <span class="nowrap">接项目</span>，也<span class="nowrap">接合作</span>。
+    </h2>
+    <p>我能交付稳定业务,也能把 AI 流程做成可运行产品。</p>
+    <p class="contact-secondary">
+      也看合适的<span class="nowrap">全职机会</span>，
+      <span class="nowrap">AI 应用</span>与<span class="nowrap">远程</span>优先。
+    </p>
+    <HackRabbitMark compact />
+    <div class="contact-links">
+      <a href="mailto:hackrabbit6@gmail.com">hackrabbit6@gmail.com</a>
+      <a href="https://github.com/hackrabbit6" target="_blank" rel="noreferrer">
+        github.com/hackrabbit6
+      </a>
+    </div>
+  </div>
+  <div class="next-grid" aria-label="继续了解">
+    {
+      next.map((item) => (
+        <a
+          href={item.href}
+          class="next-card"
+          target={item.href.startsWith('http') ? '_blank' : undefined}
+          rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
+        >
+          <span>explore</span>
+          <strong>{item.label}</strong>
+          <p>{item.meta} →</p>
+        </a>
+      ))
+    }
+  </div>
+</section>

@@ -1,7 +1,5 @@
-import { useEffect } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { MapMark } from './MapMark'
+---
+import MapMark from './MapMark.astro'
 import './Skills.css'
 
 const lead =
@@ -29,37 +27,23 @@ const capabilities = [
     ai: 'agent 搭常规结构，我审业务状态与验收。',
   },
 ]
+---
 
-export function Skills() {
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    gsap.registerPlugin(ScrollTrigger)
-    gsap.from('.skill-card', {
-      y: 48,
-      opacity: 0,
-      stagger: 0.12,
-      duration: 0.8,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: '.skills-grid', start: 'top 78%' },
-    })
-  }, [])
-
-  return (
-    <section className="skills" id="skills">
-      <div className="section-kicker">
-        <MapMark stop="pillars" />
-        <h2>我能交付什么</h2>
-        <p className="skills-lead">{lead}</p>
-      </div>
-      <div className="skills-grid">
-        {capabilities.map((item) => (
-          <article className="skill-card" key={item.title}>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-            <small>&gt; agent boost: {item.ai}</small>
-          </article>
-        ))}
-      </div>
-    </section>
-  )
-}
+<section class="skills" id="skills">
+  <div class="section-kicker">
+    <MapMark stop="pillars" />
+    <h2>我能交付什么</h2>
+    <p class="skills-lead">{lead}</p>
+  </div>
+  <div class="skills-grid">
+    {
+      capabilities.map((item) => (
+        <article class="skill-card">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+          <small>&gt; agent boost: {item.ai}</small>
+        </article>
+      ))
+    }
+  </div>
+</section>

@@ -2,25 +2,23 @@
 import Base from '../layouts/Base.astro'
 import DuskScene from '../components/DuskScene.astro'
 import Building from '../components/Building.astro'
-import { Crew } from '../components/Crew'
 import Follow from '../components/Follow.astro'
-import { Work } from '../components/Work'
-import { Skills } from '../components/Skills'
-import { Experience } from '../components/Experience'
-import { Contact } from '../components/Contact'
+import Work from '../components/Work.astro'
+import Skills from '../components/Skills.astro'
+import Experience from '../components/Experience.astro'
+import Crew from '../components/Crew.astro'
+import Contact from '../components/Contact.astro'
 ---
 
 <Base home>
   <main id="main">
-    {/* 首屏是一幅可探索的暮色插画（光点打开真实项目/关于/公众号卡片）；
-        往下仍是完整的纸面档案：在做什么 → 关注入口 → 精选作品 → 能力 → 经历 → AI 班底 → 联系。 */}
     <DuskScene />
     <Building />
     <Follow />
-    <Work client:visible />
-    <Skills client:visible />
-    <Experience client:visible />
-    <Crew client:visible />
+    <Work />
+    <Skills />
+    <Experience />
+    <Crew />
     <Contact />
   </main>
 </Base>

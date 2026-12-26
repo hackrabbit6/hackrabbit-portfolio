@@ -12,12 +12,11 @@
 
 ## 技术架构
 
-- Astro 7 负责静态页面、路由和 SEO
-- React 19 islands 承载需要交互的首页区块
-- GSAP ScrollTrigger 负责首页卡片与时间线入场动画
+- Astro 7 纯静态输出（零前端框架运行时，无 React / GSAP / Three.js）
+- 关键样式全量内联（0 CSS 阻塞往返）+ 链接悬停预取（hover prefetch）
 - 暮色工作室插画首屏（`DuskScene` + 原生 Canvas 2D 环境/角色微动效 + WebAudio 按需环境音，`prefers-reduced-motion` 与离屏自动降级）
 - 暖纸独立介绍页与可打印 A4 简历（`/about/`，纯 HTML/CSS/JS 零依赖）
-- Netlify 静态部署
+- Netlify 静态部署与不可变资源缓存头
 
 ## 页面
 
@@ -55,7 +54,5 @@ bun run build
 - 自定义域名：`hackrabbit.cc.cd`
 
 `hackrabbit.cc.cd` 的权威 DNS 在 `dnshe.org`，CNAME 指向 Netlify。
-曾评估过迁到 Cloudflare Pages，最终没有迁 —— 原因与教训见
-`docs/adr/0005-cloudflare-pages-not-adopted.md`（那次「国内访问不了」的判断是误判）。
 
 工作项目只展示脱敏后的背景、职责、技术判断和结果，不公开公司代码、客户信息或未经授权的业务数据。

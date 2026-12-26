@@ -36,6 +36,7 @@ const ogImage = new URL('/og.png', Astro.site)
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    {home ? <link rel="preload" as="image" href="/dusk.webp" type="image/webp" fetchpriority="high" /> : null}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -121,48 +122,53 @@ const ogImage = new URL('/og.png', Astro.site)
         })
       }
 
-      // 内页滚动入场：用 translate 而非 transform，不跟卡片 hover 的位移打架。
+      // 滚动入场（首页 + 内页统一使用原生 IntersectionObserver，零框架依赖）。
       const page = document.body.dataset.page
       const caseHero = document.querySelector<HTMLElement>('.case-hero')
-      if (!document.body.classList.contains('is-home') && !reduceMotion.matches) {
-        document.documentElement.classList.add('reveal-ready')
-        const targets = Array.from(
-          document.querySelectorAll<HTMLElement>(
-            '.case-section, .case-card, .case-flow li, .writing-list li, .writing-feature, .writing-tools, .now-list li, .case-cta, .case-pager, .work-console',
-          ),
-        )
-        const groups = new Map<Element, number>()
-        targets.forEach((el) => {
-          const parent = el.parentElement ?? document.body
-          const index = groups.get(parent) ?? 0
-          groups.set(parent, index + 1)
-          el.classList.add('reveal')
-          el.style.setProperty('--rd', `${Math.min(index, 6) * 70}ms`)
-        })
-        if ('IntersectionObserver' in window) {
-          const observer = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add('is-in')
-                  observer.unobserve(entry.target)
+      if (!reduceMotion.matches) {
+        const selector = document.body.classList.contains('is-home')
+          ? '.work-featured, .work-card, .skill-card, .timeline-item, .band-row'
+          : '.case-section, .case-card, .case-flow li, .writing-list li, .writing-feature, .writing-tools, .now-list li, .case-cta, .case-pager, .work-console'
+        const targets = Array.from(document.querySelectorAll<HTMLElement>(selector))
+        if (targets.length > 0) {
+          document.documentElement.classList.add('reveal-ready')
+          const groups = new Map<Element, number>()
+          targets.forEach((el) => {
+            const parent = el.parentElement ?? document.body
+            const index = groups.get(parent) ?? 0
+            groups.set(parent, index + 1)
+            el.classList.add('reveal')
+            el.style.setProperty('--rd', `${Math.min(index, 6) * 70}ms`)
+          })
+          const show = (el: Element) => {
+            el.classList.add('is-in')
+            if (el.classList.contains('timeline-item')) el.classList.add('is-lit')
+          }
+          if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    show(entry.target)
+                    observer.unobserve(entry.target)
+                  }
+                })
+              },
+              { rootMargin: '0px 0px -6% 0px', threshold: 0.06 },
+            )
+            targets.forEach((el) => observer.observe(el))
+            requestAnimationFrame(() => {
+              targets.forEach((el) => {
+                const rect = el.getBoundingClientRect()
+                if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
+                  show(el)
+                  observer.unobserve(el)
                 }
               })
-            },
-            { rootMargin: '0px 0px -6% 0px', threshold: 0.06 },
-          )
-          targets.forEach((el) => observer.observe(el))
-          requestAnimationFrame(() => {
-            targets.forEach((el) => {
-              const rect = el.getBoundingClientRect()
-              if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
-                el.classList.add('is-in')
-                observer.unobserve(el)
-              }
             })
-          })
-        } else {
-          targets.forEach((el) => el.classList.add('is-in'))
+          } else {
+            targets.forEach(show)
+          }
         }
       }
 

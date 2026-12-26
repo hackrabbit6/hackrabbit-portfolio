@@ -38,15 +38,3 @@ const items = [
     </nav>
   </div>
 </header>
-
-<script>
-  // 首页导航一开始透明压在插画上；滚过首屏后变深色玻璃条，保证在纸面区块上也读得清。
-  const head = document.querySelector<HTMLElement>('[data-site-head]')
-  if (head?.hasAttribute('data-home')) {
-    const sync = () => {
-      head.classList.toggle('is-stuck', window.scrollY > 48)
-    }
-    sync()
-    window.addEventListener('scroll', sync, { passive: true })
-  }
-</script>
