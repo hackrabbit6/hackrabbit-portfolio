@@ -41,14 +41,31 @@
 }
 
 /* 页尾两张去向卡走共享的内容面板（tokens.css）；这里的两个邮箱是行内小标签，需要更强的遮罩。 */
-.contact-links a {
+.contact-links a,
+.contact-copy {
   background: var(--panel-strong);
   border: 1px solid var(--line);
   border-radius: 28px;
   color: var(--ink);
+  cursor: pointer;
   font-family: var(--font-mono);
   font-size: var(--fs-small);
   padding: var(--s3) var(--s5);
+  transition:
+    border-color 0.25s var(--ease-cine),
+    color 0.25s var(--ease-cine),
+    background-color 0.25s var(--ease-cine);
+}
+
+.contact-copy {
+  border-color: rgba(255, 176, 118, 0.4);
+  color: var(--accent);
+}
+
+.contact-expect {
+  color: var(--ink-faint);
+  font-size: var(--fs-meta);
+  margin: var(--s4) 0 0;
 }
 
 .next-grid {
@@ -73,7 +90,8 @@
   border-color: rgba(255, 172, 121, 0.62);
 }
 
-.contact-links a:hover {
+.contact-links a:hover,
+.contact-copy:hover {
   border-color: var(--accent);
   color: var(--accent);
 }

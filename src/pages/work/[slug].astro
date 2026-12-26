@@ -1,0 +1,72 @@
+---
+import { getCollection, render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import CasePager from '../../components/CasePager.astro'
+import { STATUS_LABEL } from '../../lib/projects'
+import '../../styles/case-study.css'
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects')
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }))
+}
+
+const { entry } = Astro.props
+const { Content } = await render(entry)
+const { title, label, text, cat, status, demoUrl, repo, cover, stack, date } = entry.data
+const demoExternal = Boolean(demoUrl?.startsWith('http'))
+---
+
+<Base
+  pageKey={entry.id}
+  title={`${title} | hackrabbit`}
+  description={text}
+>
+  <main class="case-shell" id="main">
+    <header class="case-hero">
+      <span class="case-hero-mark" aria-hidden="true">Project</span>
+      <p class="case-kicker">{label}</p>
+      <h1>{title}</h1>
+      <p class="case-lead">{text}</p>
+      <div class="case-meta">
+        <div><strong>来源</strong><span>{cat === 'work' ? '工作项目' : '个人项目'}</span></div>
+        <div><strong>状态</strong><span>{STATUS_LABEL[status]}</span></div>
+        {date ? <div><strong>时间</strong><span>{date}</span></div> : null}
+        {stack.length > 0 ? <div><strong>技术</strong><span>{stack.join(' / ')}</span></div> : null}
+      </div>
+      {(demoUrl || repo) ? (
+        <div class="case-hero-actions">
+          {demoUrl ? (
+            <a
+              class="case-button"
+              href={demoUrl}
+              target={demoExternal ? '_blank' : undefined}
+              rel={demoExternal ? 'noreferrer' : undefined}
+            >
+              在线试用 {demoExternal ? '↗' : '→'}
+            </a>
+          ) : null}
+          {repo ? (
+            <a class="case-button case-button-muted" href={repo} target="_blank" rel="noreferrer">
+              查看代码 ↗
+            </a>
+          ) : null}
+        </div>
+      ) : null}
+    </header>
+
+    {cover ? (
+      <figure class="case-media">
+        <img src={cover} alt={title} loading="eager" decoding="async" />
+      </figure>
+    ) : null}
+
+    <article class="case-prose">
+      <Content />
+    </article>
+
+    <CasePager slug={entry.id} />
+  </main>
+</Base>

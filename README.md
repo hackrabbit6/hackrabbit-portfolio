@@ -20,14 +20,40 @@
 
 ## 页面
 
-- `/`：暮色工作室插画首屏 + 纸面档案首页
-- `/about/`：暖纸风格个人介绍页（含可打印 A4 简历 `/about/resume.html`）
-- `/work/`：项目案例索引（含 8 篇项目案例页）
+- `/`：暮色工作室插画首屏（含身份片头）+ 纸面档案首页
+- `/about/`：暖纸风格个人介绍页（含可打印 A4 简历 `/about/resume.html` 与合作 FAQ）
+- `/tools/`：免费实用在线小工具（含 `/tools/chargeable-weight/` 计费重量计算器）
+- `/work/`：项目档案索引（支持按「全部 / 在线可用 / 工作项目 / 个人项目」筛选、关键词搜索与生命周期状态标签）
 - `/writing/`：公众号长文列表
 - `/now/`：近况，最近在想的方向（只放在看的东西）
 - `/services/`：合作服务与报价
-- `/sitemap.xml`、`/robots.txt`：构建时生成。sitemap 自动汇总 `src/pages` 路由与 `/about/`，每页 `lastmod` 取关联本地源文件最晚提交日期
+- `/sitemap.xml`、`/robots.txt`：构建时生成。sitemap 自动汇总 `src/pages` 路由、`src/content/projects/*.md` 与 `/about/`，每页 `lastmod` 取关联本地源文件最晚提交日期
 - `/resume.pdf`：简历 PDF
+
+## 30 秒上架新项目
+
+在 `src/content/projects/` 下新建一个 `<slug>.md`（可参考 `chargeable-weight.md`），提交构建后会自动生成 `/work/<slug>/` 详情页、进入 `/work/` 筛选列表、上下篇翻页和 `sitemap.xml`：
+
+```md
+---
+title: 项目名称
+label: AI · TOOL · LIVE
+text: 一句话说清这个项目解决什么问题。
+cat: personal          # work | personal
+status: live           # live(在线可用) | oss(开源可跑) | case(脱敏案例) | wip(迭代中)
+order: 48              # 越小越靠前
+demoUrl: https://...   # 可选：在线体验地址
+repo: https://...      # 可选：GitHub 仓库
+cover: /covers/xxx.webp # 可选：真实项目截图（不填则自动用暮色插画取景）
+stack:
+  - TypeScript
+  - Astro
+date: "2026-12"
+---
+
+## 做了什么
+正文直接写 Markdown 即可。
+```
 
 ## 本地开发
 

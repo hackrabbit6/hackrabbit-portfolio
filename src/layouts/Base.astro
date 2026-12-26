@@ -63,6 +63,7 @@ const ogImage = new URL('/og.png', Astro.site)
     <SiteHeader home={home} current={key} />
     <slot />
     {footer ? <SiteFooter /> : null}
+    <div class="site-toast" role="status" aria-live="polite" data-site-toast></div>
 
     <script>
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -89,6 +90,40 @@ const ogImage = new URL('/og.png', Astro.site)
           { passive: true },
         )
       }
+
+      // 全站一键复制邮箱（支持 Clipboard API 与降级复制）。
+      const toast = document.querySelector<HTMLElement>('[data-site-toast]')
+      let toastTimer = 0
+      const showToast = (msg: string) => {
+        if (!toast) return
+        toast.textContent = msg
+        toast.classList.add('is-show')
+        window.clearTimeout(toastTimer)
+        toastTimer = window.setTimeout(() => toast.classList.remove('is-show'), 2400)
+      }
+      document.addEventListener('click', async (event) => {
+        const btn = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-copy-email]')
+        if (!btn) return
+        const email = btn.dataset.copyEmail ?? 'hackrabbit6@gmail.com'
+        try {
+          await navigator.clipboard.writeText(email)
+        } catch {
+          const ta = document.createElement('textarea')
+          ta.value = email
+          ta.setAttribute('readonly', '')
+          ta.style.cssText = 'position:fixed;opacity:0'
+          document.body.appendChild(ta)
+          ta.select()
+          document.execCommand('copy')
+          ta.remove()
+        }
+        const prev = btn.textContent
+        btn.textContent = '已复制 ✓'
+        showToast(`已复制邮箱：${email}`)
+        window.setTimeout(() => {
+          if (prev) btn.textContent = prev
+        }, 2000)
+      })
 
       // 卡片 3D 倾斜：只写 CSS 变量，不动布局与滚动。
       if (finePointer) {

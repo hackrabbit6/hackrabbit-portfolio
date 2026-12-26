@@ -303,6 +303,59 @@
   width: 23px;
 }
 
+/* ── 首屏身份片头（克制角落排布，不压画心） ────────────── */
+
+.dusk-intro {
+  bottom: 90px;
+  left: max(24px, 4vw);
+  max-width: min(460px, calc(100vw - 48px));
+  pointer-events: none;
+  position: absolute;
+  text-shadow: 0 2px 14px rgba(4, 8, 20, 0.9);
+  z-index: 5;
+}
+
+.dusk-intro-role {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  margin: 0 0 8px;
+}
+
+.dusk-intro-title {
+  color: #fffaf2;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.8vw, 38px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 8px;
+}
+
+.dusk-intro-hint {
+  color: rgba(255, 246, 234, 0.8);
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .dusk-intro {
+    bottom: 132px;
+    left: 20px;
+    max-width: calc(100vw - 40px);
+  }
+
+  .dusk-intro-role {
+    font-size: 11px;
+  }
+
+  .dusk-intro-hint {
+    font-size: 12.5px;
+  }
+}
+
 /* ── 向下 ─────────────────────────────────────────────── */
 
 .dusk-cue {

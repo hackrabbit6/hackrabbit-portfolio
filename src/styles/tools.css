@@ -1,0 +1,240 @@
+/* 在线小工具样式（/tools/ 与 /tools/chargeable-weight/） */
+
+.tool-panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius);
+  display: grid;
+  gap: 24px;
+  margin-bottom: 36px;
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.tool-controls {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.tool-group {
+  display: grid;
+  gap: 10px;
+}
+
+.tool-group label,
+.tool-label {
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tool-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tool-pill {
+  background: var(--panel-strong);
+  border: 1px solid var(--panel-line);
+  border-radius: 999px;
+  color: var(--ink-dim);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 8px 13px;
+  transition:
+    border-color 0.2s var(--ease-cine),
+    background-color 0.2s var(--ease-cine),
+    color 0.2s var(--ease-cine);
+}
+
+.tool-pill:hover {
+  border-color: rgba(255, 176, 118, 0.55);
+  color: var(--ink);
+}
+
+.tool-pill[aria-pressed='true'] {
+  background: rgba(255, 176, 118, 0.16);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tool-input {
+  background: var(--panel-strong);
+  border: 1px solid var(--panel-line);
+  border-radius: 10px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+.tool-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.tool-boxes {
+  display: grid;
+  gap: 12px;
+}
+
+.tool-box-head {
+  align-items: center;
+  color: var(--ink-faint);
+  display: grid;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  gap: 10px;
+  grid-template-columns: 52px repeat(5, minmax(0, 1fr)) 44px;
+  padding: 0 4px;
+}
+
+.tool-box-row {
+  align-items: center;
+  background: rgba(9, 15, 32, 0.48);
+  border: 1px solid var(--panel-line);
+  border-radius: 12px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 52px repeat(5, minmax(0, 1fr)) 44px;
+  padding: 10px;
+}
+
+.tool-box-idx {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: center;
+}
+
+.tool-box-field {
+  display: grid;
+  gap: 4px;
+}
+
+.tool-box-field span {
+  display: none;
+}
+
+.tool-del {
+  background: transparent;
+  border: 1px solid var(--panel-line);
+  border-radius: 10px;
+  color: var(--ink-faint);
+  cursor: pointer;
+  font-size: 16px;
+  height: 38px;
+  transition:
+    border-color 0.2s var(--ease-cine),
+    color 0.2s var(--ease-cine);
+  width: 38px;
+}
+
+.tool-del:hover:not(:disabled) {
+  border-color: rgba(255, 138, 73, 0.6);
+  color: var(--accent-hot);
+}
+
+.tool-del:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tool-summary {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.tool-stat {
+  background: var(--panel-strong);
+  border: 1px solid var(--panel-line);
+  border-radius: 14px;
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+}
+
+.tool-stat--primary {
+  background: linear-gradient(145deg, rgba(255, 176, 118, 0.16), rgba(15, 25, 45, 0.96));
+  border-color: rgba(255, 176, 118, 0.55);
+}
+
+.tool-stat small {
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+}
+
+.tool-stat strong {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.tool-stat--primary strong {
+  color: var(--accent);
+}
+
+.tool-stat span {
+  color: var(--ink-dim);
+  font-size: 12.5px;
+}
+
+.tool-badge {
+  align-self: start;
+  background: rgba(95, 191, 174, 0.16);
+  border: 1px solid rgba(95, 191, 174, 0.45);
+  border-radius: 999px;
+  color: #7ee3d0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 10px;
+}
+
+.tool-badge[data-vol='true'] {
+  background: rgba(255, 138, 73, 0.18);
+  border-color: rgba(255, 138, 73, 0.55);
+  color: #ffb076;
+}
+
+@media (max-width: 767px) {
+  .tool-box-head {
+    display: none;
+  }
+
+  .tool-box-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 14px;
+  }
+
+  .tool-box-idx {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .tool-box-field span {
+    color: var(--ink-faint);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  .tool-del {
+    justify-self: end;
+  }
+}

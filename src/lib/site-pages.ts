@@ -124,14 +124,37 @@ const STATIC_PAGES: PageEntry[] = [
   },
 ]
 
+const PROJECT_CONTENT_DIR = 'src/content/projects'
+
+const listMarkdownProjects = (): PageEntry[] => {
+  if (!existsSync(PROJECT_CONTENT_DIR)) return []
+  try {
+    return readdirSync(PROJECT_CONTENT_DIR)
+      .filter((name) => name.endsWith('.md'))
+      .map((name) => {
+        const slug = name.replace(/\.md$/, '')
+        const file = join(PROJECT_CONTENT_DIR, name)
+        return {
+          route: `/work/${slug}/`,
+          files: [file, 'src/pages/work/[slug].astro'],
+        }
+      })
+  } catch {
+    return []
+  }
+}
+
 const build = (): PageEntry[] => {
-  const pages = listAstro(PAGES)
+  const pages = listAstro(PAGES).filter((p) => !p.includes('['))
   const astroEntries: PageEntry[] = pages.map((page) => ({
     route: routeOf(page),
     files: collectFiles(page).filter((f) => f.startsWith(SRC)),
   }))
   const staticEntries = STATIC_PAGES.filter((p) => p.files.some((f) => existsSync(f)))
-  return [...astroEntries, ...staticEntries].sort((a, b) => a.route.localeCompare(b.route))
+  const mdProjectEntries = listMarkdownProjects()
+  return [...astroEntries, ...staticEntries, ...mdProjectEntries].sort((a, b) =>
+    a.route.localeCompare(b.route),
+  )
 }
 
 export const sitePages = build()

@@ -4,9 +4,9 @@ import HackRabbitMark from './HackRabbitMark.astro'
 import './Contact.css'
 
 const next = [
-  { label: '服务与报价', meta: '能做什么、怎么合作', href: '/services/' },
+  { label: '实用小工具', meta: '打开就能用的在线工具', href: '/tools/' },
   { label: '项目案例', meta: '过程与判断', href: '/work/' },
-  { label: 'GitHub', meta: '公开代码', href: 'https://github.com/hackrabbit6' },
+  { label: '服务与报价', meta: '能做什么、怎么合作', href: '/services/' },
   { label: '下载简历', meta: 'PDF', href: '/resume.pdf' },
 ]
 ---
@@ -17,7 +17,7 @@ const next = [
     <h2>
       <span class="nowrap">接项目</span>，也<span class="nowrap">接合作</span>。
     </h2>
-    <p>我能交付稳定业务,也能把 AI 流程做成可运行产品。</p>
+    <p>我能交付稳定业务，也能把 AI 流程做成可运行产品。</p>
     <p class="contact-secondary">
       也看合适的<span class="nowrap">全职机会</span>，
       <span class="nowrap">AI 应用</span>与<span class="nowrap">远程</span>优先。
@@ -25,10 +25,14 @@ const next = [
     <HackRabbitMark compact />
     <div class="contact-links">
       <a href="mailto:hackrabbit6@gmail.com">hackrabbit6@gmail.com</a>
+      <button type="button" class="contact-copy" data-copy-email="hackrabbit6@gmail.com">
+        复制邮箱
+      </button>
       <a href="https://github.com/hackrabbit6" target="_blank" rel="noreferrer">
         github.com/hackrabbit6
       </a>
     </div>
+    <p class="contact-expect">发邮件附一句你想做的事即可，通常 24 小时内回复。</p>
   </div>
   <div class="next-grid" aria-label="继续了解">
     {
