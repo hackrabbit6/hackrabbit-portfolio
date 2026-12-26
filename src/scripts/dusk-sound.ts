@@ -1,6 +1,6 @@
-// 暮色环境音：默认关闭。点击左下角音量条才创建 AudioContext，
-// 播一段很轻的四和弦琶音（A 大调色彩、长衰减），再点一次挂起。
-// 不自动播放，不加载任何音频文件 —— 全是 WebAudio 现场合成。
+// 暮色背景音乐：页面打开即尝试自动播放；
+// 若浏览器首次访问拦截自动播放，则在用户首次点击/触碰/按键任意位置时无感自动开启。
+// 点击左下角按钮可随时手动暂停或恢复（手动暂停后不会再被自动唤醒）。
 
 export function initDuskSound() {
   const button = document.querySelector<HTMLButtonElement>('[data-dusk-sound]')
@@ -8,11 +8,29 @@ export function initDuskSound() {
   if (!button) return
 
   let ctx: AudioContext | null = null
+  let filter: BiquadFilterNode | null = null
   let loop: number | null = null
   let n = 0
+  let playing = false
+  let userPaused = false
+
+  function ensureContext(): AudioContext | null {
+    if (ctx) return ctx
+    const Ctor =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+    if (!Ctor) return null
+    ctx = new Ctor()
+    // 柔化高频，让合成音色更接近温暖的夜间黑胶氛围
+    filter = ctx.createBiquadFilter()
+    filter.type = 'lowpass'
+    filter.frequency.value = 1350
+    filter.connect(ctx.destination)
+    return ctx
+  }
 
   function beat() {
-    if (!ctx) return
+    if (!ctx || !filter || ctx.state !== 'running') return
     const chords = [
       [50, 57, 61, 66],
       [47, 54, 57, 62],
@@ -29,50 +47,104 @@ export function initDuskSound() {
       osc.type = 'triangle'
       osc.frequency.value = 440 * 2 ** ((pitch - 69) / 12)
       vol.gain.setValueAtTime(0, t)
-      vol.gain.linearRampToValueAtTime(0.028, t + 0.08)
-      vol.gain.exponentialRampToValueAtTime(0.0001, t + 3.3)
-      osc.connect(vol).connect(ctx.destination)
+      vol.gain.linearRampToValueAtTime(0.032, t + 0.09)
+      vol.gain.exponentialRampToValueAtTime(0.0001, t + 3.4)
+      osc.connect(vol).connect(filter)
       osc.start(t)
-      osc.stop(t + 3.4)
+      osc.stop(t + 3.5)
     }
     n++
   }
 
   let tipTimer = 0
-  function showTip(text: string) {
+  function showTip(text: string, duration = 1800) {
     if (!tip) return
     tip.textContent = text
     tip.classList.add('is-show')
     window.clearTimeout(tipTimer)
-    tipTimer = window.setTimeout(() => tip.classList.remove('is-show'), 1600)
+    tipTimer = window.setTimeout(() => tip.classList.remove('is-show'), duration)
   }
 
-  button.addEventListener('click', () => {
-    const on = button.getAttribute('aria-pressed') !== 'true'
-    if (on) {
-      if (!ctx) {
-        const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
-        if (!Ctor) {
-          showTip('这台设备暂不支持环境音')
-          return
-        }
-        ctx = new Ctor()
-      }
-      void ctx.resume()
-      beat()
-      loop = window.setInterval(beat, 420)
-      showTip('暮色 · 播放中')
-    } else {
-      if (loop !== null) window.clearInterval(loop)
-      loop = null
-      void ctx?.suspend()
-      showTip('已暂停')
+  function startLoop() {
+    if (loop !== null) return
+    playing = true
+    button?.setAttribute('aria-pressed', 'true')
+    beat()
+    loop = window.setInterval(beat, 420)
+  }
+
+  function stopLoop(silent = false) {
+    playing = false
+    if (loop !== null) window.clearInterval(loop)
+    loop = null
+    button?.setAttribute('aria-pressed', 'false')
+    void ctx?.suspend()
+    if (!silent) showTip('已暂停')
+  }
+
+  async function tryStart(showNotice = true): Promise<boolean> {
+    if (userPaused) return false
+    const audio = ensureContext()
+    if (!audio) {
+      if (showNotice) showTip('当前设备暂不支持背景音')
+      return false
     }
-    button.setAttribute('aria-pressed', String(on))
+    try {
+      if (audio.state !== 'running') await audio.resume()
+    } catch {
+      return false
+    }
+    if (audio.state === 'running') {
+      startLoop()
+      if (showNotice) showTip('暮色背景音 · 播放中')
+      return true
+    }
+    return false
+  }
+
+  // 手动切换按钮
+  button.addEventListener('click', (event) => {
+    event.stopPropagation()
+    if (playing) {
+      userPaused = true
+      stopLoop()
+    } else {
+      userPaused = false
+      void tryStart(true)
+    }
   })
 
-  // 离开页面或切走标签时暂停出声，回来不自动续播（尊重用户当下环境）。
+  // 页面加载即尝试自动播放；若浏览器策略拦住，则首次任意交互立刻无感解锁播放
+  const unlock = () => {
+    if (userPaused || playing) {
+      cleanupUnlock()
+      return
+    }
+    void tryStart(true).then((ok) => {
+      if (ok) cleanupUnlock()
+    })
+  }
+  const cleanupUnlock = () => {
+    window.removeEventListener('pointerdown', unlock, true)
+    window.removeEventListener('keydown', unlock, true)
+    window.removeEventListener('touchstart', unlock, true)
+  }
+
+  void tryStart(false).then((started) => {
+    if (!started && !userPaused) {
+      showTip('轻触页面开启暮色背景音', 3200)
+      window.addEventListener('pointerdown', unlock, true)
+      window.addEventListener('keydown', unlock, true)
+      window.addEventListener('touchstart', unlock, true)
+    }
+  })
+
+  // 切走标签页暂停，回来时若未手动关闭则自动恢复
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && loop !== null) button.click()
+    if (document.hidden && playing) {
+      stopLoop(true)
+    } else if (!document.hidden && !userPaused && !playing) {
+      void tryStart(false)
+    }
   })
 }
