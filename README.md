@@ -22,8 +22,7 @@
 
 - `/`：暮色工作室插画首屏（含身份片头）+ 纸面档案首页
 - `/about/`：暖纸风格个人介绍页（含可打印 A4 简历 `/about/resume.html` 与合作 FAQ）
-- `/tools/`：免费实用在线小工具（含 `/tools/chargeable-weight/` 计费重量计算器）
-- `/work/`：项目档案索引（支持按「全部 / 在线可用 / 工作项目 / 个人项目」筛选、关键词搜索与生命周期状态标签）
+- `/work/`：项目档案索引（支持筛选、关键词搜索与生命周期状态标签）
 - `/writing/`：公众号长文列表
 - `/now/`：近况，最近在想的方向（只放在看的东西）
 - `/services/`：合作服务与报价
@@ -32,7 +31,7 @@
 
 ## 30 秒上架新项目
 
-在 `src/content/projects/` 下新建一个 `<slug>.md`（可参考 `chargeable-weight.md`），提交构建后会自动生成 `/work/<slug>/` 详情页、进入 `/work/` 筛选列表、上下篇翻页和 `sitemap.xml`：
+在 `src/content/projects/` 下新建一个 `<slug>.md`，提交构建后会自动生成 `/work/<slug>/` 详情页、进入 `/work/` 筛选列表、上下篇翻页和 `sitemap.xml`：
 
 ```md
 ---
