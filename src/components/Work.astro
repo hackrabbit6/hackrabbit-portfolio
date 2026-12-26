@@ -5,51 +5,43 @@ import './Work.css'
 type Project = {
   name: string
   tag: string
-  type: string
   summary: string
   stack: string[]
-  cover?: string
+  cover: string
   coverAlt: string
-  caseUrl?: string
-  repo?: string
+  caseUrl: string
+  repo: string
 }
 
 const featured: Project = {
-  name: '食光 · 家庭排菜与采购工具',
-  tag: '独立产品 · 开源',
-  type: 'MINI-APP / WEB MONOREPO',
-  coverAlt: '食光多端项目：一套核心业务逻辑同时跑在微信小程序与网页端。',
-  summary:
-    '帮一家人排好这一周吃什么、买什么。把排菜、缩放与采购逻辑抽成零依赖核心包，小程序与网页端一起跑。',
-  stack: ['TypeScript', 'Bun', 'Next.js', '微信小程序', 'Monorepo'],
+  name: '食光',
+  tag: '多端独立产品 · 开源',
+  cover: '/covers/shiguang.webp',
+  coverAlt: '食光 3D 餐桌模型',
+  summary: '一套核心逻辑，微信小程序 + 网页双端排菜工具。',
+  stack: ['TypeScript', 'Bun', 'Next.js', '小程序'],
   caseUrl: '/work/shiguang/',
   repo: 'https://github.com/hackrabbit6/shiguang',
 }
 
 const projects: Project[] = [
   {
-    name: 'Neon Composer · AI 音乐',
-    tag: 'AI 实验 · 开源',
-    type: 'AI / AUDIO',
-    summary:
-      '「提示词 → 歌词 → 音乐 → 封面」的可运行个人音乐控制台，作品写入本地库、可搜索回放。',
-    stack: ['React', 'TypeScript', 'Bun', 'Hono', 'SQLite'],
+    name: 'Neon Composer',
+    tag: 'AI 音乐 · 开源',
+    summary: '提示词 → 歌词 → 音乐 → 封面，作品落库回放。',
+    stack: ['React', 'Bun', 'Hono', 'SQLite'],
     cover: '/covers/ai-music.webp',
-    coverAlt:
-      'AI 音乐生成工具的链路图：Prompt 进入生成环节（音频波形），产出歌词、音乐、封面三项，最后进入作品库。',
+    coverAlt: 'Neon Composer AI 音乐生成链路图',
     caseUrl: '/work/neon-composer/',
     repo: 'https://github.com/hackrabbit6/music',
   },
   {
-    name: '数字亲人 · 家庭记忆 AI',
-    tag: 'AI 实验 · 开源',
-    type: 'AI / RAG',
-    summary:
-      'Go + React 记忆对话实验，在代码层加硬约束：没有足够依据时，直接回答「我不知道」。',
-    stack: ['Go', 'React', 'TypeScript', 'RAG', 'Grounding'],
+    name: '数字亲人',
+    tag: '家庭记忆 AI · 开源',
+    summary: '私有记忆对话，证据不足直接回答「不知道」。',
+    stack: ['Go', 'React', 'RAG'],
     cover: '/covers/digital-loved-one.webp',
-    coverAlt:
-      '数字亲人的 grounding 结构图：Memory 到 Knowledge 到 Grounding，有依据时进入 Conversation，没有依据时走虚线分支，回答「不知道」。',
+    coverAlt: '数字亲人 Grounding 校验结构图',
     caseUrl: '/work/digital-loved-one/',
     repo: 'https://github.com/hackrabbit6/digital-loved-one',
   },
@@ -60,55 +52,51 @@ const projects: Project[] = [
   <div class="work-heading">
     <MapMark stop="tower" />
     <h2>做过的项目</h2>
-    <p class="work-lead">自己动手做出来的独立产品、AI 玩具和小工具，代码大多开源可看。</p>
   </div>
 
   <div class="work-list">
-    <article class="work-featured">
-      <p class="work-index">01 / featured — {featured.type}</p>
+    <article class="work-featured" data-tilt>
+      <a class="work-visual-link" href={featured.caseUrl}>
+        <div class="work-visual">
+          <img src={featured.cover} alt={featured.coverAlt} width="960" height="540" loading="lazy" decoding="async" />
+        </div>
+      </a>
+      <p class="work-index">01 / {featured.tag}</p>
       <h3>{featured.name}</h3>
-      <p class="work-meta"><span>{featured.tag}</span></p>
       <p class="work-summary">{featured.summary}</p>
       <div class="work-tags">
         {featured.stack.map((item) => <span>{item}</span>)}
       </div>
       <div class="work-links-row">
-        {featured.caseUrl ? <a class="work-link" href={featured.caseUrl}>看项目故事</a> : null}
-        {featured.repo ? (
-          <a class="work-link" href={featured.repo} target="_blank" rel="noreferrer">查看代码 ↗</a>
-        ) : null}
+        <a class="work-link" href={featured.caseUrl}>看故事</a>
+        <a class="work-link" href={featured.repo} target="_blank" rel="noreferrer">GitHub ↗</a>
       </div>
     </article>
 
     <div class="work-pair">
       {
         projects.map((project, idx) => (
-          <article class="work-card">
-            {project.cover ? (
-              <a class="work-visual-link" href={project.caseUrl ?? project.repo ?? '#'}>
-                <div class="work-visual">
-                  <img src={project.cover} alt={project.coverAlt} loading="lazy" decoding="async" />
-                </div>
-              </a>
-            ) : null}
-            <p class="work-index">0{idx + 2} / {project.type}</p>
+          <article class="work-card" data-tilt>
+            <a class="work-visual-link" href={project.caseUrl}>
+              <div class="work-visual">
+                <img src={project.cover} alt={project.coverAlt} loading="lazy" decoding="async" />
+              </div>
+            </a>
+            <p class="work-index">0{idx + 2} / {project.tag}</p>
             <h3>{project.name}</h3>
-            <p class="work-meta"><span>{project.tag}</span></p>
             <p class="work-summary">{project.summary}</p>
             <div class="work-tags">
               {project.stack.map((item) => <span>{item}</span>)}
             </div>
             <div class="work-links-row">
-              {project.caseUrl ? <a class="work-link" href={project.caseUrl}>看项目故事</a> : null}
-              {project.repo ? (
-                <a class="work-link" href={project.repo} target="_blank" rel="noreferrer">查看代码 ↗</a>
-              ) : null}
+              <a class="work-link" href={project.caseUrl}>看故事</a>
+              <a class="work-link" href={project.repo} target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
           </article>
         ))
       }
     </div>
 
-    <a class="work-more" href="/work/">看全部独立项目</a>
+    <a class="work-more" href="/work/">全部独立项目</a>
   </div>
 </section>

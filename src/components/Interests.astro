@@ -1,39 +1,37 @@
 ---
 import MapMark from './MapMark.astro'
-import { tasteGroups } from '../lib/profile'
+import StudioOrb3D from './StudioOrb3D.astro'
+import { tasteCards } from '../lib/profile'
 import './Interests.css'
 ---
 
 <section class="interests" id="interests">
   <div class="interests-head">
     <MapMark stop="taste" />
-    <h2>平时玩什么，看什么</h2>
-    <p class="interests-lead">
-      除了做独立站和写代码，这些是下班后让我觉得有意思的东西。随时在更新。
-    </p>
+    <h2>玩什么 · 看什么</h2>
   </div>
 
-  <div class="interests-grid">
+  <div class="interests-bento">
     {
-      tasteGroups.map((group) => (
+      tasteCards.map((card) => (
         <article class="interest-card" data-tilt>
-          <p class="interest-kicker">{group.kicker}</p>
-          <h3>{group.title}</h3>
-          <ul class="interest-list">
-            {group.items.map((item) => (
-              <li>
-                <div class="interest-item-top">
-                  <strong>{item.name}</strong>
-                  {item.href ? <a href={item.href}>看看 →</a> : null}
-                </div>
-                <p>{item.note}</p>
-              </li>
-            ))}
-          </ul>
+          <div class="interest-art">
+            <img src={card.image} alt={card.alt} width="960" height="540" loading="lazy" decoding="async" />
+          </div>
+          <div class="interest-body">
+            <p class="interest-kicker">{card.kicker}</p>
+            <h3>{card.title}</h3>
+            <div class="interest-tags">
+              {card.tags.map((tag) => <span>{tag}</span>)}
+            </div>
+            {card.href ? <a class="interest-link" href={card.href}>更多近况 →</a> : null}
+          </div>
         </article>
       ))
     }
-  </div>
 
-  <a class="interests-more" href="/now/">去近况页看更多 →</a>
+    <div class="interest-orb">
+      <StudioOrb3D />
+    </div>
+  </div>
 </section>

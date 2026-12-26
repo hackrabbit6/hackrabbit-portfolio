@@ -8,25 +8,26 @@ import { buildingItems } from '../lib/profile'
   <div class="building-head">
     <MapMark stop="workshop" />
     <h2>正在做什么</h2>
-    <p class="building-lead">
-      正在往<span class="nowrap">独立站</span>与<span class="nowrap">出海工具站</span>这条路走：刚做出第一个站，工具站还在摸索跑通，顺手也准备后续做点自媒体内容。
-    </p>
   </div>
 
   <ul class="building-list">
     {
-      buildingItems.map((item, i) => (
-        <li class="building-card" data-tilt data-index={['壹', '贰', '叁', '肆'][i] ?? String(i + 1)}>
-          <p class="building-label">{item.label} · {item.status}</p>
-          <h3>{item.title}</h3>
-          <p class="building-text">{item.text}</p>
-          {item.href ? (
-            <a class="building-link" href={item.href}>
-              {item.action ?? '了解更多'} →
-            </a>
-          ) : (
-            <p class="building-note">持续推进中</p>
-          )}
+      buildingItems.map((item) => (
+        <li class="building-card" data-tilt>
+          <div class="building-art">
+            <img src={item.image} alt={item.alt} width="960" height="540" loading="lazy" decoding="async" />
+            <span class="building-pill">{item.status}</span>
+          </div>
+          <div class="building-body">
+            <p class="building-label">{item.label}</p>
+            <h3>{item.title}</h3>
+            <p class="building-text">{item.text}</p>
+            {item.href ? (
+              <a class="building-link" href={item.href}>
+                {item.action ?? '查看'} →
+              </a>
+            ) : null}
+          </div>
         </li>
       ))
     }

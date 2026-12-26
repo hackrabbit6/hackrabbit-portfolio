@@ -1,65 +1,40 @@
 ---
 import Base from '../../layouts/Base.astro'
-import { buildingItems, profile, tasteGroups } from '../../lib/profile'
+import StudioOrb3D from '../../components/StudioOrb3D.astro'
+import { buildingItems, profile, tasteCards } from '../../lib/profile'
 import '../../styles/case-study.css'
 import '../../styles/now.css'
-
-const thinking = [
-  {
-    question: 'AI 检测能不能当证据？',
-    view: '不能。检测分数只是一个「不完整的嫌疑提示」，真被质疑时能自证的是版本历史、草稿和资料痕迹。',
-    source: '4 次全对，也不能证明你用 AI',
-    href: 'https://mp.weixin.qq.com/s/7NO4TQt9fV-zbW97Lz4Mtg',
-    date: '2026-07-13',
-  },
-  {
-    question: '健康信息该信哪一个？',
-    view: 'AI 摘要已经是健康搜索的默认入口，但它引的来源和原研究常常对不上，所以看结论之前先核来源。',
-    source: '近 9 成健康搜索出现 AI 摘要，排第一也不能直接信',
-    href: 'https://mp.weixin.qq.com/s/xTFSXX-GoId90nqUuyg57Q',
-    date: '2026-08-08',
-  },
-  {
-    question: '普通人到底要装几款 AI 工具？',
-    view: '不用装满。先留一个常用助手、一个能给出处的搜索入口，再按反复出现的任务加专项工具。',
-    source: '50 款 AI 工具，普通人不用全装',
-    href: 'https://mp.weixin.qq.com/s/g_j_fP9HmOfHaw-stvEeZw',
-    date: '2026-07-20',
-  },
-]
 ---
 
 <Base
   title="近况 | hackrabbit"
-  description="hackrabbit 的近况：最近在推进独立站和出海工具站、平时在玩什么与看什么，以及几个还在想的问题。"
+  description="hackrabbit 的近况：在做的独立站、最近在玩的游戏与在看的剧。"
 >
   <main class="case-shell" id="main">
     <header class="case-hero">
       <span class="case-hero-mark" aria-hidden="true">Now</span>
-      <p class="case-kicker">now · playing · watching</p>
-      <h1>最近在忙什么，玩什么。</h1>
-      <p class="case-lead">
-        记一份当下切片：手上在推什么事、平时在玩什么和看什么，以及几个还在想的问题。
-      </p>
-      <div class="case-meta">
-        <div><strong>更新</strong><span>{profile.updated}</span></div>
-        <div><strong>主线</strong><span>独立站与出海工具站</span></div>
-        <div><strong>后续</strong><span>筹备自媒体内容</span></div>
-      </div>
+      <p class="case-kicker">now · {profile.updated}</p>
+      <h1>最近在忙，在玩，在看。</h1>
+      <p class="case-lead">少废话，直接看图和标签。</p>
     </header>
 
     <section class="case-section">
       <div>
         <p class="case-label"><span class="label-no">01</span> / building</p>
-        <h2>手上在推的事</h2>
+        <h2>正在推进</h2>
       </div>
       <div class="case-grid">
         {
           buildingItems.map((item) => (
-            <article class="case-card">
-              <p class="case-label">{item.label} · {item.status}</p>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
+            <article class="case-card case-card--cover">
+              <div class="case-cover case-cover--img" aria-hidden="true">
+                <img class="case-cover-img" src={item.image} alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="case-card-body">
+                <p class="case-label">{item.label} · {item.status}</p>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
             </article>
           ))
         }
@@ -68,50 +43,34 @@ const thinking = [
 
     <section class="case-section">
       <div>
-        <p class="case-label"><span class="label-no">02</span> / playing &amp; watching</p>
-        <h2>平时玩什么，看什么</h2>
+        <p class="case-label"><span class="label-no">02</span> / life</p>
+        <h2>玩与看</h2>
       </div>
       <div class="case-grid">
         {
-          tasteGroups.map((group) => (
-            <article class="case-card">
-              <p class="case-label">{group.kicker}</p>
-              <h3>{group.title}</h3>
-              {group.items.map((item) => (
-                <p>
-                  <strong>{item.name}</strong>：{item.note}
-                </p>
-              ))}
+          tasteCards.map((card) => (
+            <article class="case-card case-card--cover">
+              <div class="case-cover case-cover--img" aria-hidden="true">
+                <img class="case-cover-img" src={card.image} alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="case-card-body">
+                <p class="case-label">{card.kicker}</p>
+                <h3>{card.title}</h3>
+                <div class="case-badges">
+                  {card.tags.map((tag) => <span class="case-status" data-status="oss">{tag}</span>)}
+                </div>
+              </div>
             </article>
           ))
         }
+        <StudioOrb3D />
       </div>
-    </section>
-
-    <section class="case-section" aria-labelledby="now-thinking-title">
-      <div>
-        <p class="case-label"><span class="label-no">03</span> / questions</p>
-        <h2 id="now-thinking-title">三个还没答完的问题</h2>
-      </div>
-      <ol class="now-list">
-        {
-          thinking.map((item) => (
-            <li>
-              <h3>{item.question}</h3>
-              <p>{item.view}</p>
-              <a href={item.href} target="_blank" rel="noreferrer">
-                出处：{item.source}（<span class="nowrap">{item.date}</span>）↗
-              </a>
-            </li>
-          ))
-        }
-      </ol>
     </section>
 
     <section class="case-cta">
-      <h2>想看我做出来的东西？</h2>
-      <a class="case-button" href="/work/">看全部独立项目 →</a>
-      <a class="case-button case-button-muted" href="/about/">看暖纸个人页 →</a>
+      <h2>继续逛逛</h2>
+      <a class="case-button" href="/work/">独立项目 →</a>
+      <a class="case-button case-button-muted" href="/writing/">黑兔实验室 →</a>
     </section>
   </main>
 </Base>

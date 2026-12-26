@@ -45,6 +45,7 @@ const BUILTIN_PROJECTS: ProjectItem[] = [
     status: 'oss',
     order: 30,
     frame: [9, 70, 450],
+    cover: '/covers/shiguang.webp',
     caseUrl: '/work/shiguang/',
     repo: 'https://github.com/hackrabbit6/shiguang',
   },
