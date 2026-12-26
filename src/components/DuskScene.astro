@@ -1,120 +1,61 @@
 ---
 import './DuskScene.css'
+import StudioOrb3D from './StudioOrb3D.astro'
+import { buildingItems, playingItems, watchingItems } from '../lib/profile'
 
-// 首屏：暮色工作室 —— 一幅可探索的插画。
-// 图上的光点（pin）是真实的项目与去处；点开是一张深色卡片；
-// 右下角的唱片 / 游戏机 / 相框是快捷入口，左下角可以试听环境音，沙发上的猫可以摸。
-type DuskLink = { label: string; href: string; external?: boolean }
-
-type DuskItem = {
+type PinDef = {
   id: string
   name: string
-  desc: string
-  links: DuskLink[]
-  icon?: string
-  x?: number
-  y?: number
-  focus: string
-  zoom: string
+  short: string
+  x: number
+  y: number
 }
 
-const items: DuskItem[] = [
+const pins: PinDef[] = [
+  { id: 'lab', name: '黑兔实验室', short: '自媒体', x: 9, y: 26 },
+  { id: 'building', name: '正在做什么', short: '在做', x: 27, y: 49 },
+  { id: 'playing', name: '最近在玩', short: '在玩', x: 20, y: 67 },
+  { id: 'about', name: '关于我 · 联系', short: '关于我', x: 49, y: 44 },
+  { id: 'projects', name: '做过的项目', short: '项目', x: 76, y: 58 },
+  { id: 'watching', name: '最近在看', short: '在看', x: 88.5, y: 60 },
+  { id: 'orb', name: '3D 暮色模型', short: '3D 摆件', x: 90, y: 31 },
+]
+
+const featuredProjects = [
   {
-    id: 'shiguang',
     name: '食光',
-    desc: '帮一家人排一周吃什么的小程序 + 网页双端独立工具，核心逻辑只写一份。',
-    links: [
-      { label: '看项目故事', href: '/work/shiguang/' },
-      { label: 'GitHub ↗', href: 'https://github.com/hackrabbit6/shiguang', external: true },
-    ],
-    icon: 'M5 7Q1 8 1 18Q2 22 8 16H16Q22 22 23 18Q23 8 19 7H5ZM5 12H9M7 10V14M16 13H16.5M19 10H19.5',
-    x: 27,
-    y: 48,
-    focus: '20% 50%',
-    zoom: '350%',
+    tag: '多端独立产品 · 开源',
+    summary: '一套核心逻辑，微信小程序 + 网页双端排菜工具。',
+    cover: '/covers/shiguang.webp',
+    caseUrl: '/work/shiguang/',
+    repo: 'https://github.com/hackrabbit6/shiguang',
   },
   {
-    id: 'music',
-    name: 'AI 音乐',
-    desc: '从一句想法到歌词、音乐和封面，作品落库、可回放。',
-    links: [
-      { label: '看项目故事', href: '/work/neon-composer/' },
-      { label: 'GitHub ↗', href: 'https://github.com/hackrabbit6/music', external: true },
-    ],
-    icon: 'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12M5 12Q5 7 10 5',
-    x: 76,
-    y: 56,
-    focus: '88% 60%',
-    zoom: '280%',
+    name: 'Neon Composer',
+    tag: 'AI 音乐 · 开源',
+    summary: '提示词 → 歌词 → 音乐 → 封面，作品落库回放。',
+    cover: '/covers/ai-music.webp',
+    caseUrl: '/work/neon-composer/',
+    repo: 'https://github.com/hackrabbit6/music',
   },
   {
-    id: 'loved',
     name: '数字亲人',
-    desc: '用家庭记忆回答问题。没有依据的时候，它坦白说不知道。',
-    links: [
-      { label: '看项目故事', href: '/work/digital-loved-one/' },
-      { label: 'GitHub ↗', href: 'https://github.com/hackrabbit6/digital-loved-one', external: true },
-    ],
-    icon: 'M3 3H21V21H3ZM3 16L9 10L15 16L18 13L21 16M16 7H17',
-    x: 88.5,
-    y: 59,
-    focus: '99% 61%',
-    zoom: '390%',
-  },
-  {
-    id: 'about',
-    name: 'hackrabbit',
-    desc: '目前在做独立站和出海工具站，后续也准备做自媒体。白天做站，晚上拆排位。',
-    links: [
-      { label: '打开个人风格页', href: '/about/' },
-      { label: '最近在玩与在看', href: '/now/' },
-      { label: '全部独立项目', href: '/work/' },
-      { label: 'GitHub ↗', href: 'https://github.com/hackrabbit6', external: true },
-      { label: 'hackrabbit6@gmail.com', href: 'mailto:hackrabbit6@gmail.com' },
-    ],
-    x: 46,
-    y: 57,
-    focus: '52% 38%',
-    zoom: '210%',
-  },
-  {
-    id: 'work',
-    name: '独立项目',
-    desc: '',
-    links: [
-      { label: '食光', href: '/work/shiguang/' },
-      { label: 'AI 音乐', href: '/work/neon-composer/' },
-      { label: '数字亲人', href: '/work/digital-loved-one/' },
-      { label: '全部独立项目', href: '/work/' },
-    ],
-    focus: 'center',
-    zoom: 'cover',
-  },
-  {
-    id: 'lab',
-    name: '黑兔实验室',
-    desc: '用数据和实测，讲清 AI 时代里和你有关的变化。',
-    links: [
-      { label: '全部文章', href: '/writing/' },
-      { label: '近况', href: '/now/' },
-      { label: '公众号：黑兔实验室', href: '/#follow' },
-    ],
-    x: 9,
-    y: 25,
-    focus: 'left',
-    zoom: 'cover',
+    tag: '家庭记忆 AI · 开源',
+    summary: '私有记忆对话，证据不足直接回答「不知道」。',
+    cover: '/covers/digital-loved-one.webp',
+    caseUrl: '/work/digital-loved-one/',
+    repo: 'https://github.com/hackrabbit6/digital-loved-one',
   },
 ]
 
-const pins = items
-  .map((item, index) => ({ ...item, index }))
-  .filter((item) => item.x !== undefined)
-const dock = items
-  .map((item, index) => ({ ...item, index }))
-  .filter((item) => item.icon)
+const crew = [
+  { agent: 'Claude Code', role: '规划 / 重构 / Review' },
+  { agent: 'Codex 桌面版', role: '执行 / GUI / 高频迭代' },
+  { agent: 'herdr', role: '多 Agent 状态管理' },
+]
 ---
 
-<section class="dusk" id="top" aria-label="暮色工作室：hackrabbit 的插画首页">
+<section class="dusk" id="top" aria-label="暮色工作室：hackrabbit 的全屏交互首页">
   <div class="dusk-stage" data-dusk-stage>
     <div class="dusk-scene" data-dusk-scene>
       <canvas class="dusk-air" data-dusk-air width="1586" height="992" aria-hidden="true"></canvas>
@@ -126,7 +67,8 @@ const dock = items
             class="dusk-pin"
             type="button"
             style={`--x:${pin.x}%;--y:${pin.y}%`}
-            data-dusk-open={pin.index}
+            data-dusk-open={pin.id}
+            data-dusk-x={pin.x}
             aria-haspopup="dialog"
             aria-label={`打开：${pin.name}`}
           >
@@ -162,67 +104,222 @@ const dock = items
       <i></i><i></i><i></i><i></i><i></i>
       <span class="dusk-tip" data-dusk-tip>暮色 · 试听</span>
     </button>
-    <div class="dusk-dock-icons">
+
+    <nav class="dusk-pills" aria-label="工作室光点快捷导航">
       {
-        dock.map((item) => (
+        pins.map((pin) => (
           <button
             type="button"
-            data-dusk-open={item.index}
+            class="dusk-pill"
+            data-dusk-open={pin.id}
+            data-dusk-x={pin.x}
             aria-haspopup="dialog"
-            aria-label={`打开：${item.name}`}
-            title={item.name}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d={item.icon} />
-            </svg>
+            <i aria-hidden="true"></i>
+            <span>{pin.short}</span>
           </button>
         ))
       }
-    </div>
+    </nav>
   </div>
 
-  <a class="dusk-cue" href="#building">
-    <span>向下 · 正在做什么</span>
-    <i aria-hidden="true">↓</i>
-  </a>
-
-  <dialog class="dusk-dialog" data-dusk-dialog aria-labelledby="dusk-dialog-title">
+  <dialog class="dusk-dialog" data-dusk-dialog aria-label="工作室内容卡片">
     <button class="dusk-dialog-close" type="button" data-dusk-dialog-close aria-label="关闭">×</button>
-    <article class="dusk-dialog-body" data-dusk-dialog-body></article>
+
+    <div class="dusk-dialog-body">
+      {/* 01 正在做什么 */}
+      <section class="dusk-panel" data-dusk-panel="building" hidden>
+        <p class="panel-kicker">01 / BUILDING</p>
+        <h2>正在做什么</h2>
+        <div class="panel-grid panel-grid--3">
+          {
+            buildingItems.map((item) => (
+              <article class="panel-card">
+                <div class="panel-art">
+                  <img src={item.image} alt={item.alt} width="960" height="540" loading="lazy" decoding="async" />
+                  <span class="panel-badge">{item.status}</span>
+                </div>
+                <div class="panel-card-body">
+                  <small>{item.label}</small>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                  {item.href ? <a class="panel-inline-link" href={item.href}>{item.action ?? '查看'} →</a> : null}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      {/* 02 最近在玩 */}
+      <section class="dusk-panel" data-dusk-panel="playing" hidden>
+        <p class="panel-kicker">02 / PLAYING</p>
+        <h2>最近在玩</h2>
+        <div class="panel-grid panel-grid--3">
+          {
+            playingItems.map((item) => (
+              <article class="panel-card">
+                <div class="panel-art">
+                  <img src={item.image} alt={item.alt} width="800" height="450" loading="lazy" decoding="async" />
+                  <span class="panel-badge">{item.badge}</span>
+                </div>
+                <div class="panel-card-body">
+                  <h3>{item.title}</h3>
+                  <p>{item.synopsis}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      {/* 03 做过的项目 */}
+      <section class="dusk-panel" data-dusk-panel="projects" hidden>
+        <div class="panel-head-row">
+          <div>
+            <p class="panel-kicker">03 / PROJECTS</p>
+            <h2>做过的独立项目</h2>
+          </div>
+          <a class="panel-top-link" href="/work/">全部项目 →</a>
+        </div>
+        <div class="panel-grid panel-grid--3">
+          {
+            featuredProjects.map((project) => (
+              <article class="panel-card">
+                <div class="panel-art">
+                  <img src={project.cover} alt={project.name} width="960" height="540" loading="lazy" decoding="async" />
+                  <span class="panel-badge">{project.tag}</span>
+                </div>
+                <div class="panel-card-body">
+                  <h3>{project.name}</h3>
+                  <p>{project.summary}</p>
+                  <div class="panel-card-links">
+                    <a class="panel-inline-link" href={project.caseUrl}>看故事 →</a>
+                    <a class="panel-inline-link" href={project.repo} target="_blank" rel="noreferrer">GitHub ↗</a>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      {/* 04 最近在看 */}
+      <section class="dusk-panel" data-dusk-panel="watching" hidden>
+        <p class="panel-kicker">04 / WATCHING</p>
+        <h2>最近在看</h2>
+        <div class="panel-grid panel-grid--2">
+          {
+            watchingItems.map((item) => (
+              <article class="panel-card">
+                <div class="panel-art">
+                  <img src={item.image} alt={item.alt} width="800" height="450" loading="lazy" decoding="async" />
+                  <span class="panel-badge">{item.badge}</span>
+                </div>
+                <div class="panel-card-body">
+                  <h3>{item.title}</h3>
+                  <p>{item.synopsis}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      {/* 05 黑兔实验室 */}
+      <section class="dusk-panel" data-dusk-panel="lab" hidden>
+        <p class="panel-kicker">05 / CONTENT</p>
+        <h2>黑兔实验室</h2>
+        <div class="panel-lab">
+          <div class="panel-lab-qr">
+            <img src="/wechat-qr.jpg" alt="黑兔实验室公众号二维码" width="144" height="144" loading="lazy" decoding="async" />
+            <span>微信扫码关注公众号</span>
+          </div>
+          <div class="panel-lab-copy">
+            <p>记录做独立站、出海工具站与折腾 AI 的真实过程。</p>
+            <div class="panel-link-list">
+              <a href="/writing/">看已发长文 →</a>
+              <a href="https://www.xiaohongshu.com/user/profile/5cd9477800000000160116e4" target="_blank" rel="noreferrer">小红书主页 ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 06 关于我与联系 */}
+      <section class="dusk-panel" data-dusk-panel="about" hidden>
+        <p class="panel-kicker">06 / ABOUT · SAY HI</p>
+        <h2>hackrabbit</h2>
+        <div class="panel-about">
+          <img class="panel-avatar" src="/avatar.webp" alt="hackrabbit 头像" width="96" height="96" loading="lazy" decoding="async" />
+          <div>
+            <p class="panel-about-lead">正在往独立站与出海工具站这条路走。不求职，交个朋友、聊聊产品、或者一起开黑。</p>
+            <div class="panel-about-actions">
+              <a class="panel-btn" href="/about/">暖纸个人页 →</a>
+              <button type="button" class="panel-btn panel-btn--ghost" data-copy-email="hackrabbit6@gmail.com">
+                复制邮箱
+              </button>
+              <a class="panel-btn panel-btn--ghost" href="https://github.com/hackrabbit6" target="_blank" rel="noreferrer">
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 07 3D 交互模型与 AI 搭档 */}
+      <section class="dusk-panel" data-dusk-panel="orb" hidden>
+        <p class="panel-kicker">07 / 3D ARTIFACT · AI CREW</p>
+        <h2>暮色 3D 摆件</h2>
+        <div class="panel-orb-layout">
+          <StudioOrb3D />
+          <div class="panel-crew">
+            <p class="panel-crew-title">常用 AI 搭档</p>
+            <ul>
+              {
+                crew.map((c) => (
+                  <li>
+                    <strong>{c.agent}</strong>
+                    <span>{c.role}</span>
+                  </li>
+                ))
+              }
+            </ul>
+            <a class="panel-inline-link" href="/now/">去近况页 →</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="panel-pager">
+        <button type="button" data-dusk-step="-1">← 上一个点位</button>
+        <span data-dusk-counter>1 / {pins.length}</span>
+        <button type="button" data-dusk-step="1">下一个点位 →</button>
+      </footer>
+    </div>
   </dialog>
 </section>
-
-<script is:inline define:vars={{ items }}>
-  window.__duskItems = items
-</script>
 
 <script>
   import { studioActor } from '../scripts/dusk-actor'
   import { startDuskAir } from '../scripts/dusk-air'
   import { initDuskSound } from '../scripts/dusk-sound'
 
-  type DuskLink = { label: string; href: string; external?: boolean }
-  type DuskItem = {
-    id: string
-    name: string
-    desc: string
-    links: DuskLink[]
-    x?: number
-    y?: number
-    focus: string
-    zoom: string
-  }
-
-  const items = ((window as unknown as { __duskItems?: DuskItem[] }).__duskItems ?? []) as DuskItem[]
   const stage = document.querySelector<HTMLElement>('[data-dusk-stage]')
   const scene = document.querySelector<HTMLElement>('[data-dusk-scene]')
   const air = document.querySelector<HTMLCanvasElement>('[data-dusk-air]')
   const dialog = document.querySelector<HTMLDialogElement>('[data-dusk-dialog]')
-  const dialogBody = document.querySelector<HTMLElement>('[data-dusk-dialog-body]')
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-dusk-panel]'))
+  const counter = document.querySelector<HTMLElement>('[data-dusk-counter]')
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-  // ── 横向取景：窄屏时画面比视口宽，先让焦点落在插画中心，点开卡片时滑到对应位置。
-  let focusX = 52
+  const order = ['building', 'playing', 'projects', 'watching', 'lab', 'about', 'orb']
+  const pinCoords: Record<string, number> = {}
+  document.querySelectorAll<HTMLElement>('.dusk-pin[data-dusk-open]').forEach((el) => {
+    const id = el.dataset.duskOpen
+    const x = Number(el.dataset.duskX)
+    if (id && !Number.isNaN(x)) pinCoords[id] = x
+  })
+
+  let focusX = 50
   function pan(x: number, smooth = false) {
     if (!stage || !scene) return
     focusX = x
@@ -235,40 +332,37 @@ const dock = items
   pan(focusX)
   window.addEventListener('resize', () => pan(focusX), { passive: true })
 
-  // ── 卡片
+  let currentId = order[0]
   let lastTrigger: HTMLElement | null = null
-  const esc = (value: string) =>
-    value.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch] ?? ch)
 
-  function openItem(index: number, trigger?: HTMLElement | null) {
-    const item = items[index]
-    if (!item || !dialog || !dialogBody) return
-    lastTrigger = trigger ?? null
-    const links = item.links
-      .map(
-        (link) =>
-          `<a href="${esc(link.href)}"${link.external ? ' target="_blank" rel="noreferrer"' : ''}>${esc(link.label)}${link.label.endsWith('↗') ? '' : ' →'}</a>`,
-      )
-      .join('')
-    dialogBody.innerHTML =
-      `<div class="dusk-dialog-art" style="--focus:${esc(item.focus)};--zoom:${esc(item.zoom)}" aria-hidden="true"></div>` +
-      `<h2 id="dusk-dialog-title">${esc(item.name)}</h2>` +
-      (item.desc ? `<p>${esc(item.desc)}</p>` : '') +
-      `<div class="dusk-dialog-links">${links}</div>`
-    dialogBody.scrollTop = 0
-    if (item.x !== undefined) pan(item.x, true)
+  function openPanel(id: string, trigger?: HTMLElement | null) {
+    if (!dialog || !order.includes(id)) return
+    currentId = id
+    if (trigger) lastTrigger = trigger
+    panels.forEach((p) => {
+      p.hidden = p.dataset.duskPanel !== id
+    })
+    if (counter) counter.textContent = `${order.indexOf(id) + 1} / ${order.length}`
+    if (pinCoords[id] !== undefined) pan(pinCoords[id], true)
     if (!dialog.open) dialog.showModal()
+    dialog.scrollTop = 0
+    if (id === 'orb') {
+      window.dispatchEvent(new CustomEvent('orb3d:wake'))
+    }
   }
 
   document.addEventListener('click', (event) => {
     const target = event.target as HTMLElement | null
     const opener = target?.closest<HTMLElement>('[data-dusk-open]')
-    if (opener) {
-      openItem(Number(opener.dataset.duskOpen), opener)
+    if (opener?.dataset.duskOpen) {
+      openPanel(opener.dataset.duskOpen, opener)
       return
     }
-    if (target?.closest('[data-dusk-about]')) {
-      openItem(3, target.closest<HTMLElement>('[data-dusk-about]'))
+    const stepper = target?.closest<HTMLElement>('[data-dusk-step]')
+    if (stepper?.dataset.duskStep) {
+      const delta = Number(stepper.dataset.duskStep)
+      const nextIdx = (order.indexOf(currentId) + delta + order.length) % order.length
+      openPanel(order[nextIdx])
     }
   })
 
@@ -282,7 +376,7 @@ const dock = items
     })
   }
 
-  // ── 摸猫彩蛋
+  // 摸猫彩蛋
   const cat = document.querySelector<HTMLButtonElement>('[data-dusk-cat]')
   let catTimer = 0
   cat?.addEventListener('click', () => {
@@ -293,7 +387,7 @@ const dock = items
     }, 1500)
   })
 
-  // ── 插画上的人物视差与环境粒子（减少动效时整层静止）
+  // 插画微动效
   if (air && scene) {
     const ctx = air.getContext('2d')
     if (ctx) {
@@ -302,6 +396,5 @@ const dock = items
     }
   }
 
-  // ── 环境音：默认关闭，点了才创建 AudioContext
   initDuskSound()
 </script>

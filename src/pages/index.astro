@@ -1,22 +1,10 @@
 ---
 import Base from '../layouts/Base.astro'
 import DuskScene from '../components/DuskScene.astro'
-import Building from '../components/Building.astro'
-import Work from '../components/Work.astro'
-import Interests from '../components/Interests.astro'
-import Follow from '../components/Follow.astro'
-import Crew from '../components/Crew.astro'
-import Contact from '../components/Contact.astro'
 ---
 
-<Base home>
-  <main id="main">
+<Base home footer={false}>
+  <main id="main" class="home-stage">
     <DuskScene />
-    <Building />
-    <Work />
-    <Interests />
-    <Follow />
-    <Crew />
-    <Contact />
   </main>
 </Base>

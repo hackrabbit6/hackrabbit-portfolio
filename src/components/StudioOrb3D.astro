@@ -233,6 +233,10 @@ import './StudioOrb3D.css'
 
       document.addEventListener('visibilitychange', sync)
       reduce.addEventListener('change', sync)
+      window.addEventListener('orb3d:wake', () => {
+        onScreen = true
+        sync()
+      })
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(([entry]) => {
           onScreen = entry.isIntersecting

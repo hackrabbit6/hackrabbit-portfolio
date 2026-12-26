@@ -48,9 +48,16 @@
   }
 }
 
-/* 首页的纸面区块与插画之间不要硬切：首屏底部的深蓝渐隐已经做了过渡。 */
+/* 首页铺满全局 100svh，禁止向下滚动。 */
+html:has(body.is-home),
+body.is-home {
+  height: 100%;
+  overflow: hidden;
+}
+
 .is-home main {
-  overflow: clip;
+  height: 100svh;
+  overflow: hidden;
 }
 
 /* 筛选与搜索用 hidden 属性收起卡片；组件的 display:flex 不能把它顶回来。 */
